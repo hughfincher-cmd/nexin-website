@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Work — Nexin Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
+  --teal:#1D9E75;--teal-deep:#0F6E56;--teal-glow:rgba(29,158,117,0.10);
+  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+  --r:8px;--r2:12px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04342C;font-size:14px;font-weight:500;padding:11px 26px;border-radius:6px;text-decoration:none;transition:background 0.18s;}
+.btn-primary:hover{background:#22B886;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.btn-ghost:hover{color:var(--text);}
+hr.rule{border:none;border-top:0.5px solid var(--border);}
+
+nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;}
+.nav-cta:hover{background:#22B886 !important;color:#04342C !important;}
+
+.page-hero{padding:80px 0 72px;border-bottom:0.5px solid var(--border);position:relative;overflow:hidden;}
+.page-hero-glow{position:absolute;top:-20%;right:-10%;width:50%;height:100%;background:radial-gradient(ellipse,rgba(29,158,117,0.06) 0%,transparent 65%);pointer-events:none;}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:80px 80px;opacity:1;pointer-events:none;}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
+h1.page-h1{font-size:clamp(32px,4.5vw,56px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:16px;}
+.page-sub{font-size:18px;color:var(--text2);font-weight:300;line-height:1.7;max-width:580px;}
+
+section.s{padding:80px 0;border-top:0.5px solid var(--border);}
+.s-head{max-width:580px;margin-bottom:48px;}
+.s-head h2{font-size:clamp(22px,3vw,38px);font-weight:300;letter-spacing:-0.02em;line-height:1.2;margin-bottom:14px;}
+.s-head p{font-size:16px;color:var(--text2);line-height:1.7;}
+
+/* FDE ROLE CARDS */
+.fde-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
+.fde-role-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px 24px;}
+.fde-role-card:hover{border-color:rgba(29,158,117,0.3);}
+.fde-num{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:var(--text3);margin-bottom:14px;}
+.fde-role-icon{font-size:24px;margin-bottom:14px;}
+.fde-role-title{font-size:17px;font-weight:500;margin-bottom:8px;}
+.fde-role-body{font-size:14px;color:var(--text2);line-height:1.7;}
+.fde-capabilities{margin-top:14px;display:flex;flex-direction:column;gap:5px;}
+.fde-cap{font-size:12px;color:var(--text3);display:flex;align-items:flex-start;gap:7px;}
+.fde-cap::before{content:'—';flex-shrink:0;color:var(--teal);opacity:0.6;}
+
+/* ENGAGEMENT MODEL */
+.engagement-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.timeline-item{display:flex;gap:20px;position:relative;}
+.timeline-item:not(:last-child)::after{content:'';position:absolute;left:15px;top:44px;bottom:0;width:1px;background:var(--border);}
+.timeline-dot{width:32px;height:32px;border-radius:50%;border:0.5px solid;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;flex-shrink:0;margin-top:2px;}
+.timeline-content{padding-bottom:32px;}
+.timeline-week{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
+.timeline-title{font-size:15px;font-weight:500;margin-bottom:6px;}
+.timeline-body{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* WEDGE EXPAND */
+.wedge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px;}
+.wedge-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:20px;position:relative;}
+.wedge-card.start{border-color:rgba(29,158,117,0.4);background:rgba(29,158,117,0.05);}
+.wedge-num{font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:10px;}
+.wedge-title{font-size:14px;font-weight:500;margin-bottom:6px;}
+.wedge-body{font-size:12px;color:var(--text2);line-height:1.6;}
+.wedge-arrow{display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text3);padding-top:12px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;}
+.stat-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:24px;}
+.stat-n{font-family:var(--mono);font-size:32px;font-weight:200;color:var(--teal);line-height:1;margin-bottom:8px;}
+.stat-l{font-size:13px;color:var(--text2);}
+
+/* CTA STRIP */
+.cta-strip{padding:80px 0;background:var(--surface);}
+.cta-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.cta-strip-text h2{font-size:clamp(22px,2.8vw,34px);font-weight:300;letter-spacing:-0.02em;margin-bottom:10px;}
+.cta-strip-text p{font-size:16px;color:var(--text2);max-width:480px;}
+.cta-strip-actions{display:flex;gap:14px;flex-shrink:0;}
+
+footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://nexin-systems.com/#organization",
+  "name": "Nexin Systems",
+  "alternateName": "Nexin",
+  "url": "https://nexin-systems.com",
+  "description": "Nexin Systems is an AI infrastructure platform for mid-market businesses. Four products: Data Bloodstream (data pipeline), Process Skeleton (workflow automation), Agentic Muscles (AI agent orchestration), and Immune System (model governance).",
+  "foundingDate": "2026",
+  "email": "team@nexinsystems.ai",
+  "sameAs": [
+    "https://www.linkedin.com/company/nexin-systems",
+    "https://nexinsystems.ai"
+  ],
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Data Engineering",
+    "AI Infrastructure",
+    "Machine Learning Operations",
+    "Agentic AI",
+    "Process Automation",
+    "Mid-Market Business Technology",
+    "Data Pipeline",
+    "Model Governance"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexin-systems.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How We Work",
+      "item": "https://nexin-systems.com/how-we-work"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Main navigation" role="navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexin Systems</a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="how-we-work.html" class="active">How we work</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta" onclick="openDemoModal();return false;">Talk to us →</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<section class="page-hero" aria-label="Page header">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="eyebrow">How we work</div>
+    <h1 class="page-h1">We do the work.<br>You get the outcome.</h1>
+    <p class="page-sub">Every Nexin deployment is run by a Field Delivery Engineer. Not a sales engineer who hands off to an implementation team. One person who owns the outcome end-to-end.</p>
+  </div>
+</div>
+
+<!-- THE FDE MODEL -->
+<section class="s">
+  <div class="container">
+    <div class="s-head">
+      <div class="eyebrow">The FDE model</div>
+      <h2>One person. Three disciplines.<br>Your outcome, owned.</h2>
+      <p>A Field Delivery Engineer is the rarest kind of hire — part data architect, part solutions engineer, part AI specialist. Most companies spend months searching for someone who can do all three. We've built a team of them. They sit alongside your business to build, configure, and run the platform.</p>
+    </div>
+    <div class="fde-roles">
+      <div class="fde-role-card">
+        <p class="fde-num">01 —</p>
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="12" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="2" y="8" width="9" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="2" y="12" width="10" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><circle cx="15" cy="13" r="3" stroke="currentColor" stroke-width="1"/><line x1="17.1" y1="15.1" x2="18.5" y2="16.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="fde-role-title">Data architect</p>
+        <p class="fde-role-body">Connects your source systems, builds the Bronze-Silver-Gold medallion pipeline, designs the semantic ontology, and governs data quality from day one.</p>
+        <div class="fde-capabilities">
+          <span class="fde-cap">Connector configuration and CDK builds</span>
+          <span class="fde-cap">Schema design and entity registry setup</span>
+          <span class="fde-cap">Rules authoring, testing, publishing</span>
+          <span class="fde-cap">Ontology configuration and maintenance</span>
+        </div>
+      </div>
+      <div class="fde-role-card">
+        <p class="fde-num">02 —</p>
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2"/><line x1="10" y1="2" x2="10" y2="5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="10" y1="15" x2="10" y2="18" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="10" x2="5" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="15" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="fde-role-title">Solutions engineer</p>
+        <p class="fde-role-body">Maps your business workflows, configures the Process Scaffolding DAG, assembles agent teams in the Agentic Engine, and manages all system integrations.</p>
+        <div class="fde-capabilities">
+          <span class="fde-cap">Workflow design and step configuration</span>
+          <span class="fde-cap">Agent team assembly and A2A registry</span>
+          <span class="fde-cap">Human-in-the-loop checkpoint design</span>
+          <span class="fde-cap">Dashboard and reporting configuration</span>
+        </div>
+      </div>
+      <div class="fde-role-card">
+        <p class="fde-num">03 —</p>
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2L10 5M10 15L10 18M2 10L5 10M15 10L18 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><path d="M6.5 6.5L8 8M12 12L13.5 13.5M13.5 6.5L12 8M8 12L6.5 13.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="fde-role-title">AI specialist</p>
+        <p class="fde-role-body">Configures model routing rules, runs evaluation suites, manages fine-tuning cycles, and facilitates human sign-off at every production promotion.</p>
+        <div class="fde-capabilities">
+          <span class="fde-cap">Evaluation suite configuration</span>
+          <span class="fde-cap">Fine-tuning run setup (SFT, DPO, GRPO, LoRA)</span>
+          <span class="fde-cap">Model promotion sign-off facilitation</span>
+          <span class="fde-cap">Drift detection and model maintenance</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid var(--border);border-left:2px solid var(--teal);border-radius:var(--r);padding:20px 24px;max-width:680px;">
+      <p style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;">Why this matters</p>
+      <p style="font-size:15px;color:var(--text2);line-height:1.7;">You don't need to hire a data team. You don't need an AI specialist. You don't need a solutions architect. Our FDE does all three — and owns the outcome, not just the delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODEL -->
+<section class="s">
+  <div class="container">
+    <div class="s-head">
+      <div class="eyebrow">The engagement</div>
+      <h2>From conversation to<br>running platform in weeks.</h2>
+    </div>
+    <div class="engagement-grid">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color:rgba(29,158,117,0.4);color:var(--teal);">1</div>
+          <div class="timeline-content">
+            <p class="timeline-week">Week 0 — Discovery</p>
+            <p class="timeline-title">Understanding your infrastructure</p>
+            <p class="timeline-body">Your FDE maps your existing systems, data flows, and business processes. We identify the wedge product — the highest-value entry point — and define what success looks like in 4 weeks.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color:var(--border2);color:var(--text3);">2</div>
+          <div class="timeline-content">
+            <p class="timeline-week">Weeks 1–2 — Foundation</p>
+            <p class="timeline-title">Connecting your systems</p>
+            <p class="timeline-body">Source connectors configured. Bronze-Silver-Gold pipeline built. First clean data delivered. Your team sees a unified view of their data for the first time — within two weeks of kickoff.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color:var(--border2);color:var(--text3);">3</div>
+          <div class="timeline-content">
+            <p class="timeline-week">Weeks 3–4 — First workflow</p>
+            <p class="timeline-title">Running your first process</p>
+            <p class="timeline-body">Your highest-value workflow mapped and running. Agent teams configured. Human-in-the-loop checkpoints designed around how your team actually works. First measurable outcome delivered.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color:var(--border2);color:var(--text3);">4</div>
+          <div class="timeline-content">
+            <p class="timeline-week">Week 4+ — Expand</p>
+            <p class="timeline-title">Proving value, expanding scope</p>
+            <p class="timeline-body">Outcome measured. Value proven. Second product introduced if ready. Each expansion follows the same pattern — small, fast, measured. You always know what you're getting before you commit to more.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;margin-bottom:20px;">
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:20px;">What you bring</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✓</span>
+              <p style="font-size:14px;color:var(--text2);">Access to your source systems and credentials</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✓</span>
+              <p style="font-size:14px;color:var(--text2);">A business owner who can define what "better" looks like</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✓</span>
+              <p style="font-size:14px;color:var(--text2);">4 hours of your team's time in week 1 for discovery</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✓</span>
+              <p style="font-size:14px;color:var(--text2);">Human reviewers for the workflow checkpoints we configure</p>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;">
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:20px;">What we bring</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✦</span>
+              <p style="font-size:14px;color:var(--text2);">Dedicated FDE from day one to ongoing operation</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✦</span>
+              <p style="font-size:14px;color:var(--text2);">Vendor-operated Databricks infrastructure — no cloud contract needed</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✦</span>
+              <p style="font-size:14px;color:var(--text2);">500+ Airbyte connectors pre-configured and maintained</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="color:var(--teal);flex-shrink:0;margin-top:2px;">✦</span>
+              <p style="font-size:14px;color:var(--text2);">Ongoing platform operation, monitoring, and improvement</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-n">&lt;2w</div><div class="stat-l">To first clean data</div></div>
+      <div class="stat-card"><div class="stat-n">4w</div><div class="stat-l">To first proven outcome</div></div>
+      <div class="stat-card"><div class="stat-n">0</div><div class="stat-l">New hires required on your side</div></div>
+      <div class="stat-card"><div class="stat-n">500+</div><div class="stat-l">Source connectors available</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEDGE AND EXPAND -->
+<section class="s">
+  <div class="container">
+    <div class="s-head">
+      <div class="eyebrow">The expansion motion</div>
+      <h2>Start with one product.<br>Build a complete operating body.</h2>
+      <p>No client buys all four products on day one. The wedge-and-expand motion is deliberate — you prove value with one product before adding the next. Each expansion compounds the last. The system gets smarter with every product you add.</p>
+    </div>
+    <div class="wedge-grid">
+      <div class="wedge-card start">
+        <p class="wedge-num">Start here</p>
+        <p class="wedge-title" style="color:var(--teal);">Data Engine Room</p>
+        <p class="wedge-body">Clean, unified data in under 2 weeks. This is the foundation. Everything else depends on it — which is why most clients start here.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:20px;padding-top:16px;">→</div>
+      <div class="wedge-card">
+        <p class="wedge-num">Expand to</p>
+        <p class="wedge-title">Process Scaffolding</p>
+        <p class="wedge-body">Map your highest-value workflow on top of the clean data. First automated process running in week 3.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:20px;padding-top:16px;">→</div>
+    </div>
+    <div class="wedge-grid" style="margin-top:12px;">
+      <div class="wedge-card">
+        <p class="wedge-num">Expand to</p>
+        <p class="wedge-title">Agentic Engine</p>
+        <p class="wedge-body">Add AI agents as step types inside your running workflows. Same process, exponentially more output.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:20px;padding-top:16px;">→</div>
+      <div class="wedge-card">
+        <p class="wedge-num">Full platform</p>
+        <p class="wedge-title">Pruning Engine</p>
+        <p class="wedge-body">Every model in the platform improving with every run. The system compounds. Quality increases automatically.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:20px;padding-top:16px;">→</div>
+    </div>
+    <div style="margin-top:20px;background:rgba(29,158,117,0.05);border:0.5px solid rgba(29,158,117,0.2);border-radius:var(--r);padding:18px 24px;display:flex;align-items:center;gap:16px;">
+      <span style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;flex-shrink:0;">Important</span>
+      <p style="font-size:14px;color:var(--text2);line-height:1.65;">Each product works standalone. You are never locked into buying the full suite. Clients who start with the Data Engine Room alone see measurable ROI within 4 weeks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-inner">
+      <div class="cta-strip-text">
+        <h2>Your business already has the brains.<br>We give it the body.</h2>
+        <p>Talk to us about your first deployment. We'll identify the right wedge product and define what success looks like in 4 weeks.</p>
+      </div>
+      <div class="cta-strip-actions">
+        <a href="contact.html" class="btn-primary">Talk to us →</a>
+        <a href="pricing.html" class="btn-ghost">See pricing →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer role="contentinfo">
+  <a href="index.html" class="footer-logo">Nexin Systems</a>
+  <div class="footer-links">
+    <a href="platform.html">Platform</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Nexin Systems</span>
+</footer>
+
+<!-- REQUEST DEMO MODAL -->
+<div id="demo-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#111119;border:0.5px solid #2A2A38;border-radius:12px;padding:40px;max-width:480px;width:90%;position:relative;">
+    <button onclick="closeDemoModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#8E8D85;font-size:20px;cursor:pointer;line-height:1;">×</button>
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#1D9E75;text-transform:uppercase;margin-bottom:12px;">Request a demo</p>
+    <h3 style="font-size:22px;font-weight:300;color:#F0EFE8;margin-bottom:8px;">See Nexin in action</h3>
+    <p style="font-size:14px;color:#8E8D85;margin-bottom:28px;">We'll show you the platform on your data, in your context. Takes 30 minutes.</p>
+    <form id="demo-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Name</label>
+          <input id="demo-name" type="text" placeholder="Sarah Chen" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Company</label>
+          <input id="demo-company" type="text" placeholder="Acme Ltd" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      </div>
+      <div style="margin-bottom:12px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Work email *</label>
+        <input id="demo-email" type="email" placeholder="sarah@company.com" required style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      <div style="margin-bottom:24px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Anything specific you'd like to see?</label>
+        <textarea id="demo-message" rows="3" placeholder="e.g. How data ingestion works, the ontology explorer, multi-tenant setup..." style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;box-sizing:border-box;"></textarea></div>
+      <button type="submit" id="demo-submit-btn" style="width:100%;background:#1D9E75;color:#04342C;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;">Request demo →</button>
+      <p id="demo-success" style="display:none;text-align:center;color:#1D9E75;font-size:14px;margin-top:16px;">✓ Got it. We'll be in touch within one business day.</p>
+      <p id="demo-error" style="display:none;text-align:center;color:#E87B74;font-size:14px;margin-top:16px;">Something went wrong. Email us at team@nexinsystems.ai</p>
+    </form>
+  </div>
+</div>
+
+<script>
+function openDemoModal(){
+  var el=document.getElementById('demo-overlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeDemoModal(){
+  document.getElementById('demo-overlay').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('demo-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeDemoModal();
+});
+document.getElementById('demo-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('demo-submit-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  try{
+    var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'demo',name:document.getElementById('demo-name').value,
+        company:document.getElementById('demo-company').value,
+        email:document.getElementById('demo-email').value,
+        message:document.getElementById('demo-message').value})});
+    if(res.ok){
+      document.getElementById('demo-form').style.display='none';
+      document.getElementById('demo-success').style.display='block';
+    }else throw new Error();
+  }catch(err){
+    btn.textContent='Request demo →';btn.disabled=false;
+    document.getElementById('demo-error').style.display='block';
+  }
+});
+</script>
+
+</body>
+</html>

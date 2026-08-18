@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk to Us — Nexin Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
+  --teal:#1D9E75;--teal-glow:rgba(29,158,117,0.10);
+  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
+  --r:8px;--r2:12px;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+
+nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;}
+
+/* CONTACT LAYOUT */
+.contact-wrap{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.contact-left{padding:72px 64px 72px 48px;border-right:0.5px solid var(--border);position:relative;overflow:hidden;}
+.contact-glow{position:absolute;top:-10%;left:-10%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(29,158,117,0.06) 0%,transparent 65%);pointer-events:none;}
+.contact-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;opacity:0.06;pointer-events:none;}
+.contact-right{padding:72px 48px 72px 64px;background:var(--surface);}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
+h1.contact-h1{font-size:clamp(28px,4vw,52px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px;}
+.contact-intro{font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:40px;max-width:440px;}
+
+/* CONTEXT CARDS */
+.context-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
+.context-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:16px 20px;display:flex;gap:14px;align-items:flex-start;}
+.context-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.context-title{font-size:13px;font-weight:500;margin-bottom:3px;}
+.context-body{font-size:12px;color:var(--text2);line-height:1.6;}
+
+/* FORM */
+.form-section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;margin-top:32px;display:block;}
+.form-section-label:first-child{margin-top:0;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.form-group label{font-size:12px;color:var(--text2);letter-spacing:0.02em;}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--r);padding:11px 14px;font-family:var(--sans);font-size:14px;color:var(--text);outline:none;transition:border-color 0.18s;width:100%;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(29,158,117,0.5);}
+.form-group select option{background:var(--surface);}
+.form-group textarea{resize:vertical;min-height:100px;line-height:1.6;}
+
+/* DESIGN PARTNER TOGGLE */
+.dp-toggle{background:rgba(29,158,117,0.06);border:0.5px solid rgba(29,158,117,0.2);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:14px;margin:20px 0;}
+.dp-toggle-check{width:20px;height:20px;border-radius:4px;border:0.5px solid rgba(29,158,117,0.4);background:rgba(29,158,117,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;cursor:pointer;}
+.dp-toggle-text{font-size:13px;color:var(--text);}
+.dp-toggle-text span{color:var(--teal);}
+.dp-toggle-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+
+/* SUBMIT */
+.form-submit{width:100%;background:var(--teal);color:#04342C;font-family:var(--sans);font-size:15px;font-weight:500;padding:14px;border-radius:var(--r);border:none;cursor:pointer;transition:background 0.18s;margin-top:8px;}
+.form-submit:hover{background:#22B886;}
+.form-note{font-family:var(--mono);font-size:11px;color:var(--text3);text-align:center;margin-top:14px;letter-spacing:0.04em;}
+
+/* SIDE DETAILS */
+.side-detail{margin-top:40px;padding-top:32px;border-top:0.5px solid var(--border);}
+.detail-label{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
+.detail-text{font-size:14px;color:var(--text2);line-height:1.65;}
+
+footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://nexin-systems.com/#organization",
+  "name": "Nexin Systems",
+  "alternateName": "Nexin",
+  "url": "https://nexin-systems.com",
+  "description": "Nexin Systems is an AI infrastructure platform for mid-market businesses. Four products: Data Bloodstream (data pipeline), Process Skeleton (workflow automation), Agentic Muscles (AI agent orchestration), and Immune System (model governance).",
+  "foundingDate": "2026",
+  "email": "team@nexinsystems.ai",
+  "sameAs": [
+    "https://www.linkedin.com/company/nexin-systems",
+    "https://nexinsystems.ai"
+  ],
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Data Engineering",
+    "AI Infrastructure",
+    "Machine Learning Operations",
+    "Agentic AI",
+    "Process Automation",
+    "Mid-Market Business Technology",
+    "Data Pipeline",
+    "Model Governance"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexin-systems.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact",
+      "item": "https://nexin-systems.com/contact"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Main navigation" role="navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexin Systems</a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active nav-cta">Talk to us →</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="contact-wrap">
+
+  <!-- LEFT — Context -->
+  <div class="contact-left">
+    <div class="contact-glow"></div>
+    <div class="contact-grid-bg"></div>
+    <div style="position:relative;z-index:1;">
+      <div class="eyebrow">Talk to us</div>
+      <h1 class="contact-h1">Not a sales call.<br>A conversation about<br>your infrastructure.</h1>
+      <p class="contact-intro">Tell us what you're trying to solve. We'll tell you which product makes sense, what the engagement looks like, and what value you should expect in the first 4 weeks.</p>
+
+      <div class="context-cards">
+        <div class="context-card">
+          <span class="context-icon">🔬</span>
+          <div>
+            <p class="context-title">We'll identify the right entry point</p>
+            <p class="context-body">Every business is different. We'll map your infrastructure and identify the product that delivers the highest value fastest — not the most expensive starting point.</p>
+          </div>
+        </div>
+        <div class="context-card">
+          <span class="context-icon">📋</span>
+          <div>
+            <p class="context-title">You'll leave with a concrete proposal</p>
+            <p class="context-body">Not a deck full of slides. A specific proposal: which product, what the FDE will build in the first 4 weeks, and what success looks like in measurable terms.</p>
+          </div>
+        </div>
+        <div class="context-card">
+          <span class="context-icon">⚡</span>
+          <div>
+            <p class="context-title">First clean data in under 2 weeks</p>
+            <p class="context-body">If you go ahead, your FDE starts immediately. No procurement marathon. No lengthy onboarding. First deliverable within two weeks of kickoff.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-detail">
+        <p class="detail-label">What to expect</p>
+        <p class="detail-text">We'll respond within one business day. The first conversation is 30 minutes — no demos, no pitches. Just a conversation about your infrastructure and what's blocking you.</p>
+      </div>
+
+      <div class="side-detail">
+        <p class="detail-label">Design partner programme</p>
+        <p class="detail-text">We're onboarding a first cohort of design partners with preferential commercial terms and direct founding team access. Tick the box on the form if you'd like to be considered.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT — Form -->
+  <div class="contact-right">
+    <div style="max-width:480px;">
+      <p style="font-size:18px;font-weight:400;margin-bottom:32px;color:var(--text);">Tell us about your business</p>
+      <form id="contact-form">
+
+      <span class="form-section-label">About you</span>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Sarah">
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Chen">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Work email</label>
+        <input type="email" id="email" name="email" placeholder="sarah@company.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" id="company" name="company" placeholder="Acme Ltd">
+        </div>
+        <div class="form-group">
+          <label>Your role</label>
+          <input type="text" id="role" name="role" placeholder="CTO / CDO / Head of AI">
+        </div>
+      </div>
+
+      <span class="form-section-label">About your business</span>
+      <div class="form-group">
+        <label>Annual revenue (approximate)</label>
+        <select id="revenue" name="revenue">
+          <option value="" disabled selected>Select range</option>
+          <option>Under £25M</option>
+          <option>£25M – £50M</option>
+          <option>£50M – £100M</option>
+          <option>£100M – £250M</option>
+          <option>£250M – £500M</option>
+          <option>Over £500M</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select id="industry" name="industry">
+          <option value="" disabled selected>Select industry</option>
+          <option>Retail / E-commerce</option>
+          <option>Financial Services</option>
+          <option>Professional Services</option>
+          <option>Technology / SaaS</option>
+          <option>Healthcare</option>
+          <option>Manufacturing</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <span class="form-section-label">What you're trying to solve</span>
+      <div class="form-group">
+        <label>What's the biggest infrastructure problem you're facing right now?</label>
+        <textarea id="message" name="message" placeholder="e.g. Our data is fragmented across Salesforce, our ERP and several spreadsheets. We want to use AI for our marketing campaigns but can't get a clean data foundation..."></textarea>
+      </div>
+
+      <!-- DESIGN PARTNER TOGGLE -->
+      <div class="dp-toggle" id="dp-toggle-wrap">
+        <div class="dp-toggle-check">
+          <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M1 4L4.5 7.5L11 1" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="dp-toggle-text">I'm interested in joining the <span>design partner programme</span></p>
+          <p class="dp-toggle-sub">Preferential commercial terms · Direct founding team access · Roadmap input</p>
+        </div>
+      </div>
+
+      <button type="submit" class="form-submit" id="form-submit-btn">Send →</button>
+      <p class="form-note" id="form-note">We respond within one business day — usually same day.</p>
+      <p class="form-note" id="form-success" style="display:none;color:#1D9E75;">✓ Sent. We'll be in touch within one business day.</p>
+      <p class="form-note" id="form-error" style="display:none;color:#E87B74;">Something went wrong. Please email us at team@nexinsystems.ai</p>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var dpChecked = false;
+  var dpWrap = document.getElementById('dp-toggle-wrap');
+  if(dpWrap){
+    dpWrap.style.cursor='pointer';
+    dpWrap.addEventListener('click',function(){
+      dpChecked=!dpChecked;
+      dpWrap.querySelector('.dp-toggle-check').style.background=dpChecked?'rgba(29,158,117,0.2)':'transparent';
+    });
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = document.getElementById('form-submit-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    var data = {
+      type: 'contact',
+      firstName: document.getElementById('firstName').value,
+      lastName: document.getElementById('lastName').value,
+      email: document.getElementById('email').value,
+      company: document.getElementById('company').value,
+      role: document.getElementById('role').value,
+      revenue: document.getElementById('revenue').value,
+      industry: document.getElementById('industry').value,
+      message: document.getElementById('message').value,
+      designPartner: dpChecked
+    };
+
+    try {
+      var res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(data)
+      });
+      if(res.ok){
+        document.getElementById('contact-form').style.display='none';
+        document.getElementById('form-success').style.display='block';
+      } else {
+        throw new Error('failed');
+      }
+    } catch(err){
+      btn.textContent = 'Send →';
+      btn.disabled = false;
+      document.getElementById('form-error').style.display='block';
+    }
+  });
+})();
+</script>
+
+</main>
+<footer role="contentinfo">
+  <a href="index.html" class="footer-logo">Nexin Systems</a>
+  <div class="footer-links">
+    <a href="platform.html">Platform</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Nexin Systems</span>
+</footer>
+
+</body>
+</html>

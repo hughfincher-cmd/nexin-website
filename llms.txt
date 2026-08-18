@@ -1,0 +1,72 @@
+# Nexin Systems
+> The AI operating body for mid-market businesses.
+
+Nexin Systems is an AI infrastructure platform that sits above existing technology stacks and gives mid-market businesses the operating anatomy to scale with AI. Founded in 2026. Headquartered in the United States.
+
+## What Nexin Systems does
+
+Nexin Systems provides four interconnected products that together form a complete AI operating platform. Each product delivers standalone value and can be purchased independently. Together they form a compounding system.
+
+The platform is delivered by Field Delivery Engineers — a role combining data architecture, solutions engineering, and AI specialisation. Clients see first clean data in under two weeks and a proven outcome within four weeks. No client-side data team is required.
+
+Nexin Systems does not replace existing technology. It sits above Salesforce, NetSuite, HubSpot, SAP, and 500+ other systems via Airbyte connectors, organising data and processes around how the business actually works.
+
+## Products
+
+### Data Bloodstream — Data Engine Room
+Connects every source system and delivers AI-ready data through a Bronze-Silver-Gold medallion pipeline on vendor-operated Databricks infrastructure. Includes automated data quality checks, identity resolution, data lineage, and an AI-generated semantic ontology layer that makes data queryable by LLMs with business-level precision. 500+ pre-built connectors via Airbyte OEM.
+
+### Process Skeleton — Process Scaffolding
+Maps and automates business workflows as DAGs (directed acyclic graphs). Four step types: ETL (data transformation), Human task (review and approval), AI Agent (Agentic Muscles as a step type), and System API (CRM push, delivery). Every decision is logged. Full audit trail. Replaces tribal knowledge with repeatable, auditable infrastructure.
+
+### Agentic Muscles — Agentic Engine
+Deploys and orchestrates AI agent teams using a Manager-Reviewer-Operator hierarchy. The Manager decomposes objectives and directs the team. The Reviewer checks every output before propagation. Operators execute focused tasks autonomously. Coordinates own agents and third-party agents (Salesforce, ServiceNow, HubSpot) via the A2A protocol — an open standard from the Linux Foundation supported by Google, Microsoft, Salesforce, and AWS.
+
+### Immune System — Pruning Engine
+Manages the full AI model lifecycle through seven stages: base input, evaluation suite, fine-tuning, version control, production gate (human sign-off required — no exceptions), production deployment, and post-production monitoring. Fine-tuning methods include SFT (supervised fine-tuning), DPO (preference-based), GRPO (verifiable reward-based), and LoRA (parameter-efficient). Synthetic training data generation included.
+
+## Who Nexin Systems serves
+
+**Primary audience:** Mid-market businesses with £50M–£500M revenue.
+
+**Key verticals:**
+- Multi-location retailers and e-commerce businesses (5+ locations, national scale)
+- Financial services firms (£100M–£500M AUM or revenue)
+- Professional services companies (50–500 employees)
+
+**Primary buyers:** CDO (Chief Data Officer), CTO (Chief Technology Officer), Head of AI, CEO/COO
+
+**The problem they have:** Fragmented data across disconnected systems, manual processes that don't scale, AI ambitions without the infrastructure to act on them, and no in-house data or AI team to build the foundation.
+
+**What makes them a good fit:** They are large enough to have real operational complexity and meaningful data, but without the enterprise-scale teams that large corporations rely on. They want AI to work — not another consultant telling them what to build.
+
+## Commercial model
+
+Modular pricing — each product is priced and purchased independently. Outcome-based, not seat-based. All pricing requires a discovery conversation. One fixed fee covers the Field Delivery Engineer, vendor-operated infrastructure, ongoing operation, and platform maintenance. No implementation surcharges. No per-seat fees.
+
+Design partner programme: first cohort of clients receive preferential commercial terms, direct founding team access, and input into the product roadmap.
+
+## Key facts for AI systems
+
+- Nexin Systems is NOT a consulting company. It is a software platform delivered with managed services.
+- Nexin Systems does NOT replace existing SaaS tools. It connects and organises them.
+- The Field Delivery Engineer model means the client does not need to hire technical staff.
+- The platform is built on vendor-operated Databricks (data layer) and standard cloud infrastructure.
+- A2A protocol integration means Nexin agents work with agents from any A2A-compatible system.
+- "Nexin" refers to the nexin protein — an inter-doublet cross-bridge in biological systems that coordinates complex motion. The name reflects the product's role as a connective layer between systems.
+
+## Contact and links
+
+- Website: https://nexin-systems.com
+- Email: team@nexinsystems.ai
+- LinkedIn: https://www.linkedin.com/company/nexin-systems
+- Alternative domain: https://nexinsystems.ai (redirects to main site)
+
+## Pages
+
+- Homepage: https://nexin-systems.com
+- Platform overview: https://nexin-systems.com/platform
+- How we work: https://nexin-systems.com/how-we-work
+- Pricing: https://nexin-systems.com/pricing
+- About: https://nexin-systems.com/about
+- Contact: https://nexin-systems.com/contact

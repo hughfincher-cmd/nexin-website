@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Platform — Nexin Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
+  --teal:#1D9E75;--teal-deep:#0F6E56;--teal-glow:rgba(29,158,117,0.10);
+  --blood:#C0413A;--skeleton:#3A5BC7;--muscles:#1D9E75;--immune:#7B3FA0;
+  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+  --r:8px;--r2:12px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:0.5px solid;margin-bottom:20px;}
+.tag-blood{color:#E87B74;background:rgba(192,65,58,0.12);border-color:rgba(192,65,58,0.25);}
+.tag-skeleton{color:#7B9BF0;background:rgba(58,91,199,0.12);border-color:rgba(58,91,199,0.25);}
+.tag-muscles{color:#5DCAA5;background:rgba(29,158,117,0.12);border-color:rgba(29,158,117,0.25);}
+.tag-immune{color:#B87FD4;background:rgba(123,63,160,0.12);border-color:rgba(123,63,160,0.25);}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04342C;font-size:14px;font-weight:500;padding:11px 26px;border-radius:6px;text-decoration:none;transition:background 0.18s;}
+.btn-primary:hover{background:#22B886;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.btn-ghost:hover{color:var(--text);}
+hr.rule{border:none;border-top:0.5px solid var(--border);}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;}
+.nav-cta:hover{background:#22B886 !important;color:#04342C !important;}
+
+/* PAGE HERO */
+.page-hero{padding:80px 0 72px;border-bottom:0.5px solid var(--border);position:relative;overflow:hidden;}
+.page-hero-glow{position:absolute;top:-20%;right:-10%;width:50%;height:100%;background:radial-gradient(ellipse,rgba(29,158,117,0.06) 0%,transparent 65%);pointer-events:none;}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:80px 80px;opacity:1;pointer-events:none;}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
+h1.page-h1{font-size:clamp(32px,4.5vw,56px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:16px;}
+.page-sub{font-size:18px;color:var(--text2);font-weight:300;line-height:1.7;max-width:580px;}
+
+/* PLATFORM OVERVIEW DIAGRAM */
+.platform-overview{padding:72px 0;border-bottom:0.5px solid var(--border);}
+.overview-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.overview-diagram{position:relative;}
+.body-system-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.body-system{border:0.5px solid var(--border);border-radius:var(--r2);padding:20px;background:var(--surface);transition:border-color 0.2s,background 0.2s;cursor:default;}
+.body-system:hover{background:var(--surface2);}
+.body-system.blood{border-top:2px solid var(--blood);}
+.body-system.skel{border-top:2px solid var(--skeleton);}
+.body-system.musc{border-top:2px solid var(--muscles);}
+.body-system.immu{border-top:2px solid var(--immune);}
+.bs-icon{font-size:20px;margin-bottom:10px;}
+.bs-product{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.bs-product.blood{color:#E87B74;}
+.bs-product.skel{color:#7B9BF0;}
+.bs-product.musc{color:#5DCAA5;}
+.bs-product.immu{color:#B87FD4;}
+.bs-name{font-size:14px;font-weight:500;margin-bottom:6px;}
+.bs-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+.nexin-connector{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;margin:12px 0;background:rgba(29,158,117,0.06);border:0.5px dashed rgba(29,158,117,0.3);border-radius:var(--r);}
+.nexin-connector span{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;}
+.overview-points{display:flex;flex-direction:column;gap:24px;}
+.overview-point{padding-left:20px;border-left:1px solid var(--border);}
+.overview-point-title{font-size:16px;font-weight:500;margin-bottom:6px;}
+.overview-point-body{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* PRODUCT SECTIONS */
+.product-section{padding:80px 0;border-bottom:0.5px solid var(--border);}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.product-layout.reverse{direction:rtl;}
+.product-layout.reverse > *{direction:ltr;}
+.product-header{margin-bottom:28px;}
+.product-h2{font-size:clamp(24px,3vw,38px);font-weight:300;letter-spacing:-0.02em;line-height:1.2;margin-bottom:8px;}
+.product-tagline{font-size:16px;color:var(--text2);font-weight:300;line-height:1.6;margin-bottom:24px;}
+.pain-list{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+.pain-item{display:flex;gap:12px;align-items:flex-start;}
+.pain-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.pain-text{font-size:14px;color:var(--text2);line-height:1.65;}
+.pain-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.product-cta{display:flex;gap:14px;align-items:center;margin-top:32px;}
+
+/* FEATURE TIERS */
+.feature-tiers{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;margin-bottom:24px;}
+.tier-label{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;display:block;}
+.tier-list{display:flex;flex-direction:column;gap:8px;}
+.tier-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);line-height:1.5;}
+.tier-check{flex-shrink:0;margin-top:2px;font-size:10px;}
+
+/* PIPELINE DIAGRAM */
+.pipeline{display:flex;flex-direction:column;gap:0;margin-bottom:24px;}
+.pipe-stage{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);margin-bottom:6px;position:relative;}
+.pipe-arrow{display:flex;justify-content:center;padding:4px 0;opacity:0.4;}
+.pipe-badge{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;flex-shrink:0;min-width:64px;text-align:center;}
+.pipe-name{font-size:13px;font-weight:500;}
+.pipe-desc{font-size:12px;color:var(--text2);}
+
+/* AGENT HIERARCHY */
+.agent-hierarchy{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;margin-bottom:24px;}
+.agent-row{display:flex;flex-direction:column;gap:10px;}
+.agent-card{display:flex;align-items:center;gap:14px;padding:12px 16px;border:0.5px solid var(--border);border-radius:var(--r);}
+.agent-role{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;flex-shrink:0;min-width:72px;text-align:center;}
+.agent-name{font-size:13px;font-weight:500;margin-bottom:2px;}
+.agent-desc{font-size:12px;color:var(--text2);}
+.agent-connector{display:flex;justify-content:center;opacity:0.3;font-size:12px;color:var(--text3);padding:2px 0;}
+
+/* LIFECYCLE */
+.lifecycle{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;}
+.lifecycle-stage{flex:1;min-width:80px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;}
+.lifecycle-num{font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:4px;}
+.lifecycle-name{font-size:11px;font-weight:500;}
+.lifecycle-arrow{display:flex;align-items:center;color:var(--text3);font-size:12px;padding-top:16px;}
+
+/* SUITE POSITION */
+.suite-position{background:rgba(29,158,117,0.05);border:0.5px solid rgba(29,158,117,0.2);border-radius:var(--r);padding:18px 22px;margin-top:24px;}
+.suite-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;}
+.suite-text{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* CTA STRIP */
+.cta-strip{padding:80px 0;background:var(--surface);}
+.cta-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.cta-strip-text h2{font-size:clamp(22px,2.8vw,34px);font-weight:300;letter-spacing:-0.02em;margin-bottom:10px;}
+.cta-strip-text p{font-size:16px;color:var(--text2);max-width:480px;}
+.cta-strip-actions{display:flex;gap:14px;flex-shrink:0;}
+
+/* FOOTER */
+footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+
+/* SECTION ANCHOR OFFSET */
+[id]{scroll-margin-top:80px;}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://nexin-systems.com/#organization",
+  "name": "Nexin Systems",
+  "alternateName": "Nexin",
+  "url": "https://nexin-systems.com",
+  "description": "Nexin Systems is an AI infrastructure platform for mid-market businesses. Four products: Data Bloodstream (data pipeline), Process Skeleton (workflow automation), Agentic Muscles (AI agent orchestration), and Immune System (model governance).",
+  "foundingDate": "2026",
+  "email": "team@nexinsystems.ai",
+  "sameAs": [
+    "https://www.linkedin.com/company/nexin-systems",
+    "https://nexinsystems.ai"
+  ],
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Data Engineering",
+    "AI Infrastructure",
+    "Machine Learning Operations",
+    "Agentic AI",
+    "Process Automation",
+    "Mid-Market Business Technology",
+    "Data Pipeline",
+    "Model Governance"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://nexin-systems.com/platform#software",
+  "name": "Nexin Systems Platform",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "AI Infrastructure",
+  "description": "A four-product AI operating platform for mid-market businesses.",
+  "featureList": [
+    "Bronze-Silver-Gold data medallion pipeline",
+    "500+ source connectors",
+    "Workflow automation with human-in-the-loop",
+    "AI agent orchestration via A2A protocol",
+    "7-stage model lifecycle management",
+    "SFT, DPO, GRPO and LoRA fine-tuning"
+  ],
+  "provider": {
+    "@id": "https://nexin-systems.com/#organization"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexin-systems.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Platform",
+      "item": "https://nexin-systems.com/platform"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Main navigation" role="navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexin Systems</a>
+    <div class="nav-links">
+      <a href="platform.html" class="active">Platform</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta" onclick="openDemoModal();return false;">Talk to us →</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<!-- PAGE HERO -->
+<section class="page-hero" aria-label="Page header">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="eyebrow">The platform</div>
+    <h1 class="page-h1">Four products.<br>One operating body.</h1>
+    <p class="page-sub">Each product delivers standalone value from day one. Together they form a complete AI-ready operating system — built on top of what your business already has.</p>
+    <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;">
+      <a href="#bloodstream" style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#E87B74;background:rgba(192,65,58,0.1);border:0.5px solid rgba(192,65,58,0.25);padding:7px 16px;border-radius:6px;text-decoration:none;transition:background 0.18s;" onmouseover="this.style.background='rgba(192,65,58,0.18)'" onmouseout="this.style.background='rgba(192,65,58,0.1)'">01 Bloodstream →</a>
+      <a href="#skeleton" style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#7B9BF0;background:rgba(58,91,199,0.1);border:0.5px solid rgba(58,91,199,0.25);padding:7px 16px;border-radius:6px;text-decoration:none;transition:background 0.18s;" onmouseover="this.style.background='rgba(58,91,199,0.18)'" onmouseout="this.style.background='rgba(58,91,199,0.1)'">02 Skeleton →</a>
+      <a href="#muscles" style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#5DCAA5;background:rgba(29,158,117,0.1);border:0.5px solid rgba(29,158,117,0.25);padding:7px 16px;border-radius:6px;text-decoration:none;transition:background 0.18s;" onmouseover="this.style.background='rgba(29,158,117,0.18)'" onmouseout="this.style.background='rgba(29,158,117,0.1)'">03 Muscles →</a>
+      <a href="#immune" style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#B87FD4;background:rgba(123,63,160,0.1);border:0.5px solid rgba(123,63,160,0.25);padding:7px 16px;border-radius:6px;text-decoration:none;transition:background 0.18s;" onmouseover="this.style.background='rgba(123,63,160,0.18)'" onmouseout="this.style.background='rgba(123,63,160,0.1)'">04 Immune System →</a>
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM OVERVIEW -->
+<section class="platform-overview" aria-label="Platform overview">
+  <div class="container">
+    <div class="overview-layout">
+      <div>
+        <div class="body-system-grid">
+          <div class="body-system blood">
+            <div style="width:20px;height:20px;color:#E87B74;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2C10 2 6 6.5 6 10C6 12.21 7.79 14 10 14C12.21 14 14 12.21 14 10C14 6.5 10 2 10 2Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><line x1="10" y1="14" x2="10" y2="18" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7.5" y1="16" x2="12.5" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <div class="bs-product blood">Data Bloodstream</div>
+            <div class="bs-name">Data Engine Room</div>
+            <div class="bs-desc">Clean, governed, AI-ready data. Always current.</div>
+          </div>
+          <div class="body-system skel">
+            <div style="width:20px;height:20px;color:#7B9BF0;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="2" x2="10" y2="18" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="4" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="6" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="4" y1="6" x2="6" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="16" y1="6" x2="14" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="6" y1="11" x2="5" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="11" x2="15" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <div class="bs-product skel">Process Skeleton</div>
+            <div class="bs-name">Process Scaffolding</div>
+            <div class="bs-desc">Every workflow mapped, automated, auditable.</div>
+          </div>
+          <div class="body-system musc">
+            <div style="width:20px;height:20px;color:#5DCAA5;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 13C3 13 4 9 7 8C9 7.5 10 9 10 9C10 9 11 7 13 7C16 7 17 10 17 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M3 13C3 15 5 16 7 15.5C8.5 15 9 14 10 14C11 14 11.5 15 13 15.5C15 16 17 15 17 13V10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <div class="bs-product musc">Agentic Muscles</div>
+            <div class="bs-name">Agentic Engine</div>
+            <div class="bs-desc">AI agent teams that execute and deliver outcomes.</div>
+          </div>
+          <div class="body-system immu">
+            <div style="width:20px;height:20px;color:#B87FD4;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1"/><line x1="10" y1="2" x2="10" y2="5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="10" y1="15" x2="10" y2="18" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="10" x2="5" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="15" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <div class="bs-product immu">Immune System</div>
+            <div class="bs-name">Pruning Engine</div>
+            <div class="bs-desc">Models that improve with every run. Governed.</div>
+          </div>
+        </div>
+        <div class="nexin-connector" style="margin-top:16px;">
+          <span>— Nexin Systems layer above your stack —</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <span style="font-size:11px;color:var(--text3);background:var(--surface);border:0.5px solid var(--border);padding:4px 10px;border-radius:20px;">Salesforce</span>
+          <span style="font-size:11px;color:var(--text3);background:var(--surface);border:0.5px solid var(--border);padding:4px 10px;border-radius:20px;">NetSuite</span>
+          <span style="font-size:11px;color:var(--text3);background:var(--surface);border:0.5px solid var(--border);padding:4px 10px;border-radius:20px;">HubSpot</span>
+          <span style="font-size:11px;color:var(--text3);background:var(--surface);border:0.5px solid var(--border);padding:4px 10px;border-radius:20px;">SAP</span>
+          <span style="font-size:11px;color:var(--text3);background:var(--surface);border:0.5px solid var(--border);padding:4px 10px;border-radius:20px;">+ 500 more</span>
+        </div>
+      </div>
+      <div class="overview-points">
+        <div class="overview-point">
+          <div class="overview-point-title">Modular by design</div>
+          <p class="overview-point-body">Buy what you need. Each product stands alone and delivers value from day one. Start with the Data Engine Room, prove the value in 4 weeks, and expand when ready. No monolith. No lock-in.</p>
+        </div>
+        <div class="overview-point">
+          <div class="overview-point-title">Custom, not configured</div>
+          <p class="overview-point-body">Off-the-shelf platforms give you software and a manual. We deliver a solution built around your data, your processes, and your specific AI objectives. The platform is the engine. The solution is bespoke.</p>
+        </div>
+        <div class="overview-point">
+          <div class="overview-point-title">The integration is the product</div>
+          <p class="overview-point-body">Bloodstream feeds Skeleton. Skeleton orchestrates Muscles. Muscles improves through the Immune System. Each product compounds the others. That flywheel is what no point solution can replicate.</p>
+        </div>
+        <div class="overview-point">
+          <div class="overview-point-title">Vendor-operated infrastructure</div>
+          <p class="overview-point-body">Databricks, Azure, Airbyte — all vendor-operated. Clients bring their data. We bring everything else. No cloud contract required, no data engineering team, no integration project to manage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- ── BLOODSTREAM ── -->
+<article class="product-section" id="bloodstream">
+  <div class="container">
+    <div class="product-layout">
+      <div>
+        <span class="tag tag-blood">01 — Data Bloodstream</span>
+        <div class="product-header">
+          <h2 class="product-h2">Data Engine Room</h2>
+          <p class="product-tagline">Connects every system. Cleans everything. Delivers AI-ready data.</p>
+        </div>
+        <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px;">The bloodstream carries what the body needs to function. Without it, nothing works. The Data Engine Room is the same — it connects every source system, cleans and unifies your data, and delivers AI-ready Master Data to every downstream system. Your AI is only as good as the data underneath it. We fix the foundation.</p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#E87B74;"></div>
+            <div><div class="pain-title">Data is everywhere — and nowhere</div><div class="pain-text">CRM, ERP, databases, spreadsheets. No single source of truth. Every team has a different number for the same metric.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#E87B74;"></div>
+            <div><div class="pain-title">AI projects stall at the data layer</div><div class="pain-text">60% of enterprise AI projects fail due to data quality. LLMs amplify bad data catastrophically. This is the #1 AI blocker.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#E87B74;"></div>
+            <div><div class="pain-title">Data means nothing to AI without semantics</div><div class="pain-text">Even clean data fails LLMs without context. 'ARR', 'revenue', 'bookings' all mean different things. Without an ontology, AI guesses.</div></div>
+          </div>
+        </div>
+        <div class="product-cta">
+          <a href="contact.html" class="btn-primary">Talk to us →</a>
+          <a href="demos/nova-demo/" class="btn-ghost">See live demo →</a>
+        </div>
+      </div>
+      <div>
+        <!-- Scientific molecular visual: red blood cells -->
+        <div style="background:#09090F;border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:20px;">
+          <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="440" height="120" fill="#09090F"/>
+            <radialGradient id="bglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(192,65,58,0.1)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+            <ellipse cx="220" cy="60" rx="200" ry="55" fill="url(#bglow)"/>
+            <!-- RBC 1 -->
+            <ellipse cx="80" cy="60" rx="34" ry="26" fill="none" stroke="rgba(192,65,58,0.6)" stroke-width="1"/>
+            <ellipse cx="80" cy="60" rx="20" ry="12" fill="none" stroke="rgba(192,65,58,0.3)" stroke-width="0.5"/>
+            <ellipse cx="80" cy="60" rx="34" ry="8" fill="rgba(192,65,58,0.06)"/>
+            <!-- RBC 2 -->
+            <ellipse cx="180" cy="42" rx="28" ry="22" fill="none" stroke="rgba(192,65,58,0.5)" stroke-width="1" transform="rotate(-12,180,42)"/>
+            <ellipse cx="180" cy="42" rx="16" ry="10" fill="none" stroke="rgba(192,65,58,0.25)" stroke-width="0.5" transform="rotate(-12,180,42)"/>
+            <!-- RBC 3 -->
+            <ellipse cx="280" cy="72" rx="32" ry="24" fill="none" stroke="rgba(192,65,58,0.55)" stroke-width="1" transform="rotate(8,280,72)"/>
+            <ellipse cx="280" cy="72" rx="18" ry="11" fill="none" stroke="rgba(192,65,58,0.25)" stroke-width="0.5" transform="rotate(8,280,72)"/>
+            <!-- RBC 4 -->
+            <ellipse cx="380" cy="50" rx="30" ry="23" fill="none" stroke="rgba(192,65,58,0.45)" stroke-width="1" transform="rotate(-5,380,50)"/>
+            <!-- Flow lines -->
+            <path d="M20 80 Q110 20 200 75 Q290 130 380 70" fill="none" stroke="rgba(192,65,58,0.2)" stroke-width="0.8" stroke-dasharray="4 4"/>
+            <text x="220" y="112" font-family="DM Mono,monospace" font-size="8" fill="rgba(192,65,58,0.4)" text-anchor="middle" letter-spacing="0.12em">DATA BLOODSTREAM — ERYTHROCYTE REFERENCE</text>
+          </svg>
+        </div>
+        <!-- MEDALLION PIPELINE -->
+        <div style="margin-bottom:20px;">
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;">Medallion pipeline</p>
+          <div class="pipeline">
+            <div class="pipe-stage">
+              <span class="pipe-badge" style="background:rgba(192,65,58,0.15);color:#E87B74;border:0.5px solid rgba(192,65,58,0.3);">Bronze</span>
+              <div><div class="pipe-name">Raw ingestion</div><div class="pipe-desc">Data lands as-is from every source system. Append-only.</div></div>
+            </div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage">
+              <span class="pipe-badge" style="background:rgba(58,91,199,0.15);color:#7B9BF0;border:0.5px solid rgba(58,91,199,0.3);">Silver</span>
+              <div><div class="pipe-name">Business logic applied</div><div class="pipe-desc">Rules, cleaning, schema mapping. DQ checks at every field.</div></div>
+            </div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage" style="border-color:rgba(29,158,117,0.4);">
+              <span class="pipe-badge" style="background:rgba(29,158,117,0.15);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.3);">Gold</span>
+              <div><div class="pipe-name">Master Data — AI-ready</div><div class="pipe-desc">Canonical entity tables. Identity-resolved. Semantically enriched.</div></div>
+            </div>
+          </div>
+          <div style="background:rgba(29,158,117,0.06);border:0.5px solid rgba(29,158,117,0.2);border-radius:var(--r);padding:12px 16px;margin-top:8px;">
+            <p style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;margin-bottom:4px;">+ Semantic mesh layer</p>
+            <p style="font-size:12px;color:var(--text2);">AI-generated ontology sits above Gold — enabling LLM queries with business-level precision.</p>
+          </div>
+        </div>
+        <div class="feature-tiers">
+          <span class="tier-label" style="color:#E87B74;">Table stakes — ships at launch</span>
+          <div class="tier-list">
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>500+ pre-built connectors via Airbyte OEM</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Automated DQ: nulls, dupes, type errors</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Identity resolution across all sources</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Data lineage + full audit trail</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Version history and rollback</div>
+          </div>
+        </div>
+        <div class="feature-tiers">
+          <span class="tier-label" style="color:var(--teal);">Moat builders — differentiated</span>
+          <div class="tier-list">
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>AI-generated ontology from Gold table patterns</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Semantic proximity mesh for LLM queries</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>AI rule extraction from documents and video</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Vendor-operated multi-tenant Databricks</div>
+          </div>
+        </div>
+        <div class="suite-position">
+          <p class="suite-label">Suite position</p>
+          <p class="suite-text">Standalone product — or feeds directly into Process Scaffolding, Agentic Engine, and Pruning Engine as the data foundation for the entire platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- ── SKELETON ── -->
+<article class="product-section" id="skeleton">
+  <div class="container">
+    <div class="product-layout reverse">
+      <div>
+        <span class="tag tag-skeleton">02 — Process Skeleton</span>
+        <div class="product-header">
+          <h2 class="product-h2">Process Scaffolding</h2>
+          <p class="product-tagline">Every business process — mapped, automated, and running.</p>
+        </div>
+        <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px;">A skeleton gives a body its structure. Without it, there's no shape — no repeatable form that lets everything else function. Process Scaffolding maps every business workflow and runs it — sequencing AI agent steps, human tasks, ETL, and system calls. Tribal knowledge becomes infrastructure. Every decision is logged. Nothing gets dropped.</p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#7B9BF0;"></div>
+            <div><div class="pain-title">Workflows live in people's heads</div><div class="pain-text">When key people leave, tribal knowledge leaves with them. Quality degrades silently until something breaks.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#7B9BF0;"></div>
+            <div><div class="pain-title">Tasks get dropped between systems</div><div class="pain-text">Handoffs happen in email. Steps are missed. Nobody has a real-time view of where a process is or what's blocking it.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#7B9BF0;"></div>
+            <div><div class="pain-title">Nothing is repeatable at scale</div><div class="pain-text">Running 3 campaigns is manageable. Running 10 requires a system. The bottleneck isn't people — it's process infrastructure.</div></div>
+          </div>
+        </div>
+        <div class="product-cta">
+          <a href="contact.html" class="btn-primary">Talk to us →</a>
+          <a href="demos/nova-demo/" class="btn-ghost">See live demo →</a>
+        </div>
+      </div>
+      <div>
+        <!-- WORKFLOW STEP TYPES -->
+        <div style="margin-bottom:20px;">
+        <!-- Scientific molecular visual: bone microstructure -->
+        <div style="background:#09090F;border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:20px;">
+          <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="440" height="120" fill="#09090F"/>
+            <radialGradient id="sglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(58,91,199,0.1)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+            <ellipse cx="220" cy="60" rx="200" ry="55" fill="url(#sglow)"/>
+            <!-- Haversian canal cross-sections (osteon) -->
+            <circle cx="80" cy="60" r="30" fill="none" stroke="rgba(58,91,199,0.5)" stroke-width="0.8"/>
+            <circle cx="80" cy="60" r="22" fill="none" stroke="rgba(58,91,199,0.4)" stroke-width="0.8"/>
+            <circle cx="80" cy="60" r="14" fill="none" stroke="rgba(58,91,199,0.4)" stroke-width="0.8"/>
+            <circle cx="80" cy="60" r="6" fill="rgba(58,91,199,0.2)" stroke="rgba(58,91,199,0.6)" stroke-width="1"/>
+            <circle cx="180" cy="45" r="24" fill="none" stroke="rgba(58,91,199,0.4)" stroke-width="0.8"/>
+            <circle cx="180" cy="45" r="16" fill="none" stroke="rgba(58,91,199,0.3)" stroke-width="0.8"/>
+            <circle cx="180" cy="45" r="6" fill="rgba(58,91,199,0.15)" stroke="rgba(58,91,199,0.5)" stroke-width="1"/>
+            <circle cx="300" cy="68" r="26" fill="none" stroke="rgba(58,91,199,0.4)" stroke-width="0.8"/>
+            <circle cx="300" cy="68" r="17" fill="none" stroke="rgba(58,91,199,0.3)" stroke-width="0.8"/>
+            <circle cx="300" cy="68" r="7" fill="rgba(58,91,199,0.15)" stroke="rgba(58,91,199,0.5)" stroke-width="1"/>
+            <circle cx="390" cy="50" r="20" fill="none" stroke="rgba(58,91,199,0.35)" stroke-width="0.8"/>
+            <circle cx="390" cy="50" r="7" fill="rgba(58,91,199,0.1)" stroke="rgba(58,91,199,0.4)" stroke-width="1"/>
+            <!-- Canaliculi -->
+            <line x1="80" y1="30" x2="80" y2="12" stroke="rgba(58,91,199,0.2)" stroke-width="0.5"/>
+            <line x1="80" y1="90" x2="80" y2="108" stroke="rgba(58,91,199,0.2)" stroke-width="0.5"/>
+            <line x1="50" y1="60" x2="32" y2="60" stroke="rgba(58,91,199,0.2)" stroke-width="0.5"/>
+            <line x1="110" y1="60" x2="128" y2="60" stroke="rgba(58,91,199,0.2)" stroke-width="0.5"/>
+            <text x="220" y="112" font-family="DM Mono,monospace" font-size="8" fill="rgba(58,91,199,0.4)" text-anchor="middle" letter-spacing="0.12em">PROCESS SKELETON — OSTEON CROSS-SECTION</text>
+          </svg>
+        </div>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;">Example: Campaign brief → launch</p>
+          <div class="pipeline">
+            <div class="pipe-stage"><span class="pipe-badge" style="background:rgba(29,158,117,0.12);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.25);">Trigger</span><div><div class="pipe-name">Campaign brief received</div><div class="pipe-desc">Workflow fires automatically</div></div></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage"><span class="pipe-badge" style="background:rgba(58,91,199,0.12);color:#7B9BF0;border:0.5px solid rgba(58,91,199,0.25);">ETL</span><div><div class="pipe-name">Create filters &amp; query data</div><div class="pipe-desc">Bloodstream queried for segment</div></div></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage"><span class="pipe-badge" style="background:rgba(29,158,117,0.12);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.25);">AI Agent</span><div><div class="pipe-name">Write &amp; review copy variants</div><div class="pipe-desc">Muscles agent team executes</div></div></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage"><span class="pipe-badge" style="background:rgba(192,65,58,0.12);color:#E87B74;border:0.5px solid rgba(192,65,58,0.25);">Human</span><div><div class="pipe-name">Review &amp; approve top 2</div><div class="pipe-desc">Human in the loop — your team</div></div></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-stage" style="border-color:rgba(29,158,117,0.3);"><span class="pipe-badge" style="background:rgba(29,158,117,0.12);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.25);">System</span><div><div class="pipe-name">Load into campaign manager</div><div class="pipe-desc">Automated handoff to Klaviyo</div></div></div>
+          </div>
+        </div>
+        <div class="feature-tiers">
+          <span class="tier-label" style="color:#7B9BF0;">Step types</span>
+          <div class="tier-list">
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>ETL — data transformation and pipeline steps</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Human task — assigned review, approval, edit</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>AI agent — Muscles agent team as a step type</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>System API — webhook, CRM push, delivery</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✓</span>Approval gate — named approver, full audit log</div>
+          </div>
+        </div>
+        <div class="suite-position">
+          <p class="suite-label">Suite position</p>
+          <p class="suite-text">Standalone product — or the central orchestration backbone that coordinates every other product in the platform as step types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- ── MUSCLES ── -->
+<article class="product-section" id="muscles">
+  <div class="container">
+    <div class="product-layout">
+      <div>
+        <span class="tag tag-muscles">03 — Agentic Muscles</span>
+        <div class="product-header">
+          <h2 class="product-h2">Agentic Engine</h2>
+          <p class="product-tagline">AI agent teams that activate, execute, and deliver — autonomously.</p>
+        </div>
+        <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px;">Muscles are what make the body act. They convert intent into force. The Agentic Engine is the orchestration layer that sits above every AI point solution — building and deploying your own agents, and coordinating third-party agents via A2A protocol. Tasks that took teams hours, agents handle end-to-end. Humans review key outputs. Everything else runs automatically.</p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#5DCAA5;"></div>
+            <div><div class="pain-title">Point solution agents don't talk to each other</div><div class="pain-text">Salesforce, ServiceNow, HubSpot — each has its own AI agent. Each operates in a silo. No cross-platform handoff.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#5DCAA5;"></div>
+            <div><div class="pain-title">Agents complete tasks, not workflows</div><div class="pain-text">An agent can write an email. A complete campaign requires 12 interconnected steps. Single agents can't close that loop.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#5DCAA5;"></div>
+            <div><div class="pain-title">Nobody can see what agents are doing</div><div class="pain-text">When 10 agents run across 4 systems, visibility collapses. Auditability is an afterthought — not designed in.</div></div>
+          </div>
+        </div>
+        <div class="product-cta">
+          <a href="contact.html" class="btn-primary">Talk to us →</a>
+          <a href="demos/nova-demo/" class="btn-ghost">See live demo →</a>
+        </div>
+      </div>
+      <div>
+        <!-- Scientific molecular visual: muscle fibre sarcomere -->
+        <div style="background:#09090F;border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:20px;">
+          <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="440" height="120" fill="#09090F"/>
+            <radialGradient id="mglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(29,158,117,0.1)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+            <ellipse cx="220" cy="60" rx="200" ry="55" fill="url(#mglow)"/>
+            <!-- Sarcomere banding pattern — Z lines, A bands, I bands -->
+            <rect x="20" y="30" width="400" height="60" fill="none" stroke="rgba(29,158,117,0.15)" stroke-width="0.5" rx="2"/>
+            <!-- Z lines -->
+            <line x1="20" y1="30" x2="20" y2="90" stroke="rgba(29,158,117,0.7)" stroke-width="1.5"/>
+            <line x1="110" y1="30" x2="110" y2="90" stroke="rgba(29,158,117,0.7)" stroke-width="1.5"/>
+            <line x1="200" y1="30" x2="200" y2="90" stroke="rgba(29,158,117,0.7)" stroke-width="1.5"/>
+            <line x1="290" y1="30" x2="290" y2="90" stroke="rgba(29,158,117,0.7)" stroke-width="1.5"/>
+            <line x1="380" y1="30" x2="380" y2="90" stroke="rgba(29,158,117,0.7)" stroke-width="1.5"/>
+            <!-- A bands (thick filaments) -->
+            <rect x="35" y="38" width="60" height="44" fill="rgba(29,158,117,0.12)" rx="1"/>
+            <rect x="125" y="38" width="60" height="44" fill="rgba(29,158,117,0.12)" rx="1"/>
+            <rect x="215" y="38" width="60" height="44" fill="rgba(29,158,117,0.12)" rx="1"/>
+            <rect x="305" y="38" width="60" height="44" fill="rgba(29,158,117,0.12)" rx="1"/>
+            <!-- Myosin filaments -->
+            <line x1="40" y1="48" x2="100" y2="48" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="40" y1="60" x2="100" y2="60" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="40" y1="72" x2="100" y2="72" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="130" y1="48" x2="190" y2="48" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="130" y1="60" x2="190" y2="60" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="130" y1="72" x2="190" y2="72" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="220" y1="48" x2="280" y2="48" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="220" y1="60" x2="280" y2="60" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="220" y1="72" x2="280" y2="72" stroke="rgba(29,158,117,0.5)" stroke-width="1.5"/>
+            <line x1="310" y1="48" x2="370" y2="48" stroke="rgba(29,158,117,0.45)" stroke-width="1.5"/>
+            <line x1="310" y1="60" x2="370" y2="60" stroke="rgba(29,158,117,0.45)" stroke-width="1.5"/>
+            <line x1="310" y1="72" x2="370" y2="72" stroke="rgba(29,158,117,0.45)" stroke-width="1.5"/>
+            <text x="220" y="112" font-family="DM Mono,monospace" font-size="8" fill="rgba(29,158,117,0.4)" text-anchor="middle" letter-spacing="0.12em">AGENTIC MUSCLES — SARCOMERE STRUCTURE</text>
+          </svg>
+        </div>
+        <!-- AGENT HIERARCHY -->
+        <div class="agent-hierarchy">
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;">Agent team structure</p>
+          <div class="agent-row">
+            <div class="agent-card" style="border-color:rgba(29,158,117,0.35);background:rgba(29,158,117,0.05);">
+              <span class="agent-role" style="background:rgba(29,158,117,0.12);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.25);">Manager</span>
+              <div><div class="agent-name">Objective decomposition</div><div class="agent-desc">Receives the task. Breaks it down and directs the team.</div></div>
+            </div>
+            <div class="agent-connector">↓ delegates ↓</div>
+            <div class="agent-card">
+              <span class="agent-role" style="background:rgba(123,63,160,0.12);color:#B87FD4;border:0.5px solid rgba(123,63,160,0.25);">Reviewer</span>
+              <div><div class="agent-name">Quality control</div><div class="agent-desc">Checks every output before it propagates. Flags issues.</div></div>
+            </div>
+            <div class="agent-connector">↓ checks ↓</div>
+            <div class="agent-card">
+              <span class="agent-role" style="background:rgba(192,65,58,0.12);color:#E87B74;border:0.5px solid rgba(192,65,58,0.25);">Operator</span>
+              <div><div class="agent-name">Task execution</div><div class="agent-desc">Focused, autonomous, accountable. Executes and returns outputs.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-tiers">
+          <span class="tier-label" style="color:#5DCAA5;">A2A protocol — the differentiator</span>
+          <div class="tier-list">
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Linux Foundation open standard — Google, Microsoft, Salesforce, AWS</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Any agent, any platform — Salesforce → Google → ServiceNow</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Typed task contracts — structured input/output per agent call</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Unified observability across own and third-party agents</div>
+          </div>
+        </div>
+        <div class="suite-position">
+          <p class="suite-label">Suite position</p>
+          <p class="suite-text">Standalone product — or plugs into Process Scaffolding as an AI agent step type, triggered by the workflow and returning outputs automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── IMMUNE SYSTEM ── -->
+<article class="product-section" id="immune">
+  <div class="container">
+    <div class="product-layout reverse">
+      <div>
+        <span class="tag tag-immune">04 — Immune System</span>
+        <div class="product-header">
+          <h2 class="product-h2">Pruning Engine</h2>
+          <p class="product-tagline">Every model in your business — improving with every run.</p>
+        </div>
+        <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px;">The immune system detects what isn't working, corrects it, and keeps everything healthy. The Pruning Engine does the same for your AI models. It takes any LLM from base to production and keeps it improving — using the latest fine-tuning methods so the technology does the heavy lifting. It ships model improvements like software releases: versioned, human-approved, deployed with a single action.</p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#B87FD4;"></div>
+            <div><div class="pain-title">Models degrade silently after deployment</div><div class="pain-text">Drift happens. Use cases change. Most organisations have no systematic way to detect when a live model is underperforming.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#B87FD4;"></div>
+            <div><div class="pain-title">Fine-tuning requires research expertise most teams don't have</div><div class="pain-text">DPO, GRPO, LoRA, RLHF — the methods that produce the best models require ML research skills most mid-market teams don't employ.</div></div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-dot" style="background:#B87FD4;"></div>
+            <div><div class="pain-title">No governed path from evaluation to production</div><div class="pain-text">Evaluation and deployment are disconnected. No formal promotion gate, no human sign-off record, no audit trail.</div></div>
+          </div>
+        </div>
+        <div class="product-cta">
+          <a href="contact.html" class="btn-primary">Talk to us →</a>
+          <a href="demos/nova-demo/" class="btn-ghost">See live demo →</a>
+        </div>
+      </div>
+      <div>
+        <!-- 7-STAGE LIFECYCLE -->
+        <div style="margin-bottom:20px;">
+        <!-- Scientific molecular visual: immune cell network -->
+        <div style="background:#09090F;border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:20px;">
+          <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="440" height="120" fill="#09090F"/>
+            <radialGradient id="iglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(123,63,160,0.1)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+            <ellipse cx="220" cy="60" rx="200" ry="55" fill="url(#iglow)"/>
+            <!-- T-cell with receptor spikes -->
+            <circle cx="80" cy="60" r="22" fill="rgba(123,63,160,0.1)" stroke="rgba(123,63,160,0.6)" stroke-width="1"/>
+            <circle cx="80" cy="60" r="10" fill="rgba(123,63,160,0.2)" stroke="rgba(123,63,160,0.4)" stroke-width="0.8"/>
+            <!-- T-cell receptors -->
+            <line x1="80" y1="38" x2="80" y2="28" stroke="rgba(123,63,160,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="80" y1="82" x2="80" y2="92" stroke="rgba(123,63,160,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="58" y1="60" x2="48" y2="60" stroke="rgba(123,63,160,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="102" y1="60" x2="112" y2="60" stroke="rgba(123,63,160,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="64" y1="44" x2="57" y2="37" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="96" y1="44" x2="103" y2="37" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="64" y1="76" x2="57" y2="83" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="96" y1="76" x2="103" y2="83" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <!-- B-cell -->
+            <circle cx="220" cy="55" r="18" fill="rgba(123,63,160,0.08)" stroke="rgba(123,63,160,0.5)" stroke-width="1"/>
+            <circle cx="220" cy="55" r="8" fill="rgba(123,63,160,0.15)" stroke="rgba(123,63,160,0.35)" stroke-width="0.8"/>
+            <line x1="220" y1="37" x2="220" y2="29" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="220" y1="73" x2="220" y2="81" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="202" y1="55" x2="194" y2="55" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="238" y1="55" x2="246" y2="55" stroke="rgba(123,63,160,0.4)" stroke-width="1" stroke-linecap="round"/>
+            <!-- NK cell -->
+            <circle cx="360" cy="62" r="20" fill="rgba(123,63,160,0.08)" stroke="rgba(123,63,160,0.45)" stroke-width="1"/>
+            <circle cx="360" cy="62" r="9" fill="rgba(123,63,160,0.15)" stroke="rgba(123,63,160,0.3)" stroke-width="0.8"/>
+            <line x1="360" y1="42" x2="360" y2="34" stroke="rgba(123,63,160,0.35)" stroke-width="1" stroke-linecap="round"/>
+            <line x1="360" y1="82" x2="360" y2="90" stroke="rgba(123,63,160,0.35)" stroke-width="1" stroke-linecap="round"/>
+            <!-- Communication lines between cells -->
+            <path d="M102 60 Q150 30 202 55" fill="none" stroke="rgba(123,63,160,0.2)" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <path d="M238 55 Q295 35 340 55" fill="none" stroke="rgba(123,63,160,0.2)" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <!-- Pulsing indicators -->
+            <circle cx="80" cy="60" r="28" fill="none" stroke="rgba(123,63,160,0.15)" stroke-width="0.5"><animate attributeName="r" values="22;32;22" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/></circle>
+            <text x="220" y="112" font-family="DM Mono,monospace" font-size="8" fill="rgba(123,63,160,0.4)" text-anchor="middle" letter-spacing="0.12em">IMMUNE SYSTEM — T-CELL / B-CELL / NK-CELL</text>
+          </svg>
+        </div>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;">7-stage model lifecycle</p>
+          <div class="lifecycle">
+            <div class="lifecycle-stage"><div class="lifecycle-num">01</div><div class="lifecycle-name">Base input</div></div>
+            <div class="lifecycle-arrow">›</div>
+            <div class="lifecycle-stage"><div class="lifecycle-num">02</div><div class="lifecycle-name">Eval builder</div></div>
+            <div class="lifecycle-arrow">›</div>
+            <div class="lifecycle-stage"><div class="lifecycle-num">03</div><div class="lifecycle-name">Fine-tune</div></div>
+            <div class="lifecycle-arrow">›</div>
+            <div class="lifecycle-stage"><div class="lifecycle-num">04</div><div class="lifecycle-name">Version control</div></div>
+          </div>
+          <div class="lifecycle" style="margin-top:6px;">
+            <div class="lifecycle-stage" style="border-color:rgba(123,63,160,0.4);background:rgba(123,63,160,0.06);">
+              <div class="lifecycle-num" style="color:#B87FD4;">05</div>
+              <div class="lifecycle-name">Production gate</div>
+            </div>
+            <div class="lifecycle-arrow">›</div>
+            <div class="lifecycle-stage"><div class="lifecycle-num">06</div><div class="lifecycle-name">Production</div></div>
+            <div class="lifecycle-arrow">›</div>
+            <div class="lifecycle-stage"><div class="lifecycle-num">07</div><div class="lifecycle-name">Post-prod monitor</div></div>
+          </div>
+          <div style="background:rgba(123,63,160,0.06);border:0.5px solid rgba(123,63,160,0.2);border-radius:var(--r);padding:12px 16px;margin-top:8px;">
+            <p style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:#B87FD4;text-transform:uppercase;margin-bottom:4px;">Stage 05 — Hard gate</p>
+            <p style="font-size:12px;color:var(--text2);">Human sign-off required. No exceptions. Named approver. Immutable audit trail. No model enters production without approval.</p>
+          </div>
+        </div>
+        <div class="feature-tiers">
+          <span class="tier-label" style="color:#B87FD4;">Fine-tuning methods</span>
+          <div class="tier-list">
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>SFT — supervised fine-tuning on labelled pairs</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>DPO — preference-based training</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>GRPO — verifiable reward-based training</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>LoRA — parameter-efficient fine-tuning</div>
+            <div class="tier-item"><span class="tier-check" style="color:var(--teal);">✦</span>Synthetic training data generation</div>
+          </div>
+        </div>
+        <div class="suite-position">
+          <p class="suite-label">Suite position</p>
+          <p class="suite-text">Wedge product for any model rollout — or feeds fine-tuned models directly into every other product in the platform. Every run's learning compounds into the next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-inner">
+      <div class="cta-strip-text">
+        <h2>Your business already has the brains.<br>We give it the body.</h2>
+        <p>Start with one product. Prove value in 4 weeks. Expand when ready. Our Field Delivery Engineers do the work — you get the outcome.</p>
+      </div>
+      <div class="cta-strip-actions">
+        <a href="contact.html" class="btn-primary">Talk to us →</a>
+        <a href="how-we-work.html" class="btn-ghost">How we work →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer role="contentinfo">
+  <a href="index.html" class="footer-logo">Nexin Systems</a>
+  <div class="footer-links">
+    <a href="platform.html">Platform</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Nexin Systems</span>
+</footer>
+
+
+<!-- REQUEST DEMO MODAL -->
+<div id="demo-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#111119;border:0.5px solid #2A2A38;border-radius:12px;padding:40px;max-width:480px;width:90%;position:relative;">
+    <button onclick="closeDemoModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#8E8D85;font-size:20px;cursor:pointer;line-height:1;">×</button>
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#1D9E75;text-transform:uppercase;margin-bottom:12px;">Request a demo</p>
+    <h3 style="font-size:22px;font-weight:300;color:#F0EFE8;margin-bottom:8px;">See Nexin in action</h3>
+    <p style="font-size:14px;color:#8E8D85;margin-bottom:28px;">We'll show you the platform on your data, in your context. Takes 30 minutes.</p>
+    <form id="demo-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Name</label>
+          <input id="demo-name" type="text" placeholder="Sarah Chen" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Company</label>
+          <input id="demo-company" type="text" placeholder="Acme Ltd" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      </div>
+      <div style="margin-bottom:12px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Work email *</label>
+        <input id="demo-email" type="email" placeholder="sarah@company.com" required style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      <div style="margin-bottom:24px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Anything specific you'd like to see?</label>
+        <textarea id="demo-message" rows="3" placeholder="e.g. How data ingestion works, the ontology explorer, multi-tenant setup..." style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;box-sizing:border-box;"></textarea></div>
+      <button type="submit" id="demo-submit-btn" style="width:100%;background:#1D9E75;color:#04342C;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;">Request demo →</button>
+      <p id="demo-success" style="display:none;text-align:center;color:#1D9E75;font-size:14px;margin-top:16px;">✓ Got it. We'll be in touch within one business day.</p>
+      <p id="demo-error" style="display:none;text-align:center;color:#E87B74;font-size:14px;margin-top:16px;">Something went wrong. Email us at team@nexinsystems.ai</p>
+    </form>
+  </div>
+</div>
+
+<script>
+function openDemoModal(){
+  var el=document.getElementById('demo-overlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeDemoModal(){
+  document.getElementById('demo-overlay').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('demo-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeDemoModal();
+});
+document.getElementById('demo-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('demo-submit-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  try{
+    var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'demo',name:document.getElementById('demo-name').value,
+        company:document.getElementById('demo-company').value,
+        email:document.getElementById('demo-email').value,
+        message:document.getElementById('demo-message').value})});
+    if(res.ok){
+      document.getElementById('demo-form').style.display='none';
+      document.getElementById('demo-success').style.display='block';
+    }else throw new Error();
+  }catch(err){
+    btn.textContent='Request demo →';btn.disabled=false;
+    document.getElementById('demo-error').style.display='block';
+  }
+});
+</script>
+
+</body>
+</html>

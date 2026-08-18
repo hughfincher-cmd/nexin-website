@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Nexin Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
+  --teal:#1D9E75;--teal-glow:rgba(29,158,117,0.10);
+  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+  --r:8px;--r2:12px;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04342C;font-size:14px;font-weight:500;padding:11px 26px;border-radius:6px;text-decoration:none;transition:background 0.18s;}
+.btn-primary:hover{background:#22B886;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.btn-ghost:hover{color:var(--text);}
+
+nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;}
+
+.page-hero{padding:80px 0 72px;border-bottom:0.5px solid var(--border);position:relative;overflow:hidden;}
+.page-hero-glow{position:absolute;top:-20%;right:-10%;width:50%;height:100%;background:radial-gradient(ellipse,rgba(29,158,117,0.06) 0%,transparent 65%);pointer-events:none;}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:80px 80px;opacity:1;pointer-events:none;}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
+h1.page-h1{font-size:clamp(32px,4.5vw,56px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:16px;}
+.page-sub{font-size:18px;color:var(--text2);font-weight:300;line-height:1.7;max-width:580px;}
+
+section.s{padding:80px 0;border-top:0.5px solid var(--border);}
+.s-head{max-width:580px;margin-bottom:48px;}
+.s-head h2{font-size:clamp(22px,3vw,38px);font-weight:300;letter-spacing:-0.02em;line-height:1.2;margin-bottom:14px;}
+.s-head p{font-size:16px;color:var(--text2);line-height:1.7;}
+
+/* THE IDEA */
+.idea-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.idea-statement{font-family:var(--serif);font-size:clamp(22px,3vw,36px);font-style:italic;font-weight:300;line-height:1.4;color:var(--text);margin-bottom:28px;border-left:2px solid var(--teal);padding-left:24px;}
+.idea-body{font-size:15px;color:var(--text2);line-height:1.75;}
+.idea-body p+p{margin-top:16px;}
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.contrast-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:20px;}
+.contrast-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.contrast-title{font-size:15px;font-weight:500;margin-bottom:8px;}
+.contrast-body{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* THE NAME */
+.name-layout{display:grid;grid-template-columns:2fr 1fr;gap:64px;align-items:start;}
+.name-word{font-size:clamp(48px,8vw,96px);font-weight:200;letter-spacing:-0.03em;color:var(--teal);line-height:1;margin-bottom:16px;font-family:var(--mono);}
+.name-definition{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:24px;}
+.name-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:24px;}
+.name-card-title{font-size:14px;font-weight:500;margin-bottom:8px;}
+.name-card-body{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* MISSION */
+.mission-statement{font-size:clamp(20px,2.8vw,32px);font-weight:300;letter-spacing:-0.02em;line-height:1.4;max-width:760px;margin-bottom:40px;}
+.mission-statement em{font-style:normal;color:var(--teal);}
+.mission-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pillar{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:24px;}
+.pillar-num{font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:12px;}
+.pillar-title{font-size:15px;font-weight:500;margin-bottom:8px;}
+.pillar-body{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* CTA STRIP */
+.cta-strip{padding:80px 0;background:var(--surface);}
+.cta-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.cta-strip-text h2{font-size:clamp(22px,2.8vw,34px);font-weight:300;letter-spacing:-0.02em;margin-bottom:10px;}
+.cta-strip-text p{font-size:16px;color:var(--text2);max-width:480px;}
+.cta-strip-actions{display:flex;gap:14px;flex-shrink:0;}
+
+footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://nexin-systems.com/#organization",
+  "name": "Nexin Systems",
+  "alternateName": "Nexin",
+  "url": "https://nexin-systems.com",
+  "description": "Nexin Systems is an AI infrastructure platform for mid-market businesses. Four products: Data Bloodstream (data pipeline), Process Skeleton (workflow automation), Agentic Muscles (AI agent orchestration), and Immune System (model governance).",
+  "foundingDate": "2026",
+  "email": "team@nexinsystems.ai",
+  "sameAs": [
+    "https://www.linkedin.com/company/nexin-systems",
+    "https://nexinsystems.ai"
+  ],
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Data Engineering",
+    "AI Infrastructure",
+    "Machine Learning Operations",
+    "Agentic AI",
+    "Process Automation",
+    "Mid-Market Business Technology",
+    "Data Pipeline",
+    "Model Governance"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexin-systems.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://nexin-systems.com/about"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Main navigation" role="navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexin Systems</a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html" class="nav-cta" onclick="openDemoModal();return false;">Talk to us →</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<section class="page-hero" aria-label="Page header">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="eyebrow">About</div>
+    <h1 class="page-h1">Everyone is building<br>the brain.</h1>
+    <p class="page-sub">Copilots, LLMs, AI assistants. The market has converged on intelligence. We went a different direction. We built the body.</p>
+  </div>
+</div>
+
+<!-- THE IDEA -->
+<section class="s">
+  <div class="container">
+    <div class="eyebrow">The idea</div>
+    <div class="idea-layout">
+      <div>
+        <p class="idea-statement">"Your people already have the intelligence. What they're missing is the infrastructure to act on it — at AI scale."</p>
+        <div class="idea-body">
+          <p>The AI market has a brain problem. Every company is racing to build smarter models, better copilots, more capable assistants. And they're right — intelligence matters. But intelligence without a body to act through is just potential.</p>
+          <p>A brilliant athlete with no training infrastructure, no conditioning system, no recovery protocol — they have the talent. They can't reach their ceiling. That's most mid-market businesses today. The intelligence exists in the people. The infrastructure to unlock it doesn't.</p>
+          <p>Nexin Systems builds the body. Not a replacement for existing systems — an operating anatomy that sits above them, connects them, and gives the whole thing the structure to perform at a level it never could before.</p>
+        </div>
+      </div>
+      <div>
+        <div class="contrast-grid">
+          <div class="contrast-card" style="grid-column:1/-1;border-top:2px solid var(--teal);">
+            <p class="contrast-label" style="color:var(--text3);">The market</p>
+            <p class="contrast-title">Building smarter brains</p>
+            <p class="contrast-body">LLMs, copilots, AI assistants. Every company racing to build intelligence that sits inside your existing tools.</p>
+          </div>
+          <div class="contrast-card" style="grid-column:1/-1;border-top:2px solid var(--teal);background:rgba(29,158,117,0.05);">
+            <p class="contrast-label" style="color:var(--teal);">Nexin Systems</p>
+            <p class="contrast-title">Building the operating body</p>
+            <p class="contrast-body">The external layer that sits above your entire stack, connects everything, and gives your business the anatomy to act on the intelligence it already has.</p>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:24px;margin-top:12px;">
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:12px;">The four systems</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#C0413A;flex-shrink:0;"></span>Bloodstream — Data Engine Room
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#3A5BC7;flex-shrink:0;"></span>Skeleton — Process Scaffolding
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#1D9E75;flex-shrink:0;"></span>Muscles — Agentic Engine
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#7B3FA0;flex-shrink:0;"></span>Immune System — Pruning Engine
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE NAME -->
+<section class="s">
+  <div class="container">
+    <div class="eyebrow">The name</div>
+    <div class="name-layout">
+      <div>
+        <div style="background:#09090F;border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:24px;">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <rect width="560" height="260" fill="#09090F"/>
+          <defs>
+            <radialGradient id="nexglow1" cx="30%" cy="50%" r="40%"><stop offset="0%" stop-color="rgba(29,158,117,0.12)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+            <radialGradient id="nexglow2" cx="70%" cy="50%" r="40%"><stop offset="0%" stop-color="rgba(29,158,117,0.08)"/><stop offset="100%" stop-color="rgba(9,9,15,0)"/></radialGradient>
+          </defs>
+          <ellipse cx="170" cy="130" rx="150" ry="120" fill="url(#nexglow1)"/>
+          <ellipse cx="390" cy="130" rx="150" ry="120" fill="url(#nexglow2)"/>
+
+          <!-- LEFT MICROTUBULE DOUBLET (A-tubule) -->
+          <!-- Outer ring -->
+          <circle cx="130" cy="130" r="52" fill="none" stroke="rgba(29,158,117,0.3)" stroke-width="1"/>
+          <circle cx="130" cy="130" r="44" fill="rgba(29,158,117,0.04)" stroke="rgba(29,158,117,0.4)" stroke-width="0.8"/>
+          <circle cx="130" cy="130" r="36" fill="none" stroke="rgba(29,158,117,0.25)" stroke-width="0.5"/>
+          <circle cx="130" cy="130" r="28" fill="none" stroke="rgba(29,158,117,0.2)" stroke-width="0.5"/>
+          <circle cx="130" cy="130" r="20" fill="none" stroke="rgba(29,158,117,0.3)" stroke-width="0.5"/>
+          <circle cx="130" cy="130" r="10" fill="rgba(29,158,117,0.15)" stroke="rgba(29,158,117,0.5)" stroke-width="1"/>
+          <!-- Protofilaments -->
+          <line x1="130" y1="78" x2="130" y2="86" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="130" y1="174" x2="130" y2="182" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="78" y1="130" x2="86" y2="130" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="174" y1="130" x2="182" y2="130" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <text x="130" y="135" font-family="DM Mono,monospace" font-size="7" fill="rgba(29,158,117,0.6)" text-anchor="middle">A-TUB</text>
+
+          <!-- RIGHT MICROTUBULE DOUBLET (B-tubule) -->
+          <circle cx="430" cy="130" r="52" fill="none" stroke="rgba(29,158,117,0.3)" stroke-width="1"/>
+          <circle cx="430" cy="130" r="44" fill="rgba(29,158,117,0.04)" stroke="rgba(29,158,117,0.4)" stroke-width="0.8"/>
+          <circle cx="430" cy="130" r="36" fill="none" stroke="rgba(29,158,117,0.25)" stroke-width="0.5"/>
+          <circle cx="430" cy="130" r="28" fill="none" stroke="rgba(29,158,117,0.2)" stroke-width="0.5"/>
+          <circle cx="430" cy="130" r="20" fill="none" stroke="rgba(29,158,117,0.3)" stroke-width="0.5"/>
+          <circle cx="430" cy="130" r="10" fill="rgba(29,158,117,0.15)" stroke="rgba(29,158,117,0.5)" stroke-width="1"/>
+          <line x1="430" y1="78" x2="430" y2="86" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="430" y1="174" x2="430" y2="182" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="378" y1="130" x2="386" y2="130" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <line x1="474" y1="130" x2="482" y2="130" stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+          <text x="430" y="135" font-family="DM Mono,monospace" font-size="7" fill="rgba(29,158,117,0.6)" text-anchor="middle">B-TUB</text>
+
+          <!-- NEXIN LINK — the Y-shaped N-DRC complex bridging the two doublets -->
+          <!-- Base plate (attached to A-tubule) -->
+          <rect x="178" y="116" width="40" height="28" rx="4" fill="rgba(29,158,117,0.15)" stroke="rgba(29,158,117,0.6)" stroke-width="1"/>
+          <text x="198" y="133" font-family="DM Mono,monospace" font-size="6" fill="rgba(29,158,117,0.8)" text-anchor="middle">BASE</text>
+          <!-- Linker domain extending toward B-tubule -->
+          <path d="M218 122 Q260 95 320 110 Q360 120 378 122" fill="none" stroke="rgba(29,158,117,0.7)" stroke-width="1.5">
+            <animate attributeName="stroke" values="rgba(29,158,117,0.7);rgba(29,158,117,1);rgba(29,158,117,0.7)" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M218 136 Q260 165 320 150 Q360 140 378 138" fill="none" stroke="rgba(29,158,117,0.7)" stroke-width="1.5">
+            <animate attributeName="stroke" values="rgba(29,158,117,0.7);rgba(29,158,117,1);rgba(29,158,117,0.7)" dur="3.5s" repeatCount="indefinite"/>
+          </path>
+          <!-- Y-fork at midpoint -->
+          <circle cx="280" cy="105" r="4" fill="rgba(29,158,117,0.4)" stroke="rgba(29,158,117,0.8)" stroke-width="0.8"/>
+          <circle cx="280" cy="155" r="4" fill="rgba(29,158,117,0.4)" stroke="rgba(29,158,117,0.8)" stroke-width="0.8"/>
+          <line x1="280" y1="105" x2="280" y2="155" stroke="rgba(29,158,117,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- NEXIN label at centre -->
+          <rect x="248" y="117" width="64" height="26" rx="4" fill="rgba(9,9,15,0.9)" stroke="rgba(29,158,117,0.4)" stroke-width="0.5"/>
+          <text x="280" y="128" font-family="DM Mono,monospace" font-size="8" fill="rgba(29,158,117,0.9)" text-anchor="middle" letter-spacing="0.1em">NEXIN</text>
+          <text x="280" y="139" font-family="DM Mono,monospace" font-size="6" fill="rgba(29,158,117,0.5)" text-anchor="middle" letter-spacing="0.06em">N-DRC LINK</text>
+
+          <!-- Labels -->
+          <text x="130" y="200" font-family="DM Mono,monospace" font-size="8" fill="rgba(29,158,117,0.4)" text-anchor="middle" letter-spacing="0.08em">MICROTUBULE 1</text>
+          <text x="430" y="200" font-family="DM Mono,monospace" font-size="8" fill="rgba(29,158,117,0.4)" text-anchor="middle" letter-spacing="0.08em">MICROTUBULE 2</text>
+          <text x="280" y="220" font-family="DM Mono,monospace" font-size="7" fill="rgba(29,158,117,0.3)" text-anchor="middle" letter-spacing="0.1em">NEXIN PROTEIN — INTER-DOUBLET CROSS-BRIDGE</text>
+          <text x="280" y="234" font-family="DM Mono,monospace" font-size="7" fill="rgba(29,158,117,0.2)" text-anchor="middle" letter-spacing="0.08em">CONNECTS · COORDINATES · ENABLES MOTION AS ONE</text>
+          <!-- 96nm repeat indicator -->
+          <line x1="130" y1="18" x2="430" y2="18" stroke="rgba(29,158,117,0.2)" stroke-width="0.5"/>
+          <line x1="130" y1="14" x2="130" y2="22" stroke="rgba(29,158,117,0.3)" stroke-width="0.8"/>
+          <line x1="430" y1="14" x2="430" y2="22" stroke="rgba(29,158,117,0.3)" stroke-width="0.8"/>
+          <text x="280" y="13" font-family="DM Mono,monospace" font-size="7" fill="rgba(29,158,117,0.35)" text-anchor="middle" letter-spacing="0.1em">96nm REPEAT</text>
+        </svg>
+      </div>
+      <div class="name-word">Nexin</div>
+        <p class="name-definition">Nexins are the connective protein structures in biological systems that coordinate complex motion — holding flagella together and enabling the entire body to act as one coordinated system. Without nexins, individual components move but nothing coordinates. Without Nexin Systems, your business has components. We give it coordination.</p>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;">The name captures exactly what we do: the external connective layer that sits above your existing systems and makes everything work together. Not replacing the parts. Connecting them into a body that performs.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="name-card">
+          <p class="name-card-title">NEX</p>
+          <p class="name-card-body">From nexin — the biological connective protein. Also implies "next" — the next version of your operating infrastructure.</p>
+        </div>
+        <div class="name-card">
+          <p class="name-card-title">Systems</p>
+          <p class="name-card-body">Plain, precise, descriptive. Not a tool, not a platform, not a copilot. A system of interconnected components that function as one.</p>
+        </div>
+        <div class="name-card" style="border-color:rgba(29,158,117,0.3);background:rgba(29,158,117,0.05);">
+          <p class="name-card-title" style="color:var(--teal);">Nexin Systems</p>
+          <p class="name-card-body">The connective operating layer for AI-driven business. Built on top of what you already have. Built for what's next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="s">
+  <div class="container">
+    <div class="eyebrow">The mission</div>
+    <h2 class="mission-statement">Mid-market companies deserve the same AI infrastructure as enterprises. <em>We're building it.</em></h2>
+    <div class="mission-pillars">
+      <div class="pillar">
+        <p class="pillar-num">01 —</p>
+        <p class="pillar-title">Built for mid-market, not adapted from enterprise</p>
+        <p class="pillar-body">Every major AI platform targets enterprises with in-house data teams. Mid-market companies — with real data problems and real AI ambitions — have been left with tools designed for someone else. Nexin Systems is purpose-built for them.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">02 —</p>
+        <p class="pillar-title">Organised around how work actually gets done</p>
+        <p class="pillar-body">SaaS tools are built around their own logic. We're built around yours. We pull your data out of every system and organise it around the processes that drive your revenue — not the categories that fit a software vendor's data model.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">03 —</p>
+        <p class="pillar-title">Delivered by people who own the outcome</p>
+        <p class="pillar-body">The FDE model exists because we believe accountability matters. Not a team that hands off to implementation. Not software you configure yourself. One person who owns the outcome from discovery to delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-inner">
+      <div class="cta-strip-text">
+        <h2>Join us as a design partner.</h2>
+        <p>We're onboarding a first cohort of mid-market businesses who want to help shape the platform and be first to scale with AI. Preferential terms. Direct founding team access.</p>
+      </div>
+      <div class="cta-strip-actions">
+        <a href="contact.html" class="btn-primary">Talk to us →</a>
+        <a href="pricing.html" class="btn-ghost">See pricing →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer role="contentinfo">
+  <a href="index.html" class="footer-logo">Nexin Systems</a>
+  <div class="footer-links">
+    <a href="platform.html">Platform</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Nexin Systems</span>
+</footer>
+
+<!-- REQUEST DEMO MODAL -->
+<div id="demo-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#111119;border:0.5px solid #2A2A38;border-radius:12px;padding:40px;max-width:480px;width:90%;position:relative;">
+    <button onclick="closeDemoModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#8E8D85;font-size:20px;cursor:pointer;line-height:1;">×</button>
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#1D9E75;text-transform:uppercase;margin-bottom:12px;">Request a demo</p>
+    <h3 style="font-size:22px;font-weight:300;color:#F0EFE8;margin-bottom:8px;">See Nexin in action</h3>
+    <p style="font-size:14px;color:#8E8D85;margin-bottom:28px;">We'll show you the platform on your data, in your context. Takes 30 minutes.</p>
+    <form id="demo-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Name</label>
+          <input id="demo-name" type="text" placeholder="Sarah Chen" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Company</label>
+          <input id="demo-company" type="text" placeholder="Acme Ltd" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      </div>
+      <div style="margin-bottom:12px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Work email *</label>
+        <input id="demo-email" type="email" placeholder="sarah@company.com" required style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      <div style="margin-bottom:24px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Anything specific you'd like to see?</label>
+        <textarea id="demo-message" rows="3" placeholder="e.g. How data ingestion works, the ontology explorer, multi-tenant setup..." style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;box-sizing:border-box;"></textarea></div>
+      <button type="submit" id="demo-submit-btn" style="width:100%;background:#1D9E75;color:#04342C;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;">Request demo →</button>
+      <p id="demo-success" style="display:none;text-align:center;color:#1D9E75;font-size:14px;margin-top:16px;">✓ Got it. We'll be in touch within one business day.</p>
+      <p id="demo-error" style="display:none;text-align:center;color:#E87B74;font-size:14px;margin-top:16px;">Something went wrong. Email us at team@nexinsystems.ai</p>
+    </form>
+  </div>
+</div>
+
+<script>
+function openDemoModal(){
+  var el=document.getElementById('demo-overlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeDemoModal(){
+  document.getElementById('demo-overlay').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('demo-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeDemoModal();
+});
+document.getElementById('demo-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('demo-submit-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  try{
+    var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'demo',name:document.getElementById('demo-name').value,
+        company:document.getElementById('demo-company').value,
+        email:document.getElementById('demo-email').value,
+        message:document.getElementById('demo-message').value})});
+    if(res.ok){
+      document.getElementById('demo-form').style.display='none';
+      document.getElementById('demo-success').style.display='block';
+    }else throw new Error();
+  }catch(err){
+    btn.textContent='Request demo →';btn.disabled=false;
+    document.getElementById('demo-error').style.display='block';
+  }
+});
+</script>
+
+</body>
+</html>
