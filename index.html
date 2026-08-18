@@ -245,6 +245,46 @@ footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align
 .fi-2{animation-delay:0.12s;}
 .fi-3{animation-delay:0.2s;}
 .fi-4{animation-delay:0.28s;}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 48px; }
+  .athlete-panel { display: none; }
+  .container { padding: 0 32px; }
+  h1.display { font-size: clamp(36px, 6vw, 56px); }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .nav-links { display: none; }
+  nav .nav-inner { padding: 0 20px; }
+  .hero { padding: 48px 0 40px; }
+  h1.display { font-size: 36px; }
+  .hero-sub { font-size: 16px; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .s { padding: 60px 0; }
+  .s-head h2 { font-size: clamp(28px, 5vw, 40px); }
+  .problem-grid { grid-template-columns: 1fr; gap: 20px; }
+  .platform-grid { grid-template-columns: 1fr; }
+  .platform-item { border-left: none; border-top: 0.5px solid var(--border); padding: 24px 0; }
+  .how-grid { grid-template-columns: 1fr; }
+  .diff-grid { grid-template-columns: 1fr; }
+  .fde-cols { grid-template-columns: 1fr; gap: 32px; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .icp-grid { grid-template-columns: 1fr; }
+  .cta-section h2 { font-size: clamp(28px, 5vw, 42px); }
+  .footer-inner { flex-direction: column; gap: 24px; }
+  .footer-links { flex-wrap: wrap; gap: 16px; }
+  .hero-lock { display: none; }
+  .reticle { display: none; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  h1.display { font-size: 30px; }
+  .stat-n { font-size: 20px; }
+  .hero-stats { gap: 16px; }
+  .nav-cta { padding: 7px 14px; font-size: 12px; }
+}
 </style>
 
 <script type="application/ld+json">
