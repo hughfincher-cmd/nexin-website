@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexin Systems — The AI Operating Body for Your Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
+  --teal:#1D9E75;--teal-deep:#0F6E56;--teal-glow:rgba(29,158,117,0.10);--teal-glow2:rgba(29,158,117,0.06);
+  --blood:#C0413A;--skeleton:#3A5BC7;--muscles:#1D9E75;--immune:#7B3FA0;
+  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;--text4:#26262E;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+  --r:8px;--r2:12px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
+
+/* ── UTILITY ── */
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+.mono{font-family:var(--mono);}
+.serif{font-family:var(--serif);}
+.teal{color:var(--teal);}
+.text2{color:var(--text2);}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:0.5px solid;margin-bottom:20px;}
+.tag-blood{color:#E87B74;background:rgba(192,65,58,0.12);border-color:rgba(192,65,58,0.25);}
+.tag-skeleton{color:#7B9BF0;background:rgba(58,91,199,0.12);border-color:rgba(58,91,199,0.25);}
+.tag-muscles{color:#5DCAA5;background:rgba(29,158,117,0.12);border-color:rgba(29,158,117,0.25);}
+.tag-immune{color:#B87FD4;background:rgba(123,63,160,0.12);border-color:rgba(123,63,160,0.25);}
+.section-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.section-eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
+hr.rule{border:none;border-top:0.5px solid var(--border);margin:0;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04342C;font-family:var(--sans);font-size:14px;font-weight:500;padding:11px 26px;border-radius:6px;text-decoration:none;border:none;cursor:pointer;transition:background 0.18s;}
+.btn-primary:hover{background:#22B886;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
+.btn-ghost:hover{color:var(--text);}
+.btn-ghost .arrow{transition:transform 0.18s;}
+.btn-ghost:hover .arrow{transform:translateX(4px);}
+
+/* ── GRID BACKGROUND ── */
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:80px 80px;opacity:1;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:0.01em;transition:color 0.18s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;transition:background 0.18s !important;}
+.nav-cta:hover{background:#22B886 !important;color:#04342C !important;}
+
+/* ── HERO ── */
+.hero{min-height:calc(100vh - 64px);position:relative;overflow:hidden;display:flex;align-items:center;padding:80px 0 60px;}
+.hero-glow{position:absolute;top:-10%;right:-5%;width:55%;height:90%;background:radial-gradient(ellipse at 60% 40%,rgba(29,158,117,0.07) 0%,transparent 65%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-image:linear-gradient(rgba(255,255,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:80px 80px;opacity:1;pointer-events:none;}
+.hero-scan-h{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(29,158,117,0.0) 10%,rgba(29,158,117,0.45) 40%,rgba(29,158,117,0.55) 50%,rgba(29,158,117,0.45) 60%,rgba(29,158,117,0.0) 90%,transparent 100%);pointer-events:none;animation:scan-h 7s ease-in-out forwards;}
+.hero-scan-v{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent 0%,rgba(29,158,117,0.0) 5%,rgba(29,158,117,0.45) 35%,rgba(29,158,117,0.55) 50%,rgba(29,158,117,0.45) 65%,rgba(29,158,117,0.0) 95%,transparent 100%);pointer-events:none;animation:scan-v 7s ease-in-out forwards;}
+/* Target coordinate: beside "You" — touch lower, slightly right */
+@keyframes scan-h{0%{top:2%;opacity:0;}8%{opacity:0.7;}85%{opacity:0.7;}100%{top:21%;opacity:0.45;}}
+@keyframes scan-v{0%{left:90%;opacity:0;}8%{opacity:0.7;}85%{opacity:0.7;}100%{left:10.5%;opacity:0.45;}}
+.hero-lock{position:absolute;top:21%;left:10.5%;transform:translateY(-50%);pointer-events:none;opacity:0;animation:lock-in 7s ease-in-out forwards;}
+@keyframes lock-in{0%{opacity:0;}82%{opacity:0;}90%{opacity:1;}100%{opacity:1;}}
+.hero-lock-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:1px solid rgba(29,158,117,0.65);animation:lock-pulse 2.5s ease-in-out infinite 7s;}
+.hero-lock-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3px;height:3px;border-radius:50%;background:rgba(29,158,117,0.85);}
+.hero-lock-h{position:absolute;top:50%;left:50%;width:22px;height:1px;background:rgba(29,158,117,0.45);transform:translate(-50%,-50%);}
+.hero-lock-v{position:absolute;top:50%;left:50%;width:1px;height:22px;background:rgba(29,158,117,0.45);transform:translate(-50%,-50%);}
+.hero-lock-label{position:absolute;top:calc(50% + 12px);left:calc(50% + 10px);font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:rgba(29,158,117,0.45);white-space:nowrap;}
+@keyframes lock-pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.65;}50%{transform:translate(-50%,-50%) scale(1.5);opacity:0.2;}}
+.reticle{position:absolute;width:16px;height:16px;pointer-events:none;z-index:2;}
+.reticle::before,.reticle::after{content:'';position:absolute;background:rgba(29,158,117,0.4);}
+.reticle::before{width:1px;height:100%;left:0;top:0;}
+.reticle::after{width:100%;height:1px;left:0;top:0;}
+.reticle.tl{top:20px;left:20px;}
+.reticle.tr{top:20px;right:20px;transform:scaleX(-1);}
+.reticle.bl{bottom:20px;left:20px;transform:scaleY(-1);}
+.reticle.br{bottom:20px;right:20px;transform:scale(-1);}
+.hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--teal);}
+h1.display{font-size:clamp(38px,5.5vw,68px);font-weight:200;letter-spacing:-0.028em;line-height:1.06;color:var(--text);margin-bottom:14px;}
+h1.display em{font-style:normal;color:var(--teal);}
+.hero-sub{font-size:clamp(16px,1.8vw,19px);color:var(--text2);font-weight:300;line-height:1.7;margin-bottom:36px;max-width:480px;}
+.hero-actions{display:flex;align-items:center;gap:20px;margin-bottom:48px;}
+.hero-stats{display:flex;gap:36px;padding-top:28px;border-top:0.5px solid var(--border);}
+.stat-num{font-family:var(--mono);font-size:26px;font-weight:300;color:var(--teal);letter-spacing:-0.02em;line-height:1;}
+.stat-label{font-size:12px;color:var(--text3);margin-top:5px;letter-spacing:0.01em;}
+
+/* ATHLETE IMAGE PANEL */
+.athlete-panel{position:relative;border-radius:var(--r2);overflow:hidden;background:#000;}
+.athlete-img-wrap{width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:var(--r2);}
+.athlete-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0.5px dashed var(--border2);}
+.placeholder-icon{width:64px;height:64px;border-radius:50%;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;opacity:0.4;}
+.placeholder-text{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;}
+.placeholder-sub{font-size:12px;color:var(--text3);text-align:center;max-width:200px;line-height:1.5;}
+
+/* Callout overlays */
+.callouts{position:absolute;inset:0;pointer-events:none;}
+.callout{position:absolute;display:flex;align-items:flex-start;gap:0;pointer-events:all;}
+.callout-line{background:rgba(255,255,255,0.15);pointer-events:none;}
+.callout-card{background:rgba(9,9,15,0.85);border:0.5px solid var(--border2);border-radius:var(--r);padding:8px 12px;min-width:130px;backdrop-filter:blur(8px);}
+.callout-card.left{border-left:2px solid;}
+.callout-card.right{border-right:2px solid;}
+.callout-name{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;}
+.callout-product{font-size:11px;font-weight:500;color:var(--text);margin-bottom:1px;}
+.callout-desc{font-size:10px;color:var(--text2);}
+
+/* NEXIN BADGE */
+.nexin-badge-outer{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--teal);background:rgba(9,9,15,0.9);border:0.5px solid rgba(29,158,117,0.35);padding:5px 14px;border-radius:20px;text-transform:uppercase;white-space:nowrap;}
+
+/* ── SECTION SHARED ── */
+section.s{padding:88px 0;}
+section.s+section.s{border-top:0.5px solid var(--border);}
+.s-head{max-width:620px;margin-bottom:52px;}
+.s-head h2{font-size:clamp(24px,3.2vw,42px);font-weight:300;letter-spacing:-0.022em;line-height:1.18;margin-bottom:16px;}
+.s-head p{font-size:17px;color:var(--text2);font-weight:300;line-height:1.7;}
+
+/* ── PROBLEM ── */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.problem-card{background:var(--surface);padding:32px 28px;}
+.problem-num{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;margin-bottom:16px;}
+.problem-title{font-size:18px;font-weight:400;letter-spacing:-0.01em;margin-bottom:10px;}
+.problem-body{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* ── PLATFORM ── */
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.product-card{background:var(--surface);padding:36px 32px;transition:background 0.18s;}
+.product-card:hover{background:var(--surface2);}
+.product-card:nth-child(2){border-left:0.5px solid var(--border);}
+.product-card:nth-child(3){border-top:0.5px solid var(--border);}
+.product-card:nth-child(4){border-top:0.5px solid var(--border);border-left:0.5px solid var(--border);}
+.product-name{font-size:22px;font-weight:300;letter-spacing:-0.015em;margin-bottom:5px;}
+.product-subtitle{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;}
+.product-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:20px;}
+.product-link{font-size:13px;color:var(--teal);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:gap 0.18s;}
+.product-link:hover{gap:8px;}
+
+/* ── HOW IT WORKS ── */
+.how-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.stack-diagram{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;}
+.stack-label{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;}
+.stack-layer{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:var(--r);border:0.5px solid var(--border);margin-bottom:8px;transition:border-color 0.18s;}
+.stack-layer.nexin-layer{border-color:rgba(29,158,117,0.45);background:rgba(29,158,117,0.07);}
+.layer-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:var(--mono);}
+.layer-name{font-size:13px;font-weight:500;margin-bottom:1px;}
+.layer-name.teal{color:var(--teal);}
+.layer-desc{font-size:11px;color:var(--text2);}
+.nexin-pill{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);background:rgba(29,158,117,0.12);border:0.5px solid rgba(29,158,117,0.3);padding:2px 8px;border-radius:20px;margin-left:auto;text-transform:uppercase;white-space:nowrap;}
+.connector-line{display:flex;justify-content:center;align-items:center;gap:6px;padding:5px 0;opacity:0.3;}
+.connector-line span{font-size:10px;color:var(--text3);font-family:var(--mono);letter-spacing:0.06em;}
+.how-points{display:flex;flex-direction:column;gap:32px;}
+.how-point-title{font-size:17px;font-weight:400;letter-spacing:-0.01em;margin-bottom:8px;}
+.how-point-body{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* ── DIFFERENTIATION ── */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.diff-card{background:var(--surface);padding:30px 28px;}
+.diff-card:nth-child(2){border-left:0.5px solid var(--border);}
+.diff-card:nth-child(3){border-top:0.5px solid var(--border);}
+.diff-card:nth-child(4){border-top:0.5px solid var(--border);border-left:0.5px solid var(--border);}
+.diff-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;display:block;}
+.them{color:var(--text3);}
+.us{color:var(--teal);}
+.diff-title{font-size:16px;font-weight:500;margin-bottom:10px;letter-spacing:-0.01em;}
+.diff-body{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* ── FDE ── */
+.fde-section{background:var(--surface);}
+.fde-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.fde-roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+.fde-role{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r);padding:20px;}
+.fde-role-icon{font-size:18px;margin-bottom:12px;}
+.fde-role-name{font-size:13px;font-weight:500;margin-bottom:6px;}
+.fde-role-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+.fde-wedge{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r);padding:18px 22px;border-left:2px solid var(--teal);}
+.fde-wedge-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;margin-bottom:7px;}
+.fde-wedge-text{font-size:13px;color:var(--text2);line-height:1.7;}
+.fde-stats{display:flex;gap:32px;padding-top:24px;border-top:0.5px solid var(--border);margin-top:28px;}
+.fde-stat-num{font-family:var(--mono);font-size:30px;font-weight:200;color:var(--teal);line-height:1;}
+.fde-stat-label{font-size:12px;color:var(--text2);margin-top:5px;}
+
+/* ── DEMOS / IN PRACTICE ── */
+.demo-banner{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px 32px;margin-bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.demo-banner-text h3{font-size:18px;font-weight:400;margin-bottom:6px;}
+.demo-banner-text p{font-size:14px;color:var(--text2);}
+.demo-links{display:flex;gap:12px;flex-shrink:0;}
+.demo-pill{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--teal);background:rgba(29,158,117,0.1);border:0.5px solid rgba(29,158,117,0.3);padding:8px 16px;border-radius:6px;text-decoration:none;transition:background 0.18s;white-space:nowrap;}
+.demo-pill:hover{background:rgba(29,158,117,0.18);}
+
+/* SCENARIO */
+.scenario-card{border:0.5px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.scenario-header{background:var(--surface);padding:22px 30px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.scenario-title{font-size:15px;font-weight:500;}
+.scenario-meta{font-size:12px;color:var(--text2);font-family:var(--mono);letter-spacing:0.04em;}
+.scenario-steps{display:grid;grid-template-columns:repeat(4,1fr);}
+.step{padding:26px 22px;border-right:0.5px solid var(--border);}
+.step:last-child{border-right:none;}
+.step-num{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:var(--text3);margin-bottom:10px;}
+.step-tag{margin-bottom:10px;}
+.step-title{font-size:14px;font-weight:500;margin-bottom:8px;}
+.step-body{font-size:12px;color:var(--text2);line-height:1.65;}
+.scenario-result{padding:20px 30px;background:rgba(29,158,117,0.06);border-top:0.5px solid rgba(29,158,117,0.2);display:flex;align-items:center;gap:16px;}
+.result-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;flex-shrink:0;}
+.result-text{font-size:15px;font-weight:400;}
+
+/* ── ICP ── */
+.icp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.icp-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px 24px;transition:border-color 0.18s;}
+.icp-card:hover{border-color:rgba(29,158,117,0.35);}
+.icp-icon{width:40px;height:40px;border-radius:var(--r);background:rgba(29,158,117,0.08);border:0.5px solid rgba(29,158,117,0.25);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:18px;}
+.icp-title{font-size:16px;font-weight:500;margin-bottom:5px;}
+.icp-revenue{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--teal);margin-bottom:14px;}
+.icp-body{font-size:13px;color:var(--text2);line-height:1.7;}
+.icp-buyers{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.buyer-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.07em;color:var(--text3);background:var(--surface2);border:0.5px solid var(--border);padding:2px 8px;border-radius:20px;}
+
+/* ── CTA ── */
+.cta-section{padding:120px 0;text-align:center;position:relative;overflow:hidden;}
+.cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(29,158,117,0.07) 0%,transparent 65%);pointer-events:none;}
+.cta-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:block;margin-bottom:24px;}
+.cta-headline{font-size:clamp(30px,4.5vw,56px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:18px;}
+.cta-headline em{font-style:normal;color:var(--teal);}
+.cta-sub{font-size:18px;color:var(--text2);font-weight:300;line-height:1.65;max-width:520px;margin:0 auto 40px;}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:20px;}
+.design-partner-note{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:24px;letter-spacing:0.05em;}
+.design-partner-note span{color:var(--teal);}
+
+/* ── FOOTER ── */
+footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadein{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes flowdash{to{stroke-dashoffset:-24;}}
+@keyframes pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+.fi{animation:fadein 0.6s ease-out both;}
+.fi-1{animation-delay:0.05s;}
+.fi-2{animation-delay:0.12s;}
+.fi-3{animation-delay:0.2s;}
+.fi-4{animation-delay:0.28s;}
+
+/* ARCH PANEL */
+.arch-panel{
+  background:var(--surface);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r2);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.arch-label{
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:0.16em;
+  color:var(--text3);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.arch-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--surface2);
+  border:0.5px solid var(--border2);
+  border-radius:var(--r);
+  padding:14px 16px;
+  transition:border-color 0.2s;
+}
+.arch-card:hover{border-color:rgba(255,255,255,0.15);}
+.arch-card-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.arch-card > div:nth-child(2){flex:1;}
+.arch-card-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.arch-card-sub{font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:0.04em;}
+.arch-card-stat{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--text3);
+  letter-spacing:0.08em;
+  flex-shrink:0;
+}
+.arch-connector{
+  width:1px;
+  height:20px;
+  background:linear-gradient(var(--border2),var(--border));
+  margin:0 0 8px 18px;
+}
+.arch-bottom{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.arch-bottom-label{
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:0.12em;
+  color:var(--text3);
+  text-transform:uppercase;
+  margin-right:4px;
+}
+.arch-tech{font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:0.06em;}
+.arch-sep{color:var(--border2);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;padding:60px 32px;}
+  .hero-right{display:none;}
+}
+@media(max-width:768px){
+  .nav-inner{padding:0 20px;}
+  .nav-links a:not(.nav-cta){display:none;}
+  .hero-inner{padding:48px 20px;}
+  .hero-h1{font-size:36px;}
+  .hero-stats{gap:20px;}
+  .hero-actions{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:30px;}
+  .nav-inner{padding:0 16px;}
+}
+
+/* ARCH PANEL */
+.arch-panel{background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--r2);padding:24px;display:flex;flex-direction:column;gap:0;}
+.arch-label{font-family:var(--mono);font-size:8px;letter-spacing:0.16em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
+.arch-card{display:flex;align-items:center;gap:12px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--r);padding:14px 16px;transition:border-color 0.2s;}
+.arch-card:hover{border-color:rgba(255,255,255,0.15);}
+.arch-card-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.arch-card > div:nth-child(2){flex:1;}
+.arch-card-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.arch-card-sub{font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:0.04em;}
+.arch-card-stat{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.08em;flex-shrink:0;}
+.arch-connector{width:1px;height:20px;background:linear-gradient(var(--border2),var(--border));margin:0 0 8px 18px;}
+.arch-bottom{margin-top:16px;padding-top:16px;border-top:0.5px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.arch-bottom-label{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;margin-right:4px;}
+.arch-tech{font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:0.06em;}
+.arch-sep{color:var(--border2);}
+/* HERO OVERRIDES for new structure */
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1160px;margin:0 auto;padding:80px 48px 60px;min-height:calc(100vh - 64px);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;}
+.hero-h1{font-size:clamp(40px,5.5vw,68px);font-weight:200;letter-spacing:-0.028em;line-height:1.06;color:var(--text);margin-bottom:24px;}
+.hero-h1 em{font-style:normal;color:var(--teal);}
+.hero-right{position:relative;}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr;gap:48px;padding:60px 32px;}.hero-right{display:none;}}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none;}.hero-inner{padding:48px 20px;}.hero-h1{font-size:36px;}.hero-stats{gap:20px;}.hero-actions{flex-direction:column;align-items:flex-start;}}
+@media(max-width:480px){.hero-h1{font-size:30px;}}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Nexin Systems</a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta" onclick="openDemoModal();return false;">Talk to us →</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-scan-h"></div>
+  <div class="hero-scan-v"></div>
+  <div class="hero-lock">
+    <div class="hero-lock-ring"></div>
+    <div class="hero-lock-dot"></div>
+    <div class="hero-lock-h"></div>
+    <div class="hero-lock-v"></div>
+    <div class="hero-lock-label">10.5%, 21.0%</div>
+  </div>
+  <div class="reticle tl"></div>
+  <div class="reticle tr"></div>
+  <div class="reticle bl"></div>
+  <div class="reticle br"></div>
+
+  <div class="hero-inner">
+
+    <!-- LEFT COLUMN -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">AI Infrastructure · Mid-Market</div>
+      <h1 class="hero-h1">Your business<br>already has<br>the brains.<br><em>We give it<br>an AI body.</em></h1>
+      <p class="hero-sub">Nexin Systems sits above your existing technology and gives your business the operating anatomy to scale in an AI world. No rip and replace. Just a body that finally works together.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn-primary">Talk to us →</a>
+        <a href="platform.html" class="btn-ghost">See the platform →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">&lt;2w</div><div class="stat-label">Time to first<br>clean data</div></div>
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Source systems<br>supported</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data team<br>required</div></div>
+        <div class="stat"><div class="stat-num">4w</div><div class="stat-label">To proven<br>value</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN — Product architecture -->
+    <div class="hero-right">
+      <div class="arch-panel">
+
+        <!-- Top label -->
+        <div class="arch-label">DATA BLOODSTREAM</div>
+        <div class="arch-card blood">
+          <div class="arch-card-dot" style="background:#C0413A;"></div>
+          <div>
+            <div class="arch-card-name" style="color:#E87B74;">Data Bloodstream</div>
+            <div class="arch-card-sub">Bronze → Silver → Gold · 500+ connectors · AI-ready</div>
+          </div>
+          <div class="arch-card-stat">48 / 25 / 65</div>
+        </div>
+
+        <div class="arch-connector"></div>
+
+        <div class="arch-label">PROCESS SKELETON</div>
+        <div class="arch-card skel">
+          <div class="arch-card-dot" style="background:#3A5BC7;"></div>
+          <div>
+            <div class="arch-card-name" style="color:#7B9BF0;">Process Skeleton</div>
+            <div class="arch-card-sub">ETL · Human · AI Agent · System API</div>
+          </div>
+          <div class="arch-card-stat">DAG</div>
+        </div>
+
+        <div class="arch-connector"></div>
+
+        <div class="arch-label">AGENTIC MUSCLES</div>
+        <div class="arch-card musc">
+          <div class="arch-card-dot" style="background:#1D9E75;"></div>
+          <div>
+            <div class="arch-card-name" style="color:#5DCAA5;">Agentic Muscles</div>
+            <div class="arch-card-sub">Manager · Reviewer · Operator · A2A</div>
+          </div>
+          <div class="arch-card-stat">A2A</div>
+        </div>
+
+        <div class="arch-connector"></div>
+
+        <div class="arch-label">IMMUNE SYSTEM</div>
+        <div class="arch-card imm">
+          <div class="arch-card-dot" style="background:#7B3FA0;"></div>
+          <div>
+            <div class="arch-card-name" style="color:#B87FD4;">Immune System</div>
+            <div class="arch-card-sub">SFT · DPO · GRPO · LoRA · Human gate</div>
+          </div>
+          <div class="arch-card-stat">7-stage</div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="arch-bottom">
+          <span class="arch-bottom-label">POWERED BY</span>
+          <span class="arch-tech">Databricks</span>
+          <span class="arch-sep">·</span>
+          <span class="arch-tech">Fargate</span>
+          <span class="arch-sep">·</span>
+          <span class="arch-tech">Auth0</span>
+          <span class="arch-sep">·</span>
+          <span class="arch-tech">Airbyte</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── THE PROBLEM ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">The problem</div>
+    <div class="s-head">
+      <h2>Most companies have the ambition.<br>The infrastructure isn't ready.</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <p class="problem-num">01 —</p>
+        <p class="problem-title">Data is fragmented</p>
+        <p class="problem-body">CRMs, ERPs, spreadsheets, SaaS tools — all siloed. No single source of truth. Every team has a different number for the same metric. AI built on fragmented data fails before it starts.</p>
+      </div>
+      <div class="problem-card">
+        <p class="problem-num">02 —</p>
+        <p class="problem-title">SaaS tools built for their logic, not yours</p>
+        <p class="problem-body">Point solutions are designed around their own architecture — not your business. Your processes conform to the software. The value in your data stays locked inside systems that don't talk to each other.</p>
+      </div>
+      <div class="problem-card">
+        <p class="problem-num">03 —</p>
+        <p class="problem-title">AI stalls at the data layer</p>
+        <p class="problem-body">LLMs built on dirty, fragmented data produce wrong answers. 60% of enterprise AI projects fail before delivering value. The constraint isn't ambition or budget — it's infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE PLATFORM ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">The platform</div>
+    <div class="s-head">
+      <h2>Four products.<br>One operating body.</h2>
+      <p>Each product delivers standalone value from day one. Together they form a complete AI operating system — the body your business was never built with.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="tag tag-blood">Data Bloodstream</span>
+        <p class="product-name">Data Engine Room</p>
+        <p class="product-subtitle">Clean data · always current</p>
+        <p class="product-desc">Connects every system, cleans your data, and delivers AI-ready information downstream. Bronze → Silver → Gold medallion pipeline on Databricks. 500+ connectors. No data team required on your side.</p>
+        <a href="platform.html#bloodstream" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <span class="tag tag-skeleton">Process Skeleton</span>
+        <p class="product-name">Process Scaffolding</p>
+        <p class="product-subtitle">Work mapped · automated · auditable</p>
+        <p class="product-desc">Maps and runs every business workflow — every step, handoff, and decision. Replaces tribal knowledge with repeatable, auditable processes. ETL, human tasks, AI agents, approvals — all orchestrated.</p>
+        <a href="platform.html#skeleton" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <span class="tag tag-muscles">Agentic Muscles</span>
+        <p class="product-name">Agentic Engine</p>
+        <p class="product-subtitle">Agents that deliver outcomes</p>
+        <p class="product-desc">Deploys AI agent teams — Manager, Reviewer, Operator — that execute complex tasks end-to-end. Orchestrates your own agents and third-party agents (Salesforce, ServiceNow, HubSpot) via A2A protocol.</p>
+        <a href="platform.html#muscles" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <span class="tag tag-immune">Immune System</span>
+        <p class="product-name">Pruning Engine</p>
+        <p class="product-subtitle">Models that improve over time</p>
+        <p class="product-desc">Evaluates, fine-tunes, and governs every AI model through a 7-stage lifecycle. SFT, DPO, GRPO, LoRA. Human sign-off at every production promotion — no exceptions. Models compound with every run.</p>
+        <a href="platform.html#immune" class="product-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">How it works</div>
+    <div class="s-head">
+      <h2>The layer above your stack.<br>Not inside it.</h2>
+    </div>
+    <div class="how-layout">
+      <div class="stack-diagram" style="padding:0;overflow:hidden;background:transparent;border:none;">
+        <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <defs>
+            <radialGradient id="meshglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(29,158,117,0.15)"/>
+              <stop offset="100%" stop-color="rgba(9,9,15,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- Background -->
+          <rect width="480" height="400" fill="#09090F" rx="12"/>
+          <ellipse cx="240" cy="200" rx="180" ry="160" fill="url(#meshglow)"/>
+
+          <!-- INNER BODY — existing systems -->
+          <ellipse cx="240" cy="200" rx="88" ry="110" fill="#111119" stroke="#2A2A38" stroke-width="0.5"/>
+          <text x="240" y="175" font-family="DM Mono,monospace" font-size="9" fill="#3E3E4A" text-anchor="middle" letter-spacing="0.1em">YOUR STACK</text>
+          <!-- Inner system nodes -->
+          <rect x="202" y="185" width="76" height="22" rx="4" fill="#181820" stroke="#2A2A38" stroke-width="0.5"/>
+          <text x="240" y="200" font-family="DM Mono,monospace" font-size="8" fill="#55544E" text-anchor="middle">Salesforce</text>
+          <rect x="202" y="212" width="76" height="22" rx="4" fill="#181820" stroke="#2A2A38" stroke-width="0.5"/>
+          <text x="240" y="227" font-family="DM Mono,monospace" font-size="8" fill="#55544E" text-anchor="middle">NetSuite</text>
+          <rect x="202" y="239" width="76" height="22" rx="4" fill="#181820" stroke="#2A2A38" stroke-width="0.5"/>
+          <text x="240" y="254" font-family="DM Mono,monospace" font-size="8" fill="#55544E" text-anchor="middle">HubSpot + 500</text>
+
+          <!-- NEXIN MESH LAYER — the exoskeleton -->
+          <!-- Outer mesh ring -->
+          <ellipse cx="240" cy="200" rx="148" ry="172" fill="none" stroke="rgba(29,158,117,0.25)" stroke-width="0.8" stroke-dasharray="6 4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="6s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="240" cy="200" rx="138" ry="160" fill="none" stroke="rgba(29,158,117,0.15)" stroke-width="0.5"/>
+
+          <!-- Mesh lattice lines — horizontal -->
+          <line x1="96" y1="148" x2="384" y2="148" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="92" y1="176" x2="388" y2="176" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="92" y1="224" x2="388" y2="224" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="96" y1="252" x2="384" y2="252" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+
+          <!-- Mesh lattice lines — vertical -->
+          <line x1="148" y1="42" x2="148" y2="358" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="176" y1="32" x2="176" y2="368" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="304" y1="32" x2="304" y2="368" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+          <line x1="332" y1="42" x2="332" y2="358" stroke="rgba(29,158,117,0.12)" stroke-width="0.5"/>
+
+          <!-- Mesh nodes — intersection points -->
+          <circle cx="148" cy="148" r="2.5" fill="rgba(29,158,117,0.4)"/>
+          <circle cx="176" cy="148" r="2" fill="rgba(29,158,117,0.25)"/>
+          <circle cx="304" cy="148" r="2" fill="rgba(29,158,117,0.25)"/>
+          <circle cx="332" cy="148" r="2.5" fill="rgba(29,158,117,0.4)"/>
+          <circle cx="148" cy="252" r="2.5" fill="rgba(29,158,117,0.4)"/>
+          <circle cx="332" cy="252" r="2.5" fill="rgba(29,158,117,0.4)"/>
+          <circle cx="148" cy="176" r="2" fill="rgba(29,158,117,0.3)"/>
+          <circle cx="332" cy="176" r="2" fill="rgba(29,158,117,0.3)"/>
+          <circle cx="148" cy="224" r="2" fill="rgba(29,158,117,0.3)"/>
+          <circle cx="332" cy="224" r="2" fill="rgba(29,158,117,0.3)"/>
+
+          <!-- Product nodes on the mesh -->
+          <!-- Data Bloodstream — top -->
+          <circle cx="240" cy="54" r="20" fill="#111119" stroke="#C0413A" stroke-width="1">
+            <animate attributeName="r" values="20;22;20" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <text x="240" y="51" font-family="DM Mono,monospace" font-size="7" fill="#E87B74" text-anchor="middle" letter-spacing="0.06em">DATA</text>
+          <text x="240" y="62" font-family="DM Mono,monospace" font-size="7" fill="#E87B74" text-anchor="middle" letter-spacing="0.06em">BLOODSTREAM</text>
+          <line x1="240" y1="74" x2="240" y2="90" stroke="rgba(192,65,58,0.4)" stroke-width="0.8" stroke-dasharray="3 3">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1.5s" repeatCount="indefinite"/>
+          </line>
+
+          <!-- Process Skeleton — left -->
+          <circle cx="68" cy="200" r="20" fill="#111119" stroke="#3A5BC7" stroke-width="1">
+            <animate attributeName="r" values="20;22;20" dur="3.5s" repeatCount="indefinite"/>
+          </circle>
+          <text x="68" y="197" font-family="DM Mono,monospace" font-size="7" fill="#7B9BF0" text-anchor="middle" letter-spacing="0.06em">PROCESS</text>
+          <text x="68" y="208" font-family="DM Mono,monospace" font-size="7" fill="#7B9BF0" text-anchor="middle" letter-spacing="0.06em">SKELETON</text>
+          <line x1="88" y1="200" x2="152" y2="200" stroke="rgba(58,91,199,0.4)" stroke-width="0.8" stroke-dasharray="3 3">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1.8s" repeatCount="indefinite"/>
+          </line>
+
+          <!-- Agentic Muscles — right -->
+          <circle cx="412" cy="200" r="20" fill="#111119" stroke="#1D9E75" stroke-width="1">
+            <animate attributeName="r" values="20;22;20" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <text x="412" y="197" font-family="DM Mono,monospace" font-size="7" fill="#5DCAA5" text-anchor="middle" letter-spacing="0.06em">AGENTIC</text>
+          <text x="412" y="208" font-family="DM Mono,monospace" font-size="7" fill="#5DCAA5" text-anchor="middle" letter-spacing="0.06em">MUSCLES</text>
+          <line x1="392" y1="200" x2="328" y2="200" stroke="rgba(29,158,117,0.4)" stroke-width="0.8" stroke-dasharray="3 3">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="2s" repeatCount="indefinite"/>
+          </line>
+
+          <!-- Immune System — bottom -->
+          <circle cx="240" cy="346" r="20" fill="#111119" stroke="#7B3FA0" stroke-width="1">
+            <animate attributeName="r" values="20;22;20" dur="4.5s" repeatCount="indefinite"/>
+          </circle>
+          <text x="240" y="343" font-family="DM Mono,monospace" font-size="7" fill="#B87FD4" text-anchor="middle" letter-spacing="0.06em">IMMUNE</text>
+          <text x="240" y="354" font-family="DM Mono,monospace" font-size="7" fill="#B87FD4" text-anchor="middle" letter-spacing="0.06em">SYSTEM</text>
+          <line x1="240" y1="310" x2="240" y2="326" stroke="rgba(123,63,160,0.4)" stroke-width="0.8" stroke-dasharray="3 3">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="2.2s" repeatCount="indefinite"/>
+          </line>
+
+          <!-- NEXIN label -->
+          <text x="240" y="204" font-family="DM Mono,monospace" font-size="10" fill="rgba(29,158,117,0.5)" text-anchor="middle" letter-spacing="0.14em">NEXIN</text>
+          <text x="240" y="218" font-family="DM Mono,monospace" font-size="8" fill="rgba(29,158,117,0.3)" text-anchor="middle" letter-spacing="0.1em">MESH LAYER</text>
+        </svg>
+        <p style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;text-align:center;padding:12px 0 4px;">Nexin sits above — your systems stay unchanged</p>
+      </div>
+      <div class="how-points">
+        <div>
+          <div class="how-point-title">Nothing leaves. Everything gets more valuable.</div>
+          <p class="how-point-body">Your existing systems stay exactly as they are. Nexin sits above them and reorganises everything around how work actually gets done — not around software logic. The value was always in your data. We make it accessible.</p>
+        </div>
+        <hr class="rule">
+        <div style="padding-top:24px;">
+          <div class="how-point-title">Live in weeks, not months.</div>
+          <p class="how-point-body">Our Field Delivery Engineers configure and run the platform for you. First clean data in under two weeks. No data team required on your side. No migration project. No disruption.</p>
+        </div>
+        <hr class="rule">
+        <div style="padding-top:24px;">
+          <div class="how-point-title">The more it runs, the better it gets.</div>
+          <p class="how-point-body">Every agent run, every workflow cycle, every model output feeds the next iteration. The system compounds. Bloodstream feeds Skeleton. Skeleton orchestrates Muscles. Muscles improves through the Immune System. Your competitive advantage widens with every run.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIFFERENTIATION ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">Why we're different</div>
+    <div class="s-head">
+      <h2>Built around how work actually gets done.<br>Not around software.</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <span class="diff-eyebrow them">The SaaS approach</span>
+        <p class="diff-title">Your processes conform to the tool</p>
+        <p class="diff-body">Point solutions are built for their use case. Your Salesforce is configured to fit Salesforce's data model. Your HubSpot follows HubSpot's logic. None of them communicate in a way that maps to how your business actually runs.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-eyebrow us">The Nexin approach</span>
+        <p class="diff-title">The tool conforms to your work</p>
+        <p class="diff-body">We pull your data out of every system and reorganise it around the work that drives your revenue — your campaigns, your customer journeys, your processes. The value was always there. We make it accessible and AI-ready.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-eyebrow them">Point solutions</span>
+        <p class="diff-title">Four tools. Four integration problems.</p>
+        <p class="diff-body">Most companies buy a data tool, a workflow tool, an AI tool, and a model management tool — separately. None are designed to work together. The integration burden falls on your team and grows with every new tool.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-eyebrow us">One platform</span>
+        <p class="diff-title">Four products built as one body</p>
+        <p class="diff-body">Bloodstream feeds Skeleton. Skeleton orchestrates Muscles. Muscles improves through the Immune System. Each product works standalone — and compounds when used together. That integration is the product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW WE DELIVER ── -->
+<section class="s fde-section">
+  <div class="container">
+    <div class="section-eyebrow">How we deliver</div>
+    <div class="fde-layout">
+      <div>
+        <div class="s-head" style="margin-bottom:32px;">
+          <h2>We do the work.<br>You get the outcome.</h2>
+          <p>Every Nexin deployment is run by a Field Delivery Engineer — part data architect, part solutions engineer, part AI specialist. They sit alongside your team to build, configure, and run the platform. You don't need to hire a data team. Ours does the work.</p>
+        </div>
+        <div class="fde-wedge">
+          <p class="fde-wedge-label">Wedge and expand</p>
+          <p class="fde-wedge-text">Start with one product. Prove value in 4 weeks. Expand when ready. No monolith, no lock-in, no shelfware. Modular by design — each product delivers value standalone.</p>
+        </div>
+        <div class="fde-stats">
+          <div><div class="fde-stat-num">&lt;2w</div><div class="fde-stat-label">To first clean data</div></div>
+          <div><div class="fde-stat-num">0</div><div class="fde-stat-label">Hires required</div></div>
+          <div><div class="fde-stat-num">4w</div><div class="fde-stat-label">To proven value</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="fde-roles-grid">
+          <div class="fde-role">
+            <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="12" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="2" y="8" width="9" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="2" y="12" width="10" height="2" rx="0.5" stroke="currentColor" stroke-width="1"/><circle cx="15" cy="13" r="3" stroke="currentColor" stroke-width="1"/><line x1="17.1" y1="15.1" x2="18.5" y2="16.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <p class="fde-role-name">Data architect</p>
+            <p class="fde-role-desc">Connects your systems, builds the medallion pipeline, governs the data quality layer.</p>
+          </div>
+          <div class="fde-role">
+            <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2"/><line x1="10" y1="2" x2="10" y2="5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="10" y1="15" x2="10" y2="18" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="10" x2="5" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="15" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <p class="fde-role-name">Solutions engineer</p>
+            <p class="fde-role-desc">Maps your workflows, configures your agent teams, owns the system integration.</p>
+          </div>
+          <div class="fde-role">
+            <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2L10 5M10 15L10 18M2 10L5 10M15 10L18 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><path d="M6.5 6.5L8 8M12 12L13.5 13.5M13.5 6.5L12 8M8 12L6.5 13.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+            <p class="fde-role-name">AI specialist</p>
+            <p class="fde-role-desc">Evaluates, fine-tunes, and governs every model running in your environment.</p>
+          </div>
+        </div>
+        <!-- Demo reference -->
+        <div style="background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r);padding:20px 22px;">
+          <p style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;">See it in action</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;">Explore interactive demos built on the Nexin platform — a retail wholesale operating system and a B2B SaaS deployment.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="demos/nova-demo/" class="demo-pill">Nova demo →</a>
+            <a href="demos/hamptons-demo/" class="demo-pill">Hamptons Co. demo →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IN PRACTICE ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">In practice</div>
+    <div class="s-head">
+      <h2>Same team. Same budget.<br>3 campaigns a month → 10.</h2>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-header">
+        <p class="scenario-title">A scaling retailer wants to run 10 campaigns a month. Today they run 3.</p>
+        <p class="scenario-meta">£80M revenue · Marketing team of 12</p>
+      </div>
+      <div class="scenario-steps">
+        <div class="step">
+          <p class="step-num">STEP 01</p>
+          <div class="step-tag"><span class="tag tag-blood" style="margin-bottom:0;">Data Bloodstream</span></div>
+          <p class="step-title">One source of truth</p>
+          <p class="step-body">Pulls data from Shopify, Klaviyo, and their ERP. Deduplicates and segments automatically. The team sees a single customer view for the first time.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">STEP 02</p>
+          <div class="step-tag"><span class="tag tag-skeleton" style="margin-bottom:0;">Process Skeleton</span></div>
+          <p class="step-title">Brief to launch, governed</p>
+          <p class="step-body">Maps the campaign workflow end-to-end. Brief to distribution, automated. Every decision logged. Humans only where judgment is needed.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">STEP 03</p>
+          <div class="step-tag"><span class="tag tag-muscles" style="margin-bottom:0;">Agentic Muscles</span></div>
+          <p class="step-title">24 copy variants in 6 minutes</p>
+          <p class="step-body">Agents read the brief, write copy variants, review against brand guidelines, surface top 2 for human approval. Six minutes.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">STEP 04</p>
+          <div class="step-tag"><span class="tag tag-immune" style="margin-bottom:0;">Immune System</span></div>
+          <p class="step-title">Every run improves the next</p>
+          <p class="step-body">Campaign performance becomes training signal. The next campaign's agents are measurably better. The system compounds automatically.</p>
+        </div>
+      </div>
+      <div class="scenario-result">
+        <span class="result-eyebrow">Result —</span>
+        <span class="result-text">Same team. Same budget. 3 campaigns a month → 10. With better performance on every one.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ── -->
+<section class="s">
+  <div class="container">
+    <div class="section-eyebrow">Who it's for</div>
+    <div class="s-head">
+      <h2>Built for businesses outgrowing their infrastructure.</h2>
+    </div>
+    <div class="icp-grid">
+      <div class="icp-card">
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 6H18L16 14H4L2 6Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M2 6L3.5 3H16.5L18 6" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><circle cx="7" cy="17" r="1" stroke="currentColor" stroke-width="1"/><circle cx="13" cy="17" r="1" stroke="currentColor" stroke-width="1"/><line x1="8" y1="9" x2="8" y2="12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="10" y1="9" x2="10" y2="12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="12" y1="9" x2="12" y2="12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="icp-title">The growing retailer</p>
+        <p class="icp-revenue">£50–200M revenue</p>
+        <p class="icp-body">Running campaigns across 3+ channels. Data in Shopify, Klaviyo, and a spreadsheet. Has the marketing team. Lacks the infrastructure to run at the volume the business demands.</p>
+        <div class="icp-buyers">
+          <span class="buyer-tag">CDO</span>
+          <span class="buyer-tag">Head of Marketing</span>
+          <span class="buyer-tag">CTO</span>
+        </div>
+      </div>
+      <div class="icp-card">
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="16" height="12" rx="1" stroke="currentColor" stroke-width="1"/><line x1="2" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="1"/><line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="5" y1="14" x2="7" y2="14" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="13" y1="10.5" x2="13" y2="14.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="11" y1="12.5" x2="15" y2="12.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="icp-title">Financial services</p>
+        <p class="icp-revenue">£100–500M AUM or revenue</p>
+        <p class="icp-body">Client data across multiple platforms. Manual reporting. Compliance-sensitive. Wants AI that's governed, auditable, and improves with every run — with a full human sign-off trail.</p>
+        <div class="icp-buyers">
+          <span class="buyer-tag">CTO</span>
+          <span class="buyer-tag">CISO</span>
+          <span class="buyer-tag">Head of AI</span>
+        </div>
+      </div>
+      <div class="icp-card">
+        <div style="width:20px;height:20px;color:#1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1"/><path d="M7 7V5C7 4 8 3 10 3C12 3 13 4 13 5V7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="12" x2="13" y2="12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="14.5" x2="10.5" y2="14.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <p class="icp-title">Professional services</p>
+        <p class="icp-revenue">50–500 person firms</p>
+        <p class="icp-body">Workflows live in people's heads. Billing data fragmented across systems. Wants to scale without headcount. Needs processes that are repeatable, measurable, and don't leave with key people.</p>
+        <div class="icp-buyers">
+          <span class="buyer-tag">CEO</span>
+          <span class="buyer-tag">COO</span>
+          <span class="buyer-tag">CDO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="cta-eyebrow">Get started</span>
+    <h2 class="cta-headline">Your business already<br>has the brains.<br><em>We give it the body.</em></h2>
+    <p class="cta-sub">We're onboarding a first cohort of design partners. Preferential terms, direct access to the founding team, and a platform built around your specific infrastructure.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn-primary" style="font-size:15px;padding:13px 30px;">Talk to us →</a>
+      <a href="platform.html" class="btn-ghost" style="font-size:15px;">See the platform <span class="arrow">→</span></a>
+    </div>
+    <p class="design-partner-note">Currently onboarding <span>design partners</span> — first cohort closes soon</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+</main>
+<footer role="contentinfo">
+  <a href="/" class="footer-logo">Nexin Systems</a>
+  <div class="footer-links">
+    <a href="platform.html">Platform</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Nexin Systems</span>
+</footer>
+
+
+<!-- REQUEST DEMO MODAL -->
+<div id="demo-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#111119;border:0.5px solid #2A2A38;border-radius:12px;padding:40px;max-width:480px;width:90%;position:relative;">
+    <button onclick="closeDemoModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#8E8D85;font-size:20px;cursor:pointer;line-height:1;">×</button>
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#1D9E75;text-transform:uppercase;margin-bottom:12px;">Request a demo</p>
+    <h3 style="font-size:22px;font-weight:300;color:#F0EFE8;margin-bottom:8px;">See Nexin in action</h3>
+    <p style="font-size:14px;color:#8E8D85;margin-bottom:28px;">We'll show you the platform on your data, in your context. Takes 30 minutes.</p>
+    <form id="demo-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Name</label>
+          <input id="demo-name" type="text" placeholder="Sarah Chen" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+        <div><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Company</label>
+          <input id="demo-company" type="text" placeholder="Acme Ltd" style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      </div>
+      <div style="margin-bottom:12px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Work email *</label>
+        <input id="demo-email" type="email" placeholder="sarah@company.com" required style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></div>
+      <div style="margin-bottom:24px;"><label style="font-size:12px;color:#8E8D85;display:block;margin-bottom:4px;">Anything specific you'd like to see?</label>
+        <textarea id="demo-message" rows="3" placeholder="e.g. How data ingestion works, the ontology explorer, multi-tenant setup..." style="width:100%;background:#09090F;border:0.5px solid #2A2A38;border-radius:6px;padding:10px 12px;font-size:14px;color:#F0EFE8;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;box-sizing:border-box;"></textarea></div>
+      <button type="submit" id="demo-submit-btn" style="width:100%;background:#1D9E75;color:#04342C;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;">Request demo →</button>
+      <p id="demo-success" style="display:none;text-align:center;color:#1D9E75;font-size:14px;margin-top:16px;">✓ Got it. We'll be in touch within one business day.</p>
+      <p id="demo-error" style="display:none;text-align:center;color:#E87B74;font-size:14px;margin-top:16px;">Something went wrong. Email us at team@nexinsystems.ai</p>
+    </form>
+  </div>
+</div>
+
+<script>
+function openDemoModal(){
+  var el=document.getElementById('demo-overlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeDemoModal(){
+  document.getElementById('demo-overlay').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('demo-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeDemoModal();
+});
+document.getElementById('demo-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('demo-submit-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  try{
+    var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'demo',name:document.getElementById('demo-name').value,
+        company:document.getElementById('demo-company').value,
+        email:document.getElementById('demo-email').value,
+        message:document.getElementById('demo-message').value})});
+    if(res.ok){
+      document.getElementById('demo-form').style.display='none';
+      document.getElementById('demo-success').style.display='block';
+    }else throw new Error();
+  }catch(err){
+    btn.textContent='Request demo →';btn.disabled=false;
+    document.getElementById('demo-error').style.display='block';
+  }
+});
+</script>
+
+</body>
+</html>
