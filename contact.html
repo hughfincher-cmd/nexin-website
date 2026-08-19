@@ -1,389 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talk to Us — Nexin Systems</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Nexin Systems</title>
+<meta name="description" content="Talk to the Nexin Systems team. Thirty minutes, a straight answer, reply within one working day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#09090F;--surface:#111119;--surface2:#181820;--border:#1E1E2A;--border2:#2A2A38;
-  --teal:#1D9E75;--teal-glow:rgba(29,158,117,0.10);
-  --text:#F0EFE8;--text2:#8E8D85;--text3:#3E3E4A;
-  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
-  --r:8px;--r2:12px;
+/* Nocturne — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
+
+:root {
+  --color-bg: #161826;
+  --color-surface: #232532;
+  --color-text: #e9e9ed;
+  --color-accent: oklch(0.68 0.105 170); /* Nexin retune: approved teal (option 2a),
+     continuous with the live-site brand teal. Ramps below share the hue. */
+  --color-accent-2: oklch(0.734 0.07 170);
+  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f3f5fe;
+  --color-neutral-200: #e4e7f5;
+  --color-neutral-300: #cfd3e5;
+  --color-neutral-400: #b2b6ca;
+  --color-neutral-500: #9397ab;
+  --color-neutral-600: #75798c;
+  --color-neutral-700: #595d6c;
+  --color-neutral-800: #3f424d;
+  --color-neutral-900: #292b31;
+
+  --color-accent-100: oklch(0.96 0.015 170);
+  --color-accent-200: oklch(0.92 0.035 170);
+  --color-accent-300: oklch(0.86 0.065 170);
+  --color-accent-400: oklch(0.77 0.1 170);
+  --color-accent-500: oklch(0.68 0.105 170);
+  --color-accent-600: oklch(0.56 0.09 170);
+  --color-accent-700: oklch(0.46 0.075 170);
+  --color-accent-800: oklch(0.36 0.055 170);
+  --color-accent-900: oklch(0.27 0.035 170);
+
+  --color-accent-2-100: oklch(0.96 0.012 170);
+  --color-accent-2-200: oklch(0.92 0.028 170);
+  --color-accent-2-300: oklch(0.86 0.052 170);
+  --color-accent-2-400: oklch(0.77 0.08 170);
+  --color-accent-2-500: oklch(0.68 0.084 170);
+  --color-accent-2-600: oklch(0.56 0.072 170);
+  --color-accent-2-700: oklch(0.46 0.06 170);
+  --color-accent-2-800: oklch(0.36 0.044 170);
+  --color-accent-2-900: oklch(0.27 0.028 170);
+
+  /* Deck section-divider ground — review round 3: saturation as presence.
+     Dividers take a saturated deep indigo (hue 277, the neutral ramp's own
+     family; C 0.094 — written when the accent held C 0.030, before the
+     round-7 blurple raised it past the ground's) with a lighter bloom and
+     a ghost tint of the same hue, while the slide grounds stay
+     desaturated. Deck-scale fills only — not interface colors. */
+  --color-section: oklch(0.32 0.08 185);
+  --color-section-glow: oklch(0.4 0.09 185);
+  --color-section-ghost: oklch(0.5 0.08 185);
+
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 2.8px;
+  --space-2: 5.6px;
+  --space-3: 8.4px;
+  --space-4: 11.2px;
+  --space-6: 16.8px;
+  --space-8: 22.4px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* Elevation — derived from the ground: soft ink-tinted shadows on a
+     light theme, a hairline edge + ambient darkness on a dark one. */
+  --shadow-sm: 0 0 0 1px #3f424d;
+  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
+  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
 }
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;}
-.container{max-width:1160px;margin:0 auto;padding:0 48px;}
 
-nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(9,9,15,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border);display:flex;align-items:center;}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
-.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;text-decoration:none;}
-.nav-links{display:flex;align-items:center;gap:28px;}
-.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.18s;}
-.nav-links a:hover,.nav-links a.active{color:var(--text);}
-.nav-cta{background:var(--teal);color:#04342C !important;font-size:13px !important;font-weight:500;padding:8px 20px;border-radius:6px;}
-
-/* CONTACT LAYOUT */
-.contact-wrap{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:0;}
-.contact-left{padding:72px 64px 72px 48px;border-right:0.5px solid var(--border);position:relative;overflow:hidden;}
-.contact-glow{position:absolute;top:-10%;left:-10%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(29,158,117,0.06) 0%,transparent 65%);pointer-events:none;}
-.contact-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;opacity:0.06;pointer-events:none;}
-.contact-right{padding:72px 48px 72px 64px;background:var(--surface);}
-
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;}
-.eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--teal);opacity:0.7;}
-h1.contact-h1{font-size:clamp(28px,4vw,52px);font-weight:200;letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px;}
-.contact-intro{font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:40px;max-width:440px;}
-
-/* CONTEXT CARDS */
-.context-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
-.context-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:16px 20px;display:flex;gap:14px;align-items:flex-start;}
-.context-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
-.context-title{font-size:13px;font-weight:500;margin-bottom:3px;}
-.context-body{font-size:12px;color:var(--text2);line-height:1.6;}
-
-/* FORM */
-.form-section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;margin-top:32px;display:block;}
-.form-section-label:first-child{margin-top:0;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
-.form-group label{font-size:12px;color:var(--text2);letter-spacing:0.02em;}
-.form-group input,.form-group select,.form-group textarea{background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--r);padding:11px 14px;font-family:var(--sans);font-size:14px;color:var(--text);outline:none;transition:border-color 0.18s;width:100%;}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(29,158,117,0.5);}
-.form-group select option{background:var(--surface);}
-.form-group textarea{resize:vertical;min-height:100px;line-height:1.6;}
-
-/* DESIGN PARTNER TOGGLE */
-.dp-toggle{background:rgba(29,158,117,0.06);border:0.5px solid rgba(29,158,117,0.2);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:14px;margin:20px 0;}
-.dp-toggle-check{width:20px;height:20px;border-radius:4px;border:0.5px solid rgba(29,158,117,0.4);background:rgba(29,158,117,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;cursor:pointer;}
-.dp-toggle-text{font-size:13px;color:var(--text);}
-.dp-toggle-text span{color:var(--teal);}
-.dp-toggle-sub{font-size:12px;color:var(--text2);margin-top:3px;}
-
-/* SUBMIT */
-.form-submit{width:100%;background:var(--teal);color:#04342C;font-family:var(--sans);font-size:15px;font-weight:500;padding:14px;border-radius:var(--r);border:none;cursor:pointer;transition:background 0.18s;margin-top:8px;}
-.form-submit:hover{background:#22B886;}
-.form-note{font-family:var(--mono);font-size:11px;color:var(--text3);text-align:center;margin-top:14px;letter-spacing:0.04em;}
-
-/* SIDE DETAILS */
-.side-detail{margin-top:40px;padding-top:32px;border-top:0.5px solid var(--border);}
-.detail-label{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
-.detail-text{font-size:14px;color:var(--text2);line-height:1.65;}
-
-footer{border-top:0.5px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
-.footer-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--teal);text-transform:uppercase;}
-.footer-links{display:flex;gap:24px;}
-.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.18s;}
-.footer-links a:hover{color:var(--text2);}
-.footer-copy{font-size:12px;color:var(--text3);}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 1024px) {
-  .container { padding: 0 32px; }
-  .page-hero h1 { font-size: clamp(32px, 5vw, 48px); }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
-@media (max-width: 768px) {
-  .container { padding: 0 20px; }
-  .nav-links { display: none; }
-  nav .nav-inner { padding: 0 20px; }
-  .page-hero { padding: 60px 0 48px; }
-  .page-hero h1 { font-size: 32px; }
-  .s { padding: 60px 0; }
-  .s-head h2 { font-size: clamp(26px, 5vw, 36px); }
-  .product-section { flex-direction: column !important; gap: 40px; }
-  .product-text { max-width: 100%; }
-  .product-diagram { width: 100%; }
-  .steps-grid { grid-template-columns: 1fr; }
-  .cards-grid { grid-template-columns: 1fr; }
-  .timeline { flex-direction: column; gap: 0; }
-  .tl-item { flex-direction: row; padding: 20px 0; border-left: 0.5px solid var(--border); padding-left: 24px; border-bottom: none; }
-  .tl-num { position: absolute; left: -12px; }
-  .pricing-cards { grid-template-columns: 1fr; }
-  .pricing-card { padding: 28px 20px; }
-  .included-grid { grid-template-columns: 1fr; }
-  .about-cols { flex-direction: column; gap: 32px; }
-  .contact-layout { flex-direction: column; gap: 40px; }
-  .contact-left { max-width: 100%; }
-  .contact-right { max-width: 100%; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; gap: 24px; }
-  .footer-links { flex-wrap: wrap; gap: 16px; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.lighten{mix-blend-mode:lighten;background-color:transparent}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Components — built with the tokens above. Plain CSS
+   on plain HTML: no JavaScript, no build step. Each class is documented in
+   readme.md and demonstrated in foundations/ and components/.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
 }
-@media (max-width: 480px) {
-  .container { padding: 0 16px; }
-  .page-hero h1 { font-size: 28px; }
-  .nav-cta { padding: 7px 14px; font-size: 12px; }
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — rules — */
+/* Rules fade to transparent at both ends instead of stopping cleanly — a
+   Nocturne signature. The ramp is 48px an end (one deck baseline unit),
+   painted from the same divider token. Freestanding rules fade; box
+   outlines, in-control separators, and short accent marks stay solid. */
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent);
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
+     the pair sits side by side in sign-up rows */
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.radio input, .seg-opt input {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.radio .dot {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--color-divider);
+}
+.radio:hover .dot { border-color: var(--color-accent); }
+.radio input:checked + .dot {
+  border-color: var(--color-accent); background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-bg);
+}
+.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg {
+  display: inline-flex; overflow: hidden;
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.seg-opt {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; cursor: pointer;
+}
+.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
+.seg-opt:has(input:checked) { color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
+.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
+.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 1px solid transparent; /* keeps layout; the row paints the fading rule */
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid transparent;
+}
+/* Row rules as row-level strips so the end-fade spans the row, not each cell. */
+.table thead tr {
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+.table tbody tr {
+  background: linear-gradient(to right,
+    transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
+    color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+.table tbody tr:hover {
+  /* the hover tint layers over the row rule, which keeps painting */
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent),
+                    color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%,
+    linear-gradient(to right,
+      transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
+      color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+
+/* — dialog — */
+.dialog-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.dialog {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-lg);
+}
+.dialog-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.dialog-body { font-size: 14px; opacity: 0.85; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+
+
+body { background: var(--color-bg); }
+a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
+[hidden] { display: none !important; }
+@keyframes flowdot { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.dialog-backdrop { z-index: 60; }
+@media (max-width: 900px) {
+  h1 { font-size: 36px !important; }
+  .nav { flex-wrap: wrap; gap: 12px; }
+  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+  div[style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: 64px 300px 1fr auto"] { grid-template-columns: 48px 1fr !important; }
+  div[style*="grid-template-columns: 1fr auto"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: 1fr 560px"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: 120px 1fr"] { grid-template-columns: 1fr !important; }
+  div[style*="padding: 96px 48px"], div[style*="padding: 88px 48px"] { padding: 48px 24px !important; }
 }
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://nexin-systems.com/#organization",
-  "name": "Nexin Systems",
-  "alternateName": "Nexin",
-  "url": "https://nexin-systems.com",
-  "description": "Nexin Systems is an AI infrastructure platform for mid-market businesses. Four products: Data Bloodstream (data pipeline), Process Skeleton (workflow automation), Agentic Muscles (AI agent orchestration), and Immune System (model governance).",
-  "foundingDate": "2026",
-  "email": "team@nexinsystems.ai",
-  "sameAs": [
-    "https://www.linkedin.com/company/nexin-systems",
-    "https://nexinsystems.ai"
-  ],
-  "knowsAbout": [
-    "Artificial Intelligence",
-    "Data Engineering",
-    "AI Infrastructure",
-    "Machine Learning Operations",
-    "Agentic AI",
-    "Process Automation",
-    "Mid-Market Business Technology",
-    "Data Pipeline",
-    "Model Governance"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://nexin-systems.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Contact",
-      "item": "https://nexin-systems.com/contact"
-    }
-  ]
-}
-</script>
 </head>
 <body>
-
-<nav aria-label="Main navigation" role="navigation">
-  <div class="container nav-inner">
-    <a href="index.html" class="nav-logo">Nexin Systems</a>
-    <div class="nav-links">
-      <a href="platform.html">Platform</a>
-      <a href="how-we-work.html">How we work</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" class="active nav-cta">Talk to us →</a>
+<div style="min-height: 100vh; display: flex; flex-direction: column;">
+  <div class="nav" style="padding: 20px 48px; max-width: 1240px; margin: 0 auto; width: 100%;">
+    <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
+    <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
+    <button class="btn btn-primary" style="font-size: 13px;" onclick="openDemo()">Talk to us →</button>
+  </div>
+  <div style="flex: 1; max-width: 1240px; margin: 0 auto; width: 100%; padding: 72px 48px; display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: start;">
+    <div>
+      <h6 style="color: var(--color-accent); margin-bottom: 16px;">Talk to us</h6>
+      <h1 style="font-size: 44px; max-width: 14ch; text-wrap: balance; margin-bottom: 20px;">Thirty minutes. Your systems, your goals, a straight answer.</h1>
+      <p class="text-muted" style="font-size: 16px; max-width: 46ch; margin-bottom: 28px;">Tell us what you run and what you're trying to do. We'll tell you honestly whether Nexin fits — and what the first four weeks would look like.</p>
+      <span class="text-muted" style="font-size: 14px;">Prefer email? <a href="mailto:contact-us@nexinsystems.ai">contact-us@nexinsystems.ai</a></span>
+    </div>
+    <form class="card elev-sm" id="contact-form" style="padding: 32px; gap: 16px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="field"><label>First name</label><input class="input" name="firstName" placeholder="Jane"></div>
+        <div class="field"><label>Last name</label><input class="input" name="lastName" placeholder="Smith"></div>
+        <div class="field"><label>Work email</label><input class="input" type="email" name="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Company</label><input class="input" name="company" placeholder="Acme Retail Ltd"></div>
+        <div class="field"><label>Your role</label><input class="input" name="role" placeholder="COO, Head of Data…"></div>
+        <div class="field"><label>Annual revenue</label>
+          <select class="input" name="revenue"><option value="">Select…</option><option>Under £50M</option><option>£50–200M</option><option>£200–500M</option><option>Over £500M</option></select></div>
+      </div>
+      <div class="field"><label>What are you trying to solve?</label><textarea class="input" name="message" placeholder="e.g. Our data is split across Shopify, Klaviyo and a spreadsheet — we want one reliable view before we invest in AI."></textarea></div>
+      <label class="radio" style="font-size: 13px;"><input type="checkbox" name="designPartner" value="yes"><span class="dot"></span>I'm interested in the design partner programme</label>
+      <button type="submit" class="btn btn-primary btn-block">Send →</button>
+      <span id="contact-status" class="text-muted" style="font-size: 11px;">Reply within one working day.</span>
+    </form>
+    <div class="card elev-sm" id="contact-done" hidden style="padding: 40px; gap: 14px;">
+      <span style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-accent); color: var(--color-accent); display: grid; place-items: center; font-size: 18px;">✓</span>
+      <h3>Sent.</h3>
+      <p class="card-body" style="font-size: 14px;">Thanks — we'll reply within one working day. If it's urgent, email contact-us@nexinsystems.ai.</p>
+      <a href="index.html" class="btn btn-secondary" style="align-self: flex-start;">Back to site</a>
     </div>
   </div>
-</nav>
-
-<main id="main-content">
-<div class="contact-wrap">
-
-  <!-- LEFT — Context -->
-  <div class="contact-left">
-    <div class="contact-glow"></div>
-    <div class="contact-grid-bg"></div>
-    <div style="position:relative;z-index:1;">
-      <div class="eyebrow">Talk to us</div>
-      <h1 class="contact-h1">Not a sales call.<br>A conversation about<br>your infrastructure.</h1>
-      <p class="contact-intro">Tell us what you're trying to solve. We'll tell you which product makes sense, what the engagement looks like, and what value you should expect in the first 4 weeks.</p>
-
-      <div class="context-cards">
-        <div class="context-card">
-          <span class="context-icon">🔬</span>
-          <div>
-            <p class="context-title">We'll identify the right entry point</p>
-            <p class="context-body">Every business is different. We'll map your infrastructure and identify the product that delivers the highest value fastest — not the most expensive starting point.</p>
-          </div>
-        </div>
-        <div class="context-card">
-          <span class="context-icon">📋</span>
-          <div>
-            <p class="context-title">You'll leave with a concrete proposal</p>
-            <p class="context-body">Not a deck full of slides. A specific proposal: which product, what the FDE will build in the first 4 weeks, and what success looks like in measurable terms.</p>
-          </div>
-        </div>
-        <div class="context-card">
-          <span class="context-icon">⚡</span>
-          <div>
-            <p class="context-title">First clean data in under 2 weeks</p>
-            <p class="context-body">If you go ahead, your FDE starts immediately. No procurement marathon. No lengthy onboarding. First deliverable within two weeks of kickoff.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="side-detail">
-        <p class="detail-label">What to expect</p>
-        <p class="detail-text">We'll respond within one business day. The first conversation is 30 minutes — no demos, no pitches. Just a conversation about your infrastructure and what's blocking you.</p>
-      </div>
-
-      <div class="side-detail">
-        <p class="detail-label">Design partner programme</p>
-        <p class="detail-text">We're onboarding a first cohort of design partners with preferential commercial terms and direct founding team access. Tick the box on the form if you'd like to be considered.</p>
-      </div>
-
-    </div>
+  <div style="max-width: 1240px; margin: 0 auto; width: 100%; padding: 40px 48px; display: flex; gap: 24px; align-items: center;">
+    <span class="nav-brand" style="font-size: 14px; letter-spacing: 0.04em; margin-right: auto;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></span>
+    <a href="platform.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Platform</a>
+    <a href="how-we-work.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">How we work</a>
+    <a href="pricing.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Pricing</a>
+    <a href="about.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">About</a>
+    <a href="contact.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Contact</a>
+    <span class="text-muted" style="font-size: 12px;">© 2026 Nexin Systems</span>
   </div>
-
-  <!-- RIGHT — Form -->
-  <div class="contact-right">
-    <div style="max-width:480px;">
-      <p style="font-size:18px;font-weight:400;margin-bottom:32px;color:var(--text);">Tell us about your business</p>
-      <form id="contact-form">
-
-      <span class="form-section-label">About you</span>
-      <div class="form-row">
-        <div class="form-group">
-          <label>First name</label>
-          <input type="text" id="firstName" name="firstName" placeholder="Sarah">
-        </div>
-        <div class="form-group">
-          <label>Last name</label>
-          <input type="text" id="lastName" name="lastName" placeholder="Chen">
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Work email</label>
-        <input type="email" id="email" name="email" placeholder="sarah@company.com" required>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Company</label>
-          <input type="text" id="company" name="company" placeholder="Acme Ltd">
-        </div>
-        <div class="form-group">
-          <label>Your role</label>
-          <input type="text" id="role" name="role" placeholder="CTO / CDO / Head of AI">
-        </div>
-      </div>
-
-      <span class="form-section-label">About your business</span>
-      <div class="form-group">
-        <label>Annual revenue (approximate)</label>
-        <select id="revenue" name="revenue">
-          <option value="" disabled selected>Select range</option>
-          <option>Under £25M</option>
-          <option>£25M – £50M</option>
-          <option>£50M – £100M</option>
-          <option>£100M – £250M</option>
-          <option>£250M – £500M</option>
-          <option>Over £500M</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Industry</label>
-        <select id="industry" name="industry">
-          <option value="" disabled selected>Select industry</option>
-          <option>Retail / E-commerce</option>
-          <option>Financial Services</option>
-          <option>Professional Services</option>
-          <option>Technology / SaaS</option>
-          <option>Healthcare</option>
-          <option>Manufacturing</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <span class="form-section-label">What you're trying to solve</span>
-      <div class="form-group">
-        <label>What's the biggest infrastructure problem you're facing right now?</label>
-        <textarea id="message" name="message" placeholder="e.g. Our data is fragmented across Salesforce, our ERP and several spreadsheets. We want to use AI for our marketing campaigns but can't get a clean data foundation..."></textarea>
-      </div>
-
-      <!-- DESIGN PARTNER TOGGLE -->
-      <div class="dp-toggle" id="dp-toggle-wrap">
-        <div class="dp-toggle-check">
-          <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
-            <path d="M1 4L4.5 7.5L11 1" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <p class="dp-toggle-text">I'm interested in joining the <span>design partner programme</span></p>
-          <p class="dp-toggle-sub">Preferential commercial terms · Direct founding team access · Roadmap input</p>
-        </div>
-      </div>
-
-      <button type="submit" class="form-submit" id="form-submit-btn">Send →</button>
-      <p class="form-note" id="form-note">We respond within one business day — usually same day.</p>
-      <p class="form-note" id="form-success" style="display:none;color:#1D9E75;">✓ Sent. We'll be in touch within one business day.</p>
-      <p class="form-note" id="form-error" style="display:none;color:#E87B74;">Something went wrong. Please email us at team@nexinsystems.ai</p>
-      </form>
-    </div>
-  </div>
-
 </div>
-
 <script>
-(function(){
-  var dpChecked = false;
-  var dpWrap = document.getElementById('dp-toggle-wrap');
-  if(dpWrap){
-    dpWrap.style.cursor='pointer';
-    dpWrap.addEventListener('click',function(){
-      dpChecked=!dpChecked;
-      dpWrap.querySelector('.dp-toggle-check').style.background=dpChecked?'rgba(29,158,117,0.2)':'transparent';
-    });
-  }
-
-  document.getElementById('contact-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var btn = document.getElementById('form-submit-btn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-
-    var data = {
-      type: 'contact',
-      firstName: document.getElementById('firstName').value,
-      lastName: document.getElementById('lastName').value,
-      email: document.getElementById('email').value,
-      company: document.getElementById('company').value,
-      role: document.getElementById('role').value,
-      revenue: document.getElementById('revenue').value,
-      industry: document.getElementById('industry').value,
-      message: document.getElementById('message').value,
-      designPartner: dpChecked
-    };
-
-    try {
-      var res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify(data)
-      });
-      if(res.ok){
-        document.getElementById('contact-form').style.display='none';
-        document.getElementById('form-success').style.display='block';
-      } else {
-        throw new Error('failed');
-      }
-    } catch(err){
-      btn.textContent = 'Send →';
-      btn.disabled = false;
-      document.getElementById('form-error').style.display='block';
-    }
-  });
-})();
+document.getElementById('contact-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
+  data.designPartner = !!data.designPartner;
+  const status = document.getElementById('contact-status');
+  status.textContent = 'Sending…';
+  try {
+    const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('send failed');
+    this.hidden = true; document.getElementById('contact-done').hidden = false;
+  } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
+});
 </script>
-
-</main>
-<footer role="contentinfo">
-  <a href="index.html" class="footer-logo">Nexin Systems</a>
-  <div class="footer-links">
-    <a href="platform.html">Platform</a>
-    <a href="how-we-work.html">How we work</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
+<div class="dialog-backdrop" id="demo-modal" hidden>
+  <div class="dialog">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="dialog-title">Talk to us</span><button class="btn btn-icon btn-secondary" onclick="closeDemo()" aria-label="Close">×</button></div>
+    <p class="dialog-body" style="margin: 0;">Thirty minutes. Your systems, your goals, a straight answer — within one working day.</p>
+    <form id="demo-form" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="field"><label>Your name</label><input class="input" name="name" required></div>
+      <div class="field"><label>Work email</label><input class="input" type="email" name="email" required></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="field"><label>Company</label><input class="input" name="company"></div>
+        <div class="field"><label>Role</label><input class="input" name="role"></div>
+      </div>
+      <div class="field"><label>What are you trying to solve?</label><textarea class="input" name="message"></textarea></div>
+      <div class="dialog-actions" style="margin: 0;"><span id="demo-status" class="text-muted" style="font-size: 12px; margin-right: auto;"></span><button type="submit" class="btn btn-primary">Send →</button></div>
+    </form>
+    <div id="demo-done" hidden><p class="dialog-body" style="margin: 0 0 8px;">Sent — we'll reply within one working day.</p><div class="dialog-actions"><button class="btn btn-secondary" onclick="closeDemo()">Close</button></div></div>
   </div>
-  <span class="footer-copy">© 2026 Nexin Systems</span>
-</footer>
-
+</div>
+<script>
+function openDemo(e) { if (e) e.preventDefault(); document.getElementById('demo-modal').hidden = false; }
+function closeDemo() { document.getElementById('demo-modal').hidden = true; }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDemo(); });
+document.getElementById('demo-modal').addEventListener('click', function (e) { if (e.target === this) closeDemo(); });
+async function postContact(payload) {
+  const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  if (!res.ok) throw new Error('send failed');
+}
+document.getElementById('demo-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
+  const status = document.getElementById('demo-status');
+  status.textContent = 'Sending…';
+  try {
+    await postContact(Object.assign({ type: 'demo' }, data));
+    this.hidden = true; document.getElementById('demo-done').hidden = false; status.textContent = '';
+  } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
+});
+</script>
 </body>
 </html>
