@@ -20,4 +20,4 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
-Sitemap: https://nexin-systems.com/sitemap.xml
+Sitemap: https://nexinsystems.ai/sitemap.xml

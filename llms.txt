@@ -57,16 +57,15 @@ Design partner programme: first cohort of clients receive preferential commercia
 
 ## Contact and links
 
-- Website: https://nexin-systems.com
-- Email: team@nexinsystems.ai
+- Website: https://nexinsystems.ai
+- Email: contact-us@nexinsystems.ai
 - LinkedIn: https://www.linkedin.com/company/nexin-systems
-- Alternative domain: https://nexinsystems.ai (redirects to main site)
 
 ## Pages
 
-- Homepage: https://nexin-systems.com
-- Platform overview: https://nexin-systems.com/platform
-- How we work: https://nexin-systems.com/how-we-work
-- Pricing: https://nexin-systems.com/pricing
-- About: https://nexin-systems.com/about
-- Contact: https://nexin-systems.com/contact
+- Homepage: https://nexinsystems.ai
+- Platform overview: https://nexinsystems.ai/platform
+- How we work: https://nexinsystems.ai/how-we-work
+- Pricing: https://nexinsystems.ai/pricing
+- About: https://nexinsystems.ai/about
+- Contact: https://nexinsystems.ai/contact

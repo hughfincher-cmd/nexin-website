@@ -759,7 +759,10 @@ async function submitWizard() {
   var message = '[Deployment scoping — full submission]\n' + summaryLines().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
     '\nSuccess: ' + (a.success || '—') + '\nKPI: ' + (a.kpi || '—') + '\nPain: ' + (a.ucPain || '—') + '\nWho feels it: ' + (a.ucWho || '—') + '\nImagined solution: ' + (a.ucSolve || '—') + '\nNotes: ' + (a.notes || '—');
   try {
-    var res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'demo', name: a['daytoday.name'] || a['sponsor.name'] || '', email: email, company: a.company, role: 'Onboarding wizard submission', message: message }) });
+    var res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'demo', name: a['daytoday.name'] || a['sponsor.name'] || '', email: email, company: a.company, role: 'Onboarding wizard submission', message: message,
+      // H0.3: full wizard state, structured — preserved verbatim for later _config
+      // scaffolding; the prose summary above stays the human-readable copy.
+      wizardState: a }) });
     if (!res.ok) throw new Error('send failed');
     S.submitted = true; S.maxStep = 15; render(); window.scrollTo(0, 0);
   } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }

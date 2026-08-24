@@ -409,6 +409,7 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
     <div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="dialog-title">Talk to us</span><button class="btn btn-icon btn-secondary" onclick="closeDemo()" aria-label="Close">×</button></div>
     <p class="dialog-body" style="margin: 0;">Thirty minutes. Your systems, your goals, a straight answer — within one working day.</p>
     <form id="demo-form" style="display: flex; flex-direction: column; gap: 12px;">
+      <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;" />
       <div class="field"><label>Your name</label><input class="input" name="name" required></div>
       <div class="field"><label>Work email</label><input class="input" type="email" name="email" required></div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
