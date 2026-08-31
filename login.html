@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client portal — Nexin Systems</title>
-<meta name="description" content="Sign in to request access or configure your Nexin deployment.">
+<meta name="description" content="Existing clients sign in to the Nexin portal; new businesses request access or begin the guided deployment setup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -326,44 +326,22 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 480px;">
         <h6 style="color: var(--color-accent);">Client portal</h6>
         <h2 style="max-width: 14ch;">One door — for clients and new deployments.</h2>
-        <p class="text-muted" style="font-size: 14px; max-width: 44ch;">Sign in to request access for your business or to start configuring your deployment.</p>
+        <p class="text-muted" style="font-size: 14px; max-width: 44ch;">Existing clients sign in to their portal. New to Nexin? Request access or begin the guided deployment setup.</p>
         <div style="height: 1px; position: relative; max-width: 380px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent);">
           <span style="position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); animation: flowdot 5s linear infinite;"></span>
         </div>
       </div>
       <span class="text-muted" style="font-size: 12px;">Access is provisioned by your Nexin team · <a href="index.html">Back to site</a></span>
     </div>
-    <form id="door-form" style="padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
-      <h3 style="margin-bottom: 4px;">Sign in</h3>
-      <div class="field"><label>Work email</label><input class="input" id="door-email" type="email" placeholder="you@company.com" required></div>
-      <div class="field"><label>Access code</label><input class="input" type="password" placeholder="••••••••" required></div>
-      <button type="submit" class="btn btn-primary btn-block">Continue →</button>
-      <span class="text-muted" style="font-size: 13px;">No access yet? <a href="#" onclick="show('signup'); return false;">Request it</a> — takes two minutes.</span>
-    </form>
-  </div>
-
-  <div id="scr-pathways" class="screen" hidden style="flex: 1; display: flex; flex-direction: column;">
-    <div class="nav" style="padding: 20px 48px;">
-      <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
-      <span class="text-muted" id="who" style="font-size: 13px;"></span>
-      <a href="#" onclick="show('door'); return false;" style="font-size: 13px;">Sign out</a>
-    </div>
-    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 960px; margin: 0 auto; width: 100%; padding: 48px; gap: 28px;">
-      <div><h6 style="color: var(--color-accent); margin-bottom: 8px;">Welcome</h6><h2>Where would you like to go?</h2></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div class="card elev-sm" style="padding: 28px; gap: 10px;">
-          <span class="card-kicker">Sign up</span>
-          <span class="card-title" style="font-size: 20px;">Tell us about your business</span>
-          <p class="card-body" style="font-size: 14px;">A short form that goes straight to our team. We'll come back within one working day to set up your access.</p>
-          <button class="btn btn-secondary" style="align-self: flex-start; margin-top: 8px;" onclick="show('signup')">Start the form →</button>
-        </div>
-        <div class="card elev-sm" style="padding: 28px; gap: 10px; box-shadow: 0 0 0 1px var(--color-accent-700);">
-          <span class="card-kicker">Configure deployment</span>
-          <span class="card-title" style="font-size: 20px;">Scope your Data Bloodstream</span>
-          <p class="card-body" style="font-size: 14px;">A guided setup that captures everything our engineers need to deploy — the work of two or three scoping meetings, in about 20 minutes. Save and finish anytime.</p>
-          <a href="onboarding.html" class="btn btn-primary" style="align-self: flex-start; margin-top: 8px;">Begin setup →</a>
-        </div>
-      </div>
+    <div style="padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+      <h3 style="margin-bottom: 4px;">Existing clients</h3>
+      <p class="text-muted" style="font-size: 14px; margin: 0;">Your portal runs on its own secure sign-in — you'll log in there.</p>
+      <a href="https://app.nexinsystems.ai" class="btn btn-primary btn-block">Sign in to your portal →</a>
+      <div style="height: 1px; background: var(--color-divider); margin: 8px 0;"></div>
+      <h3 style="margin-bottom: 4px;">New to Nexin?</h3>
+      <p class="text-muted" style="font-size: 14px; margin: 0;">Request access — a short form to our team, reply within one working day.</p>
+      <button type="button" class="btn btn-secondary btn-block" onclick="show('signup')">Request access →</button>
+      <span class="text-muted" style="font-size: 13px;">Configuring a new deployment? <a href="onboarding.html">Begin the guided setup →</a></span>
     </div>
   </div>
 
@@ -396,21 +374,16 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       <p class="text-muted" style="font-size: 15px;">Your details are with our team. Expect a reply within one working day — usually a short call to confirm fit, then we set up your portal access.</p>
       <div style="display: flex; gap: 14px;">
         <a href="index.html" class="btn btn-secondary">Back to site</a>
-        <a href="#" onclick="show('pathways'); return false;" class="btn btn-ghost">Portal home</a>
+        <a href="#" onclick="show('door'); return false;" class="btn btn-ghost">Portal home</a>
       </div>
     </div>
   </div>
 </div>
 <script>
 function show(id) {
-  ['door', 'pathways', 'signup', 'done'].forEach(function (s) { document.getElementById('scr-' + s).hidden = (s !== id); });
+  ['door', 'signup', 'done'].forEach(function (s) { document.getElementById('scr-' + s).hidden = (s !== id); });
   window.scrollTo(0, 0);
 }
-document.getElementById('door-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('who').textContent = document.getElementById('door-email').value || 'client@company.com';
-  show('pathways');
-});
 document.getElementById('signup-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(this).entries());
