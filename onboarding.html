@@ -363,7 +363,12 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       <span class="text-muted" id="rail-progress" style="font-size: 11px;">0 of 14 complete</span>
     </div>
     <div id="rail-steps" style="display: flex; flex-direction: column; gap: 18px; font-size: 13px;"></div>
-    <div style="margin-top: auto;"><a href="login.html" style="font-size: 12px; color: var(--color-neutral-400);">Save &amp; exit</a><p class="text-muted" style="font-size: 11px; margin: 6px 0 0;">Progress saves automatically on this device.</p></div>
+    <div style="margin-top: auto;"><a href="login.html" style="font-size: 12px; color: var(--color-neutral-400);">Save &amp; exit</a><p class="text-muted" style="font-size: 11px; margin: 6px 0 0;">Progress saves automatically on this device.</p>
+      <div id="startover" style="margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-ghost" id="btn-startover" style="font-size: 12px; padding: 4px 10px;">Start over</button>
+        <button type="button" class="btn btn-ghost" id="btn-startover-confirm" hidden style="font-size: 12px; padding: 4px 10px; color: var(--color-accent);">Clear everything?</button>
+        <button type="button" class="btn btn-ghost" id="btn-startover-cancel" hidden style="font-size: 12px; padding: 4px 10px;">Cancel</button>
+      </div></div>
   </div>
 
   <div style="padding: 48px 56px; display: flex; flex-direction: column; min-height: 100vh;">
@@ -574,6 +579,7 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
           <div style="display: flex; gap: 14px;">
             <a href="index.html" class="btn btn-secondary">Back to site</a>
             <button type="button" class="btn btn-ghost" id="btn-reopen">Review my answers</button>
+            <button type="button" class="btn btn-ghost" id="btn-another">Scope another deployment</button>
           </div>
         </div>
       </section>
@@ -622,6 +628,22 @@ try { S = JSON.parse(localStorage.getItem('nexin-onboarding-v1')) || null; } cat
 if (!S) S = JSON.parse(JSON.stringify(DEF));
 S.a = Object.assign({}, DEF.a, S.a || {});
 function saveS() { try { localStorage.setItem('nexin-onboarding-v1', JSON.stringify(S)); } catch (e) {} }
+// H4c.1: start over — drop the persisted key, reset to DEF, render step 1.
+// Shared by the rail's two-click "Start over" (destructive, confirmed inline)
+// and the post-submission "Scope another deployment" (nothing to lose).
+function resetWizard() {
+  S = JSON.parse(JSON.stringify(DEF));
+  setStartoverArmed(false);
+  renderSys(); renderDetails(); renderRows(); initFields(); render(); window.scrollTo(0, 0);
+  // render() re-saves; drop the key AFTER it so nothing is left on this
+  // device. The next load falls back to DEF, the next input re-creates it.
+  try { localStorage.removeItem('nexin-onboarding-v1'); } catch (e) {}
+}
+function setStartoverArmed(armed) {
+  document.getElementById('btn-startover').hidden = armed;
+  document.getElementById('btn-startover-confirm').hidden = !armed;
+  document.getElementById('btn-startover-cancel').hidden = !armed;
+}
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 function detail(src) { return S.a.srcDetail[src] || (S.a.srcDetail[src] = { holds: [], size: '', shape: [], parts: '', fields: '' }); }
 function chipHtml(list, val, extra, cls) {
@@ -768,6 +790,10 @@ document.addEventListener('click', function (e) {
   if (e.target.id === 'btn-back') { S.step = Math.max(1, S.step - 1); renderDetails(); renderRows(); render(); window.scrollTo(0, 0); }
   if (e.target.id === 'btn-next') { S.maxStep = Math.max(S.maxStep, S.step + 1); S.step = Math.min(14, S.step + 1); renderDetails(); renderRows(); render(); window.scrollTo(0, 0); }
   if (e.target.id === 'btn-reopen') { S.submitted = false; S.step = 14; render(); }
+  if (e.target.id === 'btn-startover') { setStartoverArmed(true); return; }          // click 1: arm
+  if (e.target.id === 'btn-startover-cancel') { setStartoverArmed(false); return; }  // back out, state intact
+  if (e.target.id === 'btn-startover-confirm') { resetWizard(); return; }            // click 2: reset
+  if (e.target.id === 'btn-another') { resetWizard(); return; }                     // post-submit: single click
   if (e.target.id === 'btn-submit') submitWizard();
 });
 async function submitWizard() {

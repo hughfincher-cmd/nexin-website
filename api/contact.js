@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     if (!fields.email) return res.status(400).json({ error: 'Email is required' });
     const isDemo = type === 'demo';
     const subject = isDemo
-      ? `Request Demo — ${fields.company || fields.email}`
+      ? `Deployment scoping — ${fields.company || fields.email}`   // H4c.1: matches the body's own heading + the form's 'scope' intent
       : `New Contact — ${fields.company || fields.email}`;
     const html = isDemo ? buildDemoEmail(fields) : buildLegacyContactEmail(fields);
     // H4c: the wizard now ALSO writes to the CRM (Tab 2) — same parallel
