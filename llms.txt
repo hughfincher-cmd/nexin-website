@@ -27,11 +27,11 @@ Manages the full AI model lifecycle through seven stages: base input, evaluation
 
 ## Who Nexin Systems serves
 
-**Primary audience:** Mid-market businesses with £50M–£500M revenue.
+**Primary audience:** Mid-market businesses with $50M–$500M revenue.
 
 **Key verticals:**
 - Multi-location retailers and e-commerce businesses (5+ locations, national scale)
-- Financial services firms (£100M–£500M AUM or revenue)
+- Financial services firms ($100M–$500M AUM or revenue)
 - Professional services companies (50–500 employees)
 
 **Primary buyers:** CDO (Chief Data Officer), CTO (Chief Technology Officer), Head of AI, CEO/COO

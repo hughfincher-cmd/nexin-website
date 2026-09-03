@@ -133,7 +133,7 @@ Hamptons Co. demo →
 IN PRACTICE
 Same team. Same budget. 3 campaigns a month → 10.
 A scaling retailer wants to run 10 campaigns a month. Today they run 3.
-£80M revenue · Marketing team of 12
+$80M revenue · Marketing team of 12
 STEP 01
 DATA BLOODSTREAM
 One source of truth
@@ -156,14 +156,14 @@ WHO IT'S FOR
 Built for businesses outgrowing their infrastructure.
 
 The growing retailer
-£50–200M revenue
+$50–200M revenue
 Running campaigns across 3+ channels. Data in Shopify, Klaviyo, and a spreadsheet. Has the marketing team. Lacks the infrastructure to run at the volume the business demands.
 CDO
 Head of Marketing
 CTO
 
 Financial services
-£100–500M AUM or revenue
+$100–500M AUM or revenue
 Client data across multiple platforms. Manual reporting. Compliance-sensitive. Wants AI that's governed, auditable, and improves with every run — with a full human sign-off trail.
 CTO
 CISO

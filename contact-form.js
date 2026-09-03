@@ -22,7 +22,7 @@
     { value: "scope",          label: "Scope a deployment" },
     { value: "general",        label: "General enquiry" },
   ];
-  var REVENUE  = ["Under £50M", "£50–200M", "£200–500M", "Over £500M"];              // contact.html bands
+  var REVENUE  = ["Under $50M", "$50–200M", "$200–500M", "Over $500M"];              // contact.html bands
   var INDUSTRY = ["Retail & e-commerce", "Financial services", "Professional services",
                   "Manufacturing", "Other"];                                            // onboarding step-2 bands
   var FAIL_MSG = "Something went wrong - email contact-us@nexinsystems.ai";
@@ -43,7 +43,9 @@
   // ── the form markup ──────────────────────────────────────────────────────
   function formHTML(id, intent, source, compact) {
     var chips = INTENTS.map(function (i) {
-      return '<label class="seg-opt"><input type="radio" name="intent" value="' + i.value + '"' +
+      // H4b.1: one option per row — each carries its own border/radius since
+      // the .seg wrapper (which supplied a shared border) is gone.
+      return '<label class="seg-opt" style="width:100%;box-sizing:border-box;border:1px solid var(--color-divider);border-radius:var(--radius-md);"><input type="radio" name="intent" value="' + i.value + '"' +
         (i.value === intent ? " checked" : "") + ">" + esc(i.label) + "</label>";
     }).join("");
     var grid = compact ? "1fr 1fr" : "1fr 1fr";
@@ -52,11 +54,11 @@
         '<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="' + HP_STYLE + '" />' +
         '<input type="hidden" name="source" value="' + esc(source) + '">' +
         '<div class="field"><label>What would you like to do?</label>' +
-          '<div class="seg" role="radiogroup" style="flex-wrap:wrap;">' + chips + "</div>" +
+          '<div role="radiogroup" style="display:flex;flex-direction:column;gap:7px;">' + chips + "</div>" +
           '<span class="text-muted nexin-scope-hint" hidden style="font-size:12px;margin-top:6px;">' +
             'The guided setup takes about 20 minutes — <a href="/onboarding">start it here</a>.</span>' +
         "</div>" +
-        '<div style="display:grid;grid-template-columns:' + grid + ';gap:' + (compact ? 12 : 16) + 'px;">' +
+        '<div class="nexin-grid" style="display:grid;grid-template-columns:' + grid + ';gap:' + (compact ? 12 : 16) + 'px;">' +
           '<div class="field"><label>First name</label><input class="input" name="first_name" placeholder="Jane"></div>' +
           '<div class="field"><label>Last name</label><input class="input" name="last_name" placeholder="Smith"></div>' +
           '<div class="field"><label>Work email</label><input class="input" type="email" name="work_email" required placeholder="you@company.com"></div>' +
@@ -127,7 +129,20 @@
     });
   }
 
+  // H4b.1: mobile sizing — the field grid collapses to one column on narrow
+  // viewports (the inline grid style needs a media query to override, hence
+  // one tiny injected stylesheet). Lives on the SHARED render path so the
+  // inline mounts (contact, login) get it too — not just the modal.
+  function ensureStyles() {
+    if (document.getElementById("nexin-form-css")) return;
+    var css = document.createElement("style");
+    css.id = "nexin-form-css";
+    css.textContent = "@media (max-width:480px){.nexin-form .nexin-grid{grid-template-columns:1fr !important}}";
+    document.head.appendChild(css);
+  }
+
   function render(container, opts, compact) {
+    ensureStyles();
     var id = "nexin-form-" + (++seq);
     container.innerHTML = formHTML(id, (opts && opts.intent) || "demo", (opts && opts.source) || "", compact);
     wire(container);
@@ -144,12 +159,11 @@
     modal.id = "nexin-modal";
     modal.hidden = true;
     modal.innerHTML =
-      '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="nexin-modal-title" style="max-width:640px;">' +
+      '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="nexin-modal-title" style="max-width:min(640px, calc(100vw - 32px));box-sizing:border-box;">' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;">' +
           '<span class="dialog-title" id="nexin-modal-title">Talk to us</span>' +
           '<button type="button" class="btn btn-icon btn-secondary" aria-label="Close" onclick="closeForm()">×</button>' +
         "</div>" +
-        '<p class="dialog-body" style="margin:0;">Thirty minutes. Your systems, your goals, a straight answer — within one working day.</p>' +
         '<div class="nexin-modal-body"></div>' +
       "</div>";
     modal.addEventListener("click", function (e) { if (e.target === modal) closeForm(); });
