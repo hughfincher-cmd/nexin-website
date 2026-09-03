@@ -475,12 +475,10 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       <section class="step" data-step="8"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 8 of 14 · 2 · Your systems & data</h6>
         <h3 style="margin-bottom: 8px;">Sample data <span class="text-muted" style="font-size: 15px;">(optional, but it speeds things up)</span></h3>
         <p class="text-muted" style="margin-bottom: 24px; max-width: 58ch;">A recent export — customers, orders or products, CSV or Excel — lets your engineer confirm the field mapping before kickoff instead of during it. Exports only: <strong style="color: var(--color-text);">never send passwords or API keys here.</strong></p>
-        <label style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 32px; border: 1px dashed var(--color-neutral-700); border-radius: var(--radius-md); cursor: pointer;">
-          <span style="color: var(--color-accent); font-size: 14px;">＋ Choose files or drop them here</span>
-          <span class="text-muted" style="font-size: 12px;">.csv, .xlsx — up to 10 files. Held securely, seen only by your assigned engineer.</span>
-          <input type="file" id="file-input" multiple accept=".csv,.xlsx,.xls" style="display: none;">
-        </label>
-        <div id="file-list" style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px;"></div>
+        <strong style="font-size: 14px;">Do you have a recent export you could share?</strong>
+        <div class="wraprow" style="margin: 10px 0 16px;"><button type="button" class="chip " data-list="hasExports" data-single="1" data-val="Yes">Yes</button>
+            <button type="button" class="chip " data-list="hasExports" data-single="1" data-val="Not yet">Not yet</button></div>
+        <p class="text-muted" style="font-size: 12px; max-width: 58ch; margin: 0;">Nothing is uploaded here. Your engineer will share a secure folder for the files after the first call.</p>
       </section>
 
       <section class="step" data-step="9"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 9 of 14 · 3 · Your data, structured</h6>
@@ -612,7 +610,7 @@ var DEF = {
     'sponsor.name': '', 'sponsor.email': '', 'daytoday.name': '', 'daytoday.email': '', 'it.name': '', 'it.email': '',
     ucDesc: '', ucPain: '', ucWho: '', ucSolve: '',
     goals: [], success: '', kpi: '', roiBaseline: '', roiTarget: '', roiValue: '',
-    sources: [], srcSearch: '', otherSource: '', srcDetail: {}, files: [],
+    sources: [], srcSearch: '', otherSource: '', srcDetail: {}, hasExports: '',
     dq: [], dqPolicy: '',
     tables: [{ name: 'Customers', key: 'Email / Customer ID', trust: '' }, { name: 'Products', key: 'SKU', trust: '' }, { name: 'Orders', key: 'Order ID', trust: '' }],
     rels: [{ from: 'Customers', label: 'place', to: 'Orders' }, { from: 'Orders', label: 'contain', to: 'Products' }],
@@ -683,11 +681,6 @@ function renderRows() {
       '<button type="button" class="btn btn-icon btn-secondary" data-remove="rels" data-idx="' + i + '" style="width:30px;height:30px;font-size:14px;">×</button></div>';
   }).join('');
 }
-function renderFiles() {
-  document.getElementById('file-list').innerHTML = S.a.files.map(function (f) {
-    return '<span style="font-size:13px;color:var(--color-accent-300);">▤ ' + esc(f) + '</span>';
-  }).join('');
-}
 function summaryLines() {
   var a = S.a;
   function j(arr) { return arr.filter(Boolean).join(', ') || '—'; }
@@ -698,7 +691,7 @@ function summaryLines() {
     ['Goals', j(a.goals)],
     ['ROI target', (a.roiBaseline || a.roiTarget) ? [a.roiBaseline, a.roiTarget].filter(Boolean).join(' → ') + (a.roiValue ? ' · worth ' + a.roiValue : '') : '—'],
     ['Systems', j(a.sources.concat(a.otherSource ? [a.otherSource] : []))],
-    ['Sample files', a.files.length ? a.files.length + ' file(s): ' + a.files.join(', ') : 'None (fine — we\u2019ll work from access later)'],
+    ['Exports available', a.hasExports || '—'],
     ['Quality rules', j(a.dq) + (a.dqPolicy ? ' · On failure: ' + a.dqPolicy : '')],
     ['Master tables', a.tables.filter(function (t) { return t.name; }).map(function (t) { return t.name + (t.key ? ' (by ' + t.key + ')' : ''); }).join(', ') || '—'],
     ['Connections', a.rels.filter(function (r) { return r.from && r.to; }).map(function (r) { return r.from + ' ' + (r.label || '→') + ' ' + r.to; }).join(' · ') || '—'],
@@ -746,10 +739,6 @@ document.addEventListener('input', function (e) {
 document.addEventListener('change', function (e) {
   var t = e.target;
   if (t.dataset && t.dataset.kind && t.tagName === 'SELECT') { S.a[t.dataset.kind][parseInt(t.dataset.idx, 10)][t.dataset.field] = t.value; saveS(); }
-  if (t.id === 'file-input') {
-    Array.prototype.forEach.call(t.files || [], function (f) { if (S.a.files.length < 10) S.a.files.push(f.name); });
-    renderFiles(); saveS();
-  }
 });
 document.addEventListener('click', function (e) {
   var chip = e.target.closest('.chip[data-list]');
@@ -797,7 +786,7 @@ async function submitWizard() {
     S.submitted = true; S.maxStep = 15; render(); window.scrollTo(0, 0);
   } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
 }
-renderSys(); renderDetails(); renderRows(); renderFiles(); initFields(); render();
+renderSys(); renderDetails(); renderRows(); initFields(); render();
 </script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

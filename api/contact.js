@@ -10,8 +10,8 @@
 //   NEW (contact-form.js): { intent, source, first_name, last_name, work_email,
 //        company, role, annual_revenue, industry, message, _hp }
 //   LEGACY (onboarding wizard, detected by `wizardState`): { type:'demo', name,
-//        email, company, role, message, wizardState } — email ONLY, no sheet
-//        write (wizard rows go to Tab 2 in H4c), WIZARD STATE block intact.
+//        email, company, role, message, wizardState } — email (WIZARD STATE block
+//        intact) + a sheet write of { wizardState } to Tab 2 (H4c).
 //
 // ENV (set in Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY        Resend key (sending domain nexinsystems.ai verified)
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true });
   }
 
-  // ── LEGACY shape (onboarding wizard) — email only, unchanged behaviour ────
+  // ── LEGACY shape (onboarding wizard) — email unchanged + sheet (H4c) ─────
   if (body.wizardState !== undefined) {
     const { type, _hp, ...fields } = body;
     if (!fields.email) return res.status(400).json({ error: 'Email is required' });
@@ -52,12 +52,22 @@ export default async function handler(req, res) {
       ? `Request Demo — ${fields.company || fields.email}`
       : `New Contact — ${fields.company || fields.email}`;
     const html = isDemo ? buildDemoEmail(fields) : buildLegacyContactEmail(fields);
-    const mail = await sendEmail({ subject, html, replyTo: fields.email });
-    if (mail.status === 'rejected') {
-      console.error('contact: legacy send failed', mail.reason, JSON.stringify(fields));
-      return res.status(500).json({ error: 'Failed to send email' });
+    // H4c: the wizard now ALSO writes to the CRM (Tab 2) — same parallel
+    // pattern as the prospect path. The email is byte-identical to before;
+    // only the sheet call is new. The script branches on `wizardState`.
+    const [mail, sheet] = await Promise.allSettled([
+      sendEmail({ subject, html, replyTo: fields.email }),
+      writeSheetRaw({ wizardState: fields.wizardState }),
+    ]);
+    const mailOk = mail.status === 'fulfilled';
+    const sheetOk = sheet.status === 'fulfilled';
+    if (!mailOk) console.error('contact: wizard email failed', mail.reason && String(mail.reason));
+    if (!sheetOk) console.error('contact: wizard sheet write failed', sheet.reason && String(sheet.reason));
+    if (mailOk || sheetOk) {
+      return res.status(200).json({ success: true, email: mailOk, sheet: sheetOk });
     }
-    return res.status(200).json({ success: true });
+    console.error('contact: WIZARD LOST — both sinks failed', JSON.stringify(fields));
+    return res.status(502).json({ error: 'Delivery failed' });
   }
 
   // ── NEW shape (contact-form.js) ───────────────────────────────────────────
@@ -120,6 +130,13 @@ async function sendEmail({ subject, html, replyTo }) {
 }
 
 async function writeSheet(lead) {
+  return writeSheetRaw(lead);
+}
+
+// POST any payload to the Apps Script endpoint with the shared secret in the
+// body. Prospects send the lead fields; the wizard sends { wizardState } and
+// the script branches on that key (Tab 2).
+async function writeSheetRaw(payload) {
   const url = process.env.NEXIN_SHEETS_URL;
   const secret = process.env.NEXIN_SHEETS_SECRET;
   if (!url || !secret) throw new Error('sheet sink not configured (NEXIN_SHEETS_URL / NEXIN_SHEETS_SECRET)');
@@ -127,7 +144,7 @@ async function writeSheet(lead) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     // secret in the BODY — Apps Script doPost() cannot read custom headers
-    body: JSON.stringify({ secret, ...lead }),
+    body: JSON.stringify({ secret, ...payload }),
     redirect: 'follow',   // Apps Script answers via a 302 to the script.googleusercontent host
   });
   // CRITICAL: Apps Script always returns HTTP 200. Success is the `ok` field
