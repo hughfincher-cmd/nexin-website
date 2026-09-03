@@ -380,21 +380,10 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
       <a href="#" onclick="show('door'); return false;" style="font-size: 13px;">← Back</a>
     </div>
-    <form id="signup-form" style="flex: 1; max-width: 640px; margin: 0 auto; width: 100%; padding: 48px; display: flex; flex-direction: column; gap: 18px;">
-      <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;" />
+    <div style="flex: 1; max-width: 640px; margin: 0 auto; width: 100%; padding: 48px; display: flex; flex-direction: column; gap: 18px;">
       <div><h6 style="color: var(--color-accent); margin-bottom: 8px;">Sign up</h6><h2 style="margin-bottom: 4px;">Tell us about your business</h2><p class="text-muted" style="font-size: 14px;">Goes straight to our team — reply within one working day.</p></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-        <div class="field"><label>Your name</label><input class="input" name="name" placeholder="Jane Smith" required></div>
-        <div class="field"><label>Work email</label><input class="input" name="email" type="email" placeholder="you@company.com" required></div>
-        <div class="field"><label>Company</label><input class="input" name="company" placeholder="Acme Retail Ltd"></div>
-        <div class="field"><label>Your role</label><input class="input" name="role" placeholder="COO, Head of Data…"></div>
-      </div>
-      <div class="field"><label>What are you hoping to solve?</label><textarea class="input" name="message" placeholder="e.g. Our customer data is split across Shopify, Klaviyo and a spreadsheet — we want one reliable view before we invest in AI."></textarea></div>
-      <div style="display: flex; align-items: center; gap: 16px;">
-        <button type="submit" class="btn btn-primary">Send to our team →</button>
-        <span class="text-muted" id="signup-status" style="font-size: 12px;"></span>
-      </div>
-    </form>
+      <div id="nexin-signup"></div>
+    </div>
   </div>
 
   <div id="scr-done" class="screen" hidden style="flex: 1; display: grid; place-items: center;">
@@ -414,17 +403,12 @@ function show(id) {
   ['door', 'signup', 'done'].forEach(function (s) { document.getElementById('scr-' + s).hidden = (s !== id); });
   window.scrollTo(0, 0);
 }
-document.getElementById('signup-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(this).entries());
-  const status = document.getElementById('signup-status');
-  status.textContent = 'Sending…';
-  try {
-    const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ type: 'demo' }, data, { message: '[Portal sign-up] ' + (data.message || '') })) });
-    if (!res.ok) throw new Error('send failed');
-    show('done');
-  } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
-});
+</script>
+<script defer src="/contact-form.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    NexinForm.mountInline(document.getElementById('nexin-signup'), { intent: 'portal-access', source: 'login-signup' });
+  });
 </script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

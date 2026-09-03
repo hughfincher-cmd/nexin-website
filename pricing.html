@@ -354,7 +354,7 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
     <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
     <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html" aria-current="page">Pricing</a><a href="about.html">About</a>
     <a href="login.html" class="btn btn-secondary" style="font-size: 13px;">Client portal</a>
-    <button class="btn btn-primary" style="font-size: 13px;" onclick="openDemo()">Talk to us →</button>
+    <button class="btn btn-primary" style="font-size: 13px;" onclick="openForm('demo','pricing-nav')">Talk to us →</button>
   </div>
 
   <div style="max-width: 1240px; margin: 0 auto; padding: 88px 48px 64px;">
@@ -401,7 +401,7 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
         <h2 style="max-width: 24ch; margin-bottom: 12px;">First cohort: preferential terms, founder access, roadmap input.</h2>
         <p style="color: var(--color-neutral-300); max-width: 56ch; margin: 0;">We're onboarding a small first group of clients. You get preferential commercial terms and a direct line to the founding team; we get a platform shaped by real businesses. The cohort closes soon.</p>
       </div>
-      <button class="btn btn-primary" style="color: var(--color-accent-200); border-color: var(--color-accent-300);" onclick="openDemo()">Apply as a design partner →</button>
+      <button class="btn btn-primary" style="color: var(--color-accent-200); border-color: var(--color-accent-300);" onclick="openForm('design-partner','pricing-designpartner')">Apply as a design partner →</button>
     </div>
   </div>
 
@@ -421,44 +421,7 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
   </div>
 </div>
 
-<div class="dialog-backdrop" id="demo-modal" hidden>
-  <div class="dialog">
-    <div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="dialog-title">Talk to us</span><button class="btn btn-icon btn-secondary" onclick="closeDemo()" aria-label="Close">×</button></div>
-    <p class="dialog-body" style="margin: 0;">Thirty minutes. Your systems, your goals, a straight answer — within one working day.</p>
-    <form id="demo-form" style="display: flex; flex-direction: column; gap: 12px;">
-      <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;" />
-      <div class="field"><label>Your name</label><input class="input" name="name" required></div>
-      <div class="field"><label>Work email</label><input class="input" type="email" name="email" required></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div class="field"><label>Company</label><input class="input" name="company"></div>
-        <div class="field"><label>Role</label><input class="input" name="role"></div>
-      </div>
-      <div class="field"><label>What are you trying to solve?</label><textarea class="input" name="message"></textarea></div>
-      <div class="dialog-actions" style="margin: 0;"><span id="demo-status" class="text-muted" style="font-size: 12px; margin-right: auto;"></span><button type="submit" class="btn btn-primary">Send →</button></div>
-    </form>
-    <div id="demo-done" hidden><p class="dialog-body" style="margin: 0 0 8px;">Sent — we'll reply within one working day.</p><div class="dialog-actions"><button class="btn btn-secondary" onclick="closeDemo()">Close</button></div></div>
-  </div>
-</div>
-<script>
-function openDemo(e) { if (e) e.preventDefault(); document.getElementById('demo-modal').hidden = false; }
-function closeDemo() { document.getElementById('demo-modal').hidden = true; }
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDemo(); });
-document.getElementById('demo-modal').addEventListener('click', function (e) { if (e.target === this) closeDemo(); });
-async function postContact(payload) {
-  const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  if (!res.ok) throw new Error('send failed');
-}
-document.getElementById('demo-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(this).entries());
-  const status = document.getElementById('demo-status');
-  status.textContent = 'Sending…';
-  try {
-    await postContact(Object.assign({ type: 'demo' }, data));
-    this.hidden = true; document.getElementById('demo-done').hidden = false; status.textContent = '';
-  } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
-});
-</script>
+<script defer src="/contact-form.js"></script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
