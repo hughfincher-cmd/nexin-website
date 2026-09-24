@@ -1,0 +1,20 @@
+# nexin-website is a PUBLIC repository (D-84). Nothing secret is ever
+# committed; `git add .` is safe only because of this file (D-163).
+
+# Environment files: credentials live in Vercel, never here.
+.env
+.env.*
+!.env.example
+
+# Vercel CLI local state
+.vercel/
+
+# Dependencies
+node_modules/
+
+# OS and editor litter
+.DS_Store
+*.swp
+*.swo
+*~
+*.save
