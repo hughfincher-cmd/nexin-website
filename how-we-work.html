@@ -38,18 +38,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 <div class="minh-100vh">
   <div class="nav p-20-48 container">
     <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html">Platform</a><a href="how-we-work.html" aria-current="page">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
     <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
     <button class="btn btn-primary fs-13" onclick="openForm('demo','howwework-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
 
-  <div class="container p-88-48-72 m-pad">
+  <div class="container p-88-48-72">
     <h6 class="c-accent mb-16">How we work</h6>
     <h1 class="fs-48 maxw-16ch text-balance mb-20">We do the work. You get the outcome.</h1>
     <p class="text-muted fs-17 maxw-56ch">Every deployment is run by a Nexin Forward Deployed Engineer — one accountable person who connects your systems, configures the platform and keeps it running. You never hire a data team, manage a migration, or learn a new tool.</p>
@@ -57,46 +62,46 @@
 
   <div class="container p-0-48-88">
     <h6 class="c-accent mb-24">A deployment, week by week</h6>
-    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0 m-stack">
+    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0">
       <strong class="fs-15 c-accent">Week 0</strong>
       <div><strong class="fs-15">Scoping</strong><p class="text-muted m-4-0-0 fs-14 maxw-64ch">A guided setup — open to anyone, no sign-in needed — captures your systems, goals and data rules — the work of two or three scoping meetings, done in about 20 minutes. Your engineer reviews it with you at kickoff. <a href="onboarding.html">Try it →</a></p></div>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0 m-stack">
+    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0">
       <strong class="fs-15 c-accent">Weeks 1–2</strong>
       <div><strong class="fs-15">Connect &amp; clean</strong><p class="text-muted m-4-0-0 fs-14 maxw-64ch">We connect your systems (read-only, handed over in a scheduled security session — never by email), and your first clean, deduplicated data lands. You see one view of your customers, usually for the first time.</p></div>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0 m-stack">
+    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0">
       <strong class="fs-15 c-accent">Weeks 3–4</strong>
       <div><strong class="fs-15">Prove value</strong><p class="text-muted m-4-0-0 fs-14 maxw-64ch">We put the clean data to work on the outcome you picked — a report you trust, a campaign flow, an AI answer that's actually right. You judge us on that outcome, not on a project plan.</p></div>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0 m-stack">
+    <div class="grid cols-120-1fr gap-24 items-baseline p-18-0">
       <strong class="fs-15 c-accent">Ongoing</strong>
       <div><strong class="fs-15">Run &amp; expand</strong><p class="text-muted m-4-0-0 fs-14 maxw-64ch">Your engineer runs everything from our deployment portal, where every configuration change is versioned, reviewed and logged — the same discipline banks expect. Expand to more products when you're ready. No lock-in.</p></div>
     </div>
   </div>
 
   <div class="bg-section">
-    <div class="container p-48 grid cols-3 gap-32 m-stack">
+    <div class="container p-48 grid cols-3 gap-32">
       <div><div class="fs-42 ff-heading fw-500">&lt;2w</div><div class="fs-12 c-n300">to first clean data</div></div>
       <div><div class="fs-42 ff-heading fw-500">0</div><div class="fs-12 c-n300">hires required</div></div>
       <div><div class="fs-42 ff-heading fw-500">4w</div><div class="fs-12 c-n300">to proven value</div></div>
     </div>
   </div>
 
-  <div class="container p-88-48 m-pad">
+  <div class="container p-88-48">
     <h6 class="c-accent mb-12">One engineer, three jobs</h6>
     <h2 class="maxw-22ch mb-40">Part data architect. Part solutions engineer. Part AI specialist.</h2>
-    <div class="grid cols-3 gap-20 m-stack">
+    <div class="grid cols-3 gap-20">
       <div class="card p-24"><span class="card-kicker">Data architect</span><p class="card-body fs-14">Connects your systems, builds the pipeline, and owns data quality — the flags, the fixes, the follow-through.</p></div>
       <div class="card p-24"><span class="card-kicker">Solutions engineer</span><p class="card-body fs-14">Maps your workflows, configures your agent teams, and owns the integration end to end.</p></div>
       <div class="card p-24"><span class="card-kicker">AI specialist</span><p class="card-body fs-14">Tests, tunes and governs every model in your environment — and brings the human sign-off discipline with them.</p></div>
     </div>
   </div>
 
-  <div class="container p-0-48-88 grid cols-1fr-1fr gap-64 m-stack">
+  <div class="container p-0-48-88 grid cols-1fr-1fr gap-64">
     <div>
       <h6 class="c-accent mb-12">Wedge and expand</h6>
       <h3 class="mb-12">Start with one product. Expand when it's earned.</h3>
@@ -115,7 +120,7 @@
     <a href="contact.html" class="btn btn-ghost">Or just talk to us</a>
   </div>
 
-  <div class="container p-40-48 flex gap-24 items-center">
+  <div class="site-footer container p-40-48 flex gap-24 items-center">
     <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
     <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
     <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>

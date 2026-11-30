@@ -43,17 +43,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 <div class="minh-100vh flex flex-col">
   <div class="nav p-20-48 container w-full">
     <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
     <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
     <button class="btn btn-primary fs-13" onclick="openForm('demo','contact-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
-  <div class="flex-1 container w-full p-72-48 grid cols-1fr-560 gap-80 items-start m-stack">
+  <div class="flex-1 container w-full p-72-48 grid cols-1fr-560 gap-80 items-start">
     <div>
       <h6 class="c-accent mb-16">Talk to us</h6>
       <h1 class="fs-44 maxw-14ch text-balance mb-20">Thirty minutes. Your systems, your goals, a straight answer.</h1>
@@ -62,7 +67,7 @@
     </div>
     <div class="card elev-sm p-32 gap-16" id="nexin-contact"></div>
   </div>
-  <div class="container w-full p-40-48 flex gap-24 items-center">
+  <div class="site-footer container w-full p-40-48 flex gap-24 items-center">
     <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
     <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
     <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>

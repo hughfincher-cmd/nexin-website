@@ -41,24 +41,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 <div class="minh-100vh">
   <div class="nav p-20-48 container">
     <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html" aria-current="page">About</a>
     <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
     <button class="btn btn-primary fs-13" onclick="openForm('demo','about-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
 
-  <div class="container p-88-48-64 m-pad">
+  <div class="container p-88-48-64">
     <h6 class="c-accent mb-16">About</h6>
     <h1 class="fs-48 maxw-18ch text-balance mb-20">Built for the businesses the AI wave was about to skip.</h1>
     <p class="text-muted fs-17 maxw-58ch">Enterprise companies have data teams. Startups have nothing to integrate. In between sit thousands of real businesses — $50M to $500M, complex enough to need AI, too lean to build the foundation for it. Nexin exists for them. Founded in 2026.</p>
   </div>
 
-  <div class="container p-0-48-88 grid cols-3 gap-40 m-stack">
+  <div class="container p-0-48-88 grid cols-3 gap-40">
     <div><h4 class="mb-8">We do the work</h4><p class="text-muted fs-14">Software alone doesn't deploy itself, and consultants alone don't leave anything behind. Every Nexin client gets both: a platform and the engineer who runs it.</p></div>
     <div><h4 class="mb-8">Nothing gets replaced</h4><p class="text-muted fs-14">Your systems stay. We sit above them and organise everything around how your business actually works — not around software logic.</p></div>
     <div><h4 class="mb-8">Humans sign off</h4><p class="text-muted fs-14">AI that acts on your business needs a human gate in front of it. Every access is logged, every change is versioned, every model passes a person.</p></div>
@@ -76,7 +81,7 @@
     <a href="contact.html" class="btn btn-primary">Talk to us →</a>
   </div>
 
-  <div class="container p-40-48 flex gap-24 items-center">
+  <div class="site-footer container p-40-48 flex gap-24 items-center">
     <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
     <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
     <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>

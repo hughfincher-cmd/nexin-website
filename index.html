@@ -46,18 +46,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 <div class="minh-100vh">
   <div class="nav p-20-48 container">
     <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
     <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
     <button class="btn btn-primary fs-13" onclick="openForm('demo','index-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
 
-  <div class="container p-96-48-64 m-pad">
+  <div class="container p-96-48-64">
     <h6 class="c-accent mb-16">AI infrastructure · Made for mid-market</h6>
     <h1 class="fs-54 maxw-15ch text-balance mb-20">We connect the systems you already run — and put AI to work on them.</h1>
     <p class="text-muted fs-17 maxw-56ch mb-28">Nexin plugs into Salesforce, NetSuite, Shopify and 500+ other tools, cleans and organises your data, and runs AI on top. Delivered by our engineers — first results in under two weeks, no data team required.</p>
@@ -78,7 +83,7 @@
   </div>
 
   <div class="bg-section">
-    <div class="container p-48 grid cols-4 gap-32 m-cols-2">
+    <div class="stat-strip container p-48 grid cols-4 gap-32">
       <div><div class="fs-42 ff-heading fw-500">&lt;2w</div><div class="fs-12 c-n300">to first clean data</div></div>
       <div><div class="fs-42 ff-heading fw-500">500+</div><div class="fs-12 c-n300">systems supported</div></div>
       <div><div class="fs-42 ff-heading fw-500">0</div><div class="fs-12 c-n300">hires required</div></div>
@@ -86,10 +91,10 @@
     </div>
   </div>
 
-  <div class="container p-96-48 m-pad">
+  <div class="container p-96-48">
     <h6 class="c-accent mb-12">The problem</h6>
     <h2 class="maxw-24ch mb-40">Most companies have the ambition. The infrastructure isn't ready.</h2>
-    <div class="grid cols-3 gap-40 m-stack">
+    <div class="grid cols-3 gap-40">
       <div><span class="text-muted fs-13">01</span><h4 class="m-8-0">Your data is scattered</h4><p class="text-muted fs-14">CRM, finance, e-commerce, spreadsheets — every team has a different number for the same thing, and nobody fully trusts any of them.</p></div>
       <div><span class="text-muted fs-13">02</span><h4 class="m-8-0">Your tools don't talk to each other</h4><p class="text-muted fs-14">Each tool is built around its own logic, not your business. The value in your data stays locked inside systems that don't connect.</p></div>
       <div><span class="text-muted fs-13">03</span><h4 class="m-8-0">So AI stalls before it starts</h4><p class="text-muted fs-14">AI built on messy, scattered data gives wrong answers. Most enterprise AI projects fail here — not on ambition or budget.</p></div>
@@ -100,28 +105,28 @@
     <h6 class="c-accent mb-12">The platform</h6>
     <h2 class="maxw-20ch mb-8">Four products. One system.</h2>
     <p class="text-muted maxw-58ch mb-40">Each works on its own. Together they compound — your data feeds your processes, your processes drive your AI, and your AI improves with every run.</p>
-    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0 m-cols-48-1fr">
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
       <span class="text-muted fs-13">01</span>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Data Bloodstream</div><strong class="fs-17">Clean, connected data</strong></div>
       <p class="text-muted m-0 fs-14 maxw-52ch">Plugs into every source system and delivers one accurate, always-current view of your business.</p>
       <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0 m-cols-48-1fr">
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
       <span class="text-muted fs-13">02</span>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Process Skeleton</div><strong class="fs-17">Workflows, mapped and run</strong></div>
       <p class="text-muted m-0 fs-14 maxw-52ch">Turns how work gets done into repeatable, auditable steps — automated where possible, human where it matters.</p>
       <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0 m-cols-48-1fr">
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
       <span class="text-muted fs-13">03</span>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Agentic Muscles</div><strong class="fs-17">AI teams that do the work</strong></div>
       <p class="text-muted m-0 fs-14 maxw-52ch">Deploys AI agents that execute tasks end-to-end — with a built-in reviewer checking every output.</p>
       <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
     <div class="hr m-0"></div>
-    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0 m-cols-48-1fr">
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
       <span class="text-muted fs-13">04</span>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Immune System</div><strong class="fs-17">AI that keeps improving</strong></div>
       <p class="text-muted m-0 fs-14 maxw-52ch">Tests, tunes and governs every model — nothing reaches production without human sign-off.</p>
@@ -130,7 +135,7 @@
   </div>
 
   <div class="container p-0-48-96">
-    <div class="grid cols-1fr-1fr gap-64 items-start m-stack">
+    <div class="grid cols-1fr-1fr gap-64 items-start">
       <div>
         <h6 class="c-accent mb-12">How it works</h6>
         <h2 class="maxw-18ch mb-16">The layer above your stack. Not inside it.</h2>
@@ -161,7 +166,7 @@
     <h6 class="c-accent mb-12">How we deliver</h6>
     <h2 class="maxw-20ch mb-8">We do the work. You get the outcome.</h2>
     <p class="text-muted maxw-60ch mb-40">Every deployment is run by a Nexin Forward Deployed Engineer — part data architect, part solutions engineer, part AI specialist. They sit alongside your team and run the platform for you. You don't hire a data team; ours is included.</p>
-    <div class="grid cols-3 gap-20 m-stack">
+    <div class="grid cols-3 gap-20">
       <div class="card p-24"><span class="card-kicker">Data architect</span><p class="card-body fs-14">Connects your systems, builds the data pipeline, and owns data quality.</p></div>
       <div class="card p-24"><span class="card-kicker">Solutions engineer</span><p class="card-body fs-14">Maps your workflows, configures your agent teams, owns the integration.</p></div>
       <div class="card p-24"><span class="card-kicker">AI specialist</span><p class="card-body fs-14">Tests, tunes and governs every model running in your environment.</p></div>
@@ -172,7 +177,7 @@
     <h6 class="c-accent mb-12">In practice</h6>
     <h2 class="maxw-26ch mb-8">Same team. Same budget. 3 campaigns a month → 10.</h2>
     <p class="text-muted mb-40">A scaling retailer — $80M revenue, marketing team of 12 — wants to run 10 campaigns a month. Today they run 3.</p>
-    <div class="grid cols-4 gap-24 m-cols-2">
+    <div class="grid cols-4 gap-24">
       <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 1 · Bloodstream</div><strong class="fs-15">One source of truth</strong><p class="text-muted m-6-0-0 fs-13">Pulls data from Shopify, Klaviyo and their ERP. One deduplicated customer view — for the first time.</p></div>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 2 · Skeleton</div><strong class="fs-15">Brief to launch, governed</strong><p class="text-muted m-6-0-0 fs-13">The campaign workflow runs end-to-end, every decision logged. Humans only where judgment is needed.</p></div>
       <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 3 · Muscles</div><strong class="fs-15">24 copy variants in 6 minutes</strong><p class="text-muted m-6-0-0 fs-13">Agents write, review against brand guidelines, and surface the top two for human approval.</p></div>
@@ -183,7 +188,7 @@
   <div class="container p-0-48-96">
     <h6 class="c-accent mb-12">Who it's for</h6>
     <h2 class="maxw-24ch mb-40">Built for businesses outgrowing their infrastructure.</h2>
-    <div class="grid cols-3 gap-20 m-stack">
+    <div class="grid cols-3 gap-20">
       <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Growing retail &amp; e-commerce</span><span class="card-title">$50–200M revenue</span><p class="card-body fs-13">Campaigns across 3+ channels; data split between Shopify, Klaviyo and spreadsheets. The team is there — the infrastructure isn't.</p><span class="card-meta">CDO · Head of Marketing · CTO</span></div>
       <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Financial services</span><span class="card-title">$100–500M AUM or revenue</span><p class="card-body fs-13">Client data across platforms, manual reporting, compliance-sensitive. Needs AI that's governed, auditable, and signed off by humans.</p><span class="card-meta">CTO · CISO · Head of AI</span></div>
       <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Professional services</span><span class="card-title">50–500 person firms</span><p class="card-body fs-13">Workflows live in people's heads; billing data is fragmented. Wants to scale without headcount — and without knowledge walking out the door.</p><span class="card-meta">CEO · COO · CDO</span></div>
@@ -191,7 +196,7 @@
   </div>
 
   <div class="bg-section">
-    <div class="container p-72-48 grid cols-1fr-auto gap-48 items-center m-stack">
+    <div class="container p-72-48 grid cols-1fr-auto gap-48 items-center">
       <div>
         <h2 class="maxw-22ch mb-12">We're onboarding our first design partners.</h2>
         <p class="c-n300 maxw-56ch m-0">Preferential terms, direct access to the founding team, and a platform configured around your specific systems. First cohort closes soon.</p>
@@ -203,7 +208,7 @@
     </div>
   </div>
 
-  <div class="container p-40-48 flex gap-24 items-center">
+  <div class="site-footer container p-40-48 flex gap-24 items-center">
     <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
     <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
     <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>

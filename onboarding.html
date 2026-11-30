@@ -38,12 +38,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 
 <div id="wizard" class="minh-100vh grid cols-320-1fr">
   <div id="rail" class="bg-surface p-32-28 flex flex-col gap-24 sticky top-0 h-100vh overflow-y-auto">
+    <button type="button" id="rail-toggle" class="rail-toggle" aria-expanded="false" aria-controls="rail-steps"><span id="rail-toggle-label">Steps</span><span class="rail-toggle-icon" aria-hidden="true"></span></button>
     <a href="login.html" class="nav-brand ls-04 fs-14 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
     <div>
       <h6 class="mb-4">Deployment setup</h6>
@@ -66,7 +69,7 @@
       <section class="step" data-step="1"><h6 class="c-accent mb-8">Step 1 of 14 · Before we start</h6>
         <h3 class="mb-8">Let's scope your deployment.</h3>
         <p class="text-muted maxw-56ch">This guided setup captures what our engineers need to deploy your Data Bloodstream — the work of two or three scoping meetings, in about 20 minutes. Nothing here is final: your Forward Deployed Engineer reviews every answer with you at kickoff.</p>
-        <div class="grid cols-1fr-1fr gap-16 mt-28 m-stack">
+        <div class="grid cols-1fr-1fr gap-16 mt-28">
           <div class="card p-20"><span class="card-kicker">Have handy</span><p class="card-body fs-13">A list of the systems you use, who owns them internally, and — if easy — a recent CSV export from one of them. No passwords: we never ask for credentials in this form.</p></div>
           <div class="card p-20"><span class="card-kicker">What happens after</span><p class="card-body fs-13">Your answers go to our team, an engineer is assigned, and you get a kickoff invite within one working day. First clean data typically lands inside two weeks.</p></div>
         </div>
@@ -75,7 +78,7 @@
       <section class="step" data-step="2"><h6 class="c-accent mb-8">Step 2 of 14 · 1 · Your business</h6>
         <h3 class="mb-8">Your company</h3>
         <p class="text-muted mb-24">The basics — so your engineer arrives knowing your business.</p>
-        <div class="grid cols-1fr-1fr gap-16 m-stack">
+        <div class="grid cols-1fr-1fr gap-16">
           <div class="field"><label>Company name</label><input class="input" type="text" name="company" placeholder="Acme Retail Ltd"></div>
           <div class="field"><label>Website</label><input class="input" type="text" name="website" placeholder="acmeretail.com"></div>
           <div class="field"><label>Industry</label><select class="input" name="industry"><option value="">Select…</option><option>Retail &amp; e-commerce</option><option>Financial services</option><option>Professional services</option><option>Manufacturing</option><option>Other</option></select></div>
@@ -88,15 +91,15 @@
         <h3 class="mb-8">People &amp; stakeholders</h3>
         <p class="text-muted mb-24">Who we'll work with. All three can be the same person in a smaller team.</p>
         <div class="flex flex-col gap-16">
-          <div class="grid cols-220-1fr-1fr gap-16 items-end m-stack">
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
             <div><strong class="fs-14">Executive sponsor</strong><p class="text-muted fs-12 m-2-0-0">Owns the outcome</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="sponsor.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="sponsor.email" placeholder=""></div>
           </div>
-          <div class="grid cols-220-1fr-1fr gap-16 items-end m-stack">
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
             <div><strong class="fs-14">Day-to-day contact</strong><p class="text-muted fs-12 m-2-0-0">Answers our questions</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="daytoday.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="daytoday.email" placeholder=""></div>
           </div>
-          <div class="grid cols-220-1fr-1fr gap-16 items-end m-stack">
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
             <div><strong class="fs-14">IT / systems owner</strong><p class="text-muted fs-12 m-2-0-0">Grants system access later</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="it.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="it.email" placeholder=""></div>
           </div>
@@ -127,7 +130,7 @@
         <div class="mb-16"><div class="field"><label>In your own words — what does success look like?</label><textarea class="input" name="success" placeholder="e.g. One trusted revenue number across channels, and the cash we're owed collected faster."></textarea></div></div>
         <div class="mb-24"><div class="field"><label>Is there a number you already track that should move?</label><input class="input" type="text" name="kpi" placeholder="e.g. days to close the books, campaigns per month, aged receivables"></div></div>
         <strong class="fs-14">Tangible ROI — for a value-based business case <span class="text-muted fw-400">(optional, but it sharpens the deal)</span></strong>
-        <div class="grid cols-1fr-1fr-1fr gap-12 mt-10 m-stack">
+        <div class="grid cols-1fr-1fr-1fr gap-12 mt-10">
           <div class="field"><label>Today's baseline</label><input class="input" type="text" name="roiBaseline" placeholder="e.g. 14 days to close"></div>
           <div class="field"><label>Target</label><input class="input" type="text" name="roiTarget" placeholder="e.g. 5 days"></div>
           <div class="field"><label>What that's worth per year</label><input class="input" type="text" name="roiValue" placeholder="e.g. $250k recovered receivables"></div>

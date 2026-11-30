@@ -90,24 +90,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d5a1c59e">
+<link rel="stylesheet" href="/site.css?v=13767a85">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 <div class="minh-100vh">
   <div class="nav p-20-48 container">
     <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html" aria-current="page">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
     <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
     <button class="btn btn-primary fs-13" onclick="openForm('demo','platform-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
 
-  <div class="container p-88-48-72 m-pad">
+  <div class="container p-88-48-72">
     <h6 class="c-accent mb-16">The platform</h6>
     <h1 class="fs-48 maxw-18ch text-balance mb-20">Four products that work alone — and compound together.</h1>
     <p class="text-muted fs-17 maxw-56ch">Buy one, prove value in four weeks, expand when ready. Each product below is described the way we'd explain it in a meeting — no jargon required.</p>
   </div>
 
-  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start m-stack">
+  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start">
     <div>
       <span class="text-muted fs-13">01</span>
       <div class="fs-11 ls-10 uppercase c-accent m-8-0-4">Data Bloodstream</div>
@@ -130,7 +135,7 @@
     </div>
   </div>
 
-  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start m-stack">
+  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start">
     <div>
       <span class="text-muted fs-13">02</span>
       <div class="fs-11 ls-10 uppercase c-accent m-8-0-4">Process Skeleton</div>
@@ -150,7 +155,7 @@
     </div>
   </div>
 
-  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start m-stack">
+  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start">
     <div>
       <span class="text-muted fs-13">03</span>
       <div class="fs-11 ls-10 uppercase c-accent m-8-0-4">Agentic Muscles</div>
@@ -170,7 +175,7 @@
     </div>
   </div>
 
-  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start m-stack">
+  <div class="container p-0-48-80 grid cols-1fr-1fr gap-64 items-start">
     <div>
       <span class="text-muted fs-13">04</span>
       <div class="fs-11 ls-10 uppercase c-accent m-8-0-4">Immune System</div>
@@ -208,7 +213,7 @@
     <a href="how-we-work.html" class="btn btn-ghost">How we deliver</a>
   </div>
 
-  <div class="container p-40-48 flex gap-24 items-center">
+  <div class="site-footer container p-40-48 flex gap-24 items-center">
     <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
     <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
     <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>
