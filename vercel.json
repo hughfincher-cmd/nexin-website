@@ -1,10 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/demos/nova-demo", "destination": "/demos/nova-demo/index.html" },
-    { "source": "/demos/hamptons-demo", "destination": "/demos/hamptons-demo/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",

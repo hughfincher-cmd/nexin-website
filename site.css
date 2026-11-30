@@ -1,0 +1,695 @@
+/* Nexin Systems website — one shared stylesheet (WS-K K1, extracted from the eight per-page <style> blocks). */
+/* Nocturne — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
+
+:root {
+  --color-bg: #161826;
+  --color-surface: #232532;
+  --color-text: #e9e9ed;
+  --color-accent: oklch(0.68 0.105 170); /* Nexin retune: approved teal (option 2a),
+     continuous with the live-site brand teal. Ramps below share the hue. */
+  --color-accent-2: oklch(0.734 0.07 170);
+  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f3f5fe;
+  --color-neutral-200: #e4e7f5;
+  --color-neutral-300: #cfd3e5;
+  --color-neutral-400: #b2b6ca;
+  --color-neutral-500: #9397ab;
+  --color-neutral-600: #75798c;
+  --color-neutral-700: #595d6c;
+  --color-neutral-800: #3f424d;
+  --color-neutral-900: #292b31;
+
+  --color-accent-100: oklch(0.96 0.015 170);
+  --color-accent-200: oklch(0.92 0.035 170);
+  --color-accent-300: oklch(0.86 0.065 170);
+  --color-accent-400: oklch(0.77 0.1 170);
+  --color-accent-500: oklch(0.68 0.105 170);
+  --color-accent-600: oklch(0.56 0.09 170);
+  --color-accent-700: oklch(0.46 0.075 170);
+  --color-accent-800: oklch(0.36 0.055 170);
+  --color-accent-900: oklch(0.27 0.035 170);
+
+  --color-accent-2-100: oklch(0.96 0.012 170);
+  --color-accent-2-200: oklch(0.92 0.028 170);
+  --color-accent-2-300: oklch(0.86 0.052 170);
+  --color-accent-2-400: oklch(0.77 0.08 170);
+  --color-accent-2-500: oklch(0.68 0.084 170);
+  --color-accent-2-600: oklch(0.56 0.072 170);
+  --color-accent-2-700: oklch(0.46 0.06 170);
+  --color-accent-2-800: oklch(0.36 0.044 170);
+  --color-accent-2-900: oklch(0.27 0.028 170);
+
+  /* Deck section-divider ground — review round 3: saturation as presence.
+     Dividers take a saturated deep indigo (hue 277, the neutral ramp's own
+     family; C 0.094 — written when the accent held C 0.030, before the
+     round-7 blurple raised it past the ground's) with a lighter bloom and
+     a ghost tint of the same hue, while the slide grounds stay
+     desaturated. Deck-scale fills only — not interface colors. */
+  --color-section: oklch(0.32 0.08 185);
+  --color-section-glow: oklch(0.4 0.09 185);
+  --color-section-ghost: oklch(0.5 0.08 185);
+
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 2.8px;
+  --space-2: 5.6px;
+  --space-3: 8.4px;
+  --space-4: 11.2px;
+  --space-6: 16.8px;
+  --space-8: 22.4px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* Elevation — derived from the ground: soft ink-tinted shadows on a
+     light theme, a hairline edge + ambient darkness on a dark one. */
+  --shadow-sm: 0 0 0 1px #3f424d;
+  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
+  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.lighten{mix-blend-mode:lighten;background-color:transparent}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Components — built with the tokens above. Plain CSS
+   on plain HTML: no JavaScript, no build step. Each class is documented in
+   readme.md and demonstrated in foundations/ and components/.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 34px; }
+h2 { font-size: 28px; }
+h3 { font-size: 22px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 12px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — rules — */
+/* Rules fade to transparent at both ends instead of stopping cleanly — a
+   Nocturne signature. The ramp is 48px an end (one deck baseline unit),
+   painted from the same divider token. Freestanding rules fade; box
+   outlines, in-control separators, and short accent marks stay solid. */
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent);
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
+     the pair sits side by side in sign-up rows */
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+  min-height: 44px;
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 44px; height: 44px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 44px; padding: 6px 10px; font: inherit;
+  font-size: 16px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.radio input, .seg-opt input {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.radio .dot {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--color-divider);
+}
+.radio:hover .dot { border-color: var(--color-accent); }
+.radio input:checked + .dot {
+  border-color: var(--color-accent); background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-bg);
+}
+.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg {
+  display: inline-flex; overflow: hidden;
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.seg-opt {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; cursor: pointer;
+  min-height: 44px;
+}
+.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
+.seg-opt:has(input:checked) { color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 12px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
+.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
+.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: 8px; position: relative;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 1px solid transparent; /* keeps layout; the row paints the fading rule */
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid transparent;
+}
+/* Row rules as row-level strips so the end-fade spans the row, not each cell. */
+.table thead tr {
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+.table tbody tr {
+  background: linear-gradient(to right,
+    transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
+    color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+.table tbody tr:hover {
+  /* the hover tint layers over the row rule, which keeps painting */
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent),
+                    color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%,
+    linear-gradient(to right,
+      transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
+      color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
+}
+
+/* — dialog — */
+.dialog-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.dialog {
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto;
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-lg);
+}
+.dialog-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.dialog-body { font-size: 14px; opacity: 0.85; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+
+
+body { background: var(--color-bg); }
+a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
+
+/* The one !important: contact-form.js (frozen) renders hidden elements with an inline display
+   (contact-form.js:77), and only !important can hide those. Unchanged from d0ae768. */
+[hidden] { display: none !important; }
+
+/* used by the marketing pages */
+@keyframes flowdot { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.dialog-backdrop { z-index: 60; }
+
+/* used by the onboarding wizard only (class names unused elsewhere) */
+.chip { min-height: 44px; cursor: pointer; font: inherit; font-size: 13px; padding: 10px 16px; border-radius: var(--radius-md); background: transparent; border: 1px solid var(--color-divider); color: var(--color-text); }
+.chip.small { font-size: 12px; padding: 5px 12px; }
+.chip.sel { background: color-mix(in srgb, var(--color-accent) 14%, transparent); border-color: var(--color-accent); color: var(--color-accent-200); }
+.chip.block { text-align: left; padding: 14px 18px; }
+.rail-step { cursor: pointer; color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.rail-step.done { color: var(--color-accent-400); }
+.rail-step.cur { color: var(--color-accent); font-weight: 500; }
+.step { display: none; }
+.step.active { display: block; }
+.wraprow { display: flex; flex-wrap: wrap; gap: 10px; }
+.rowgrid { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 12px; align-items: center; max-width: 680px; }
+.sumrow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 0; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px; }
+
+/* ── Utilities (WS-K K2) ─────────────────────────────────────────────────────
+   They replace the inline style="" attributes one for one. Written as ":root body .x" so they win
+   over component and hover/focus rules exactly as the inline styles did. Shorthands come before
+   their longhands so "margin: 0" + "margin-bottom: 8px" combine as they did inline. */
+:root body .container { max-width: 1240px; margin: 0 auto; }
+:root body .items-baseline { align-items: baseline; }
+:root body .items-center { align-items: center; }
+:root body .items-end { align-items: end; }
+:root body .items-start { align-items: start; }
+:root body .anim-flowdot-4s { animation: flowdot 4s linear infinite; }
+:root body .anim-flowdot-5s { animation: flowdot 5s linear infinite; }
+:root body .bg-fade-divider { background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); }
+:root body .bg-accent { background: var(--color-accent); }
+:root body .bg-divider { background: var(--color-divider); }
+:root body .bg-n900 { background: var(--color-neutral-900); }
+:root body .bg-section { background: var(--color-section); }
+:root body .bg-section-glow { background: var(--color-section-glow); }
+:root body .bg-surface { background: var(--color-surface); }
+:root body .bd-accent { border: 1px solid var(--color-accent); }
+:root body .radius-2 { border-radius: 2px; }
+:root body .radius-full { border-radius: 50%; }
+:root body .shadow-ring-accent { box-shadow: 0 0 0 1px var(--color-accent-800); }
+:root body .shadow-glow-accent { box-shadow: 0 0 8px var(--color-accent); }
+:root body .c-accent { color: var(--color-accent); }
+:root body .c-accent-200 { color: var(--color-accent-200); }
+:root body .c-accent-300 { color: var(--color-accent-300); }
+:root body .c-n100 { color: var(--color-neutral-100); }
+:root body .c-n200 { color: var(--color-neutral-200); }
+:root body .c-n300 { color: var(--color-neutral-300); }
+:root body .c-n400 { color: var(--color-neutral-400); }
+:root body .c-n500 { color: var(--color-neutral-500); }
+:root body .c-section-ghost { color: var(--color-section-ghost); }
+:root body .c-text { color: var(--color-text); }
+:root body .block { display: block; }
+:root body .flex { display: flex; }
+:root body .grid { display: grid; }
+:root body .flex-1 { flex: 1; }
+:root body .flex-none { flex: none; }
+:root body .ff-heading { font-family: var(--font-heading); }
+:root body .fs-10 { font-size: 12px; }
+:root body .fs-11 { font-size: 12px; }
+:root body .fs-12 { font-size: 12px; }
+:root body .fs-13 { font-size: 13px; }
+:root body .fs-14 { font-size: 14px; }
+:root body .fs-15 { font-size: 15px; }
+:root body .fs-16 { font-size: 16px; }
+:root body .fs-17 { font-size: 17px; }
+:root body .fs-18 { font-size: 18px; }
+:root body .fs-42 { font-size: 32px; }
+:root body .fs-44 { font-size: 34px; }
+:root body .fs-48 { font-size: 34px; }
+:root body .fs-54 { font-size: 34px; }
+:root body .fw-400 { font-weight: 400; }
+:root body .fw-500 { font-weight: 500; }
+:root body .gap-6 { gap: 6px; }
+:root body .gap-8 { gap: 8px; }
+:root body .gap-10 { gap: 10px; }
+:root body .gap-12 { gap: 12px; }
+:root body .gap-14 { gap: 14px; }
+:root body .gap-16 { gap: 16px; }
+:root body .gap-18 { gap: 18px; }
+:root body .gap-20 { gap: 20px; }
+:root body .gap-24 { gap: 24px; }
+:root body .gap-32 { gap: 32px; }
+:root body .gap-40 { gap: 28px; }
+:root body .gap-48 { gap: 32px; }
+:root body .gap-64 { gap: 32px; }
+:root body .gap-80 { gap: 40px; }
+:root body .cols-1fr-1fr { grid-template-columns: 1fr; }
+:root body .cols-1fr-1fr-1fr { grid-template-columns: 1fr; }
+:root body .cols-1fr-480 { grid-template-columns: 1fr; }
+:root body .cols-1fr-560 { grid-template-columns: 1fr; }
+:root body .cols-1fr-auto { grid-template-columns: 1fr; }
+:root body .cols-64-300-1fr-auto { grid-template-columns: 40px 1fr; }
+:root body .cols-120-1fr { grid-template-columns: 1fr; }
+:root body .cols-220-1fr-1fr { grid-template-columns: 1fr; }
+:root body .cols-320-1fr { grid-template-columns: 1fr; }
+:root body .cols-3 { grid-template-columns: 1fr; }
+:root body .cols-4 { grid-template-columns: 1fr; }
+:root body .h-1 { height: 1px; }
+:root body .h-3 { height: 3px; }
+:root body .h-5 { height: 5px; }
+:root body .h-30 { height: 44px; }
+:root body .h-40 { height: 40px; }
+:root body .h-full { height: 100%; }
+:root body .h-100vh { height: auto; }
+:root body .justify-center { justify-content: center; }
+:root body .justify-between { justify-content: space-between; }
+:root body .ls-04 { letter-spacing: 0.04em; }
+:root body .ls-06 { letter-spacing: 0.06em; }
+:root body .ls-10 { letter-spacing: 0.1em; }
+:root body .ls-12 { letter-spacing: 0.12em; }
+:root body .m-0 { margin: 0; }
+:root body .m-0-auto { margin: 0 auto; }
+:root body .m-2-0-0 { margin: 2px 0 0; }
+:root body .m-4-0-0 { margin: 4px 0 0; }
+:root body .m-6-0-0 { margin: 6px 0 0; }
+:root body .m-8-0 { margin: 8px 0; }
+:root body .m-8-0-4 { margin: 8px 0 4px; }
+:root body .m-10-0-16 { margin: 10px 0 16px; }
+:root body .m-10-0-20 { margin: 10px 0 20px; }
+:root body .m-10-0-24 { margin: 10px 0 24px; }
+:root body .maxw-14ch { max-width: 14ch; }
+:root body .maxw-15ch { max-width: 15ch; }
+:root body .maxw-16ch { max-width: 16ch; }
+:root body .maxw-18ch { max-width: 18ch; }
+:root body .maxw-20ch { max-width: 20ch; }
+:root body .maxw-22ch { max-width: 22ch; }
+:root body .maxw-24ch { max-width: 24ch; }
+:root body .maxw-26ch { max-width: 26ch; }
+:root body .maxw-44ch { max-width: 44ch; }
+:root body .maxw-46ch { max-width: 46ch; }
+:root body .maxw-50ch { max-width: 50ch; }
+:root body .maxw-52ch { max-width: 52ch; }
+:root body .maxw-56ch { max-width: 56ch; }
+:root body .maxw-58ch { max-width: 58ch; }
+:root body .maxw-60ch { max-width: 60ch; }
+:root body .maxw-62ch { max-width: 62ch; }
+:root body .maxw-64ch { max-width: 64ch; }
+:root body .maxw-380 { max-width: 380px; }
+:root body .maxw-420 { max-width: 420px; }
+:root body .maxw-480 { max-width: 480px; }
+:root body .maxw-520 { max-width: 520px; }
+:root body .maxw-620 { max-width: 620px; }
+:root body .maxw-640 { max-width: 640px; }
+:root body .maxw-680 { max-width: 680px; }
+:root body .maxw-700 { max-width: 700px; }
+:root body .maxw-780 { max-width: 780px; }
+:root body .minh-100vh { min-height: 100vh; }
+:root body .overflow-hidden { overflow: hidden; }
+:root body .p-0-48-72 { padding: 0 20px 48px; }
+:root body .p-0-48-80 { padding: 0 20px 48px; }
+:root body .p-0-48-88 { padding: 0 20px 56px; }
+:root body .p-0-48-96 { padding: 0 20px 56px; }
+:root body .p-4-10 { padding: 4px 10px; }
+:root body .p-14-18 { padding: 14px 18px; }
+:root body .p-16-20 { padding: 16px 20px; }
+:root body .p-18-0 { padding: 18px 0; }
+:root body .p-20 { padding: 20px; }
+:root body .p-20-0 { padding: 20px 0; }
+:root body .p-20-48 { padding: 10px 20px; }
+:root body .p-24 { padding: 24px; }
+:root body .p-26 { padding: 26px; }
+:root body .p-28 { padding: 28px; }
+:root body .p-32 { padding: 32px; }
+:root body .p-32-28 { padding: 10px 20px; }
+:root body .p-40-48 { padding: 32px 20px; }
+:root body .p-48 { padding: 32px 20px; }
+:root body .p-48-56 { padding: 32px 20px; }
+:root body .p-56 { padding: 32px 20px; }
+:root body .p-64-48 { padding: 40px 20px; }
+:root body .p-72-48 { padding: 48px 20px; }
+:root body .p-88-48 { padding: 56px 20px; }
+:root body .p-88-48-64 { padding: 56px 20px 40px; }
+:root body .p-88-48-72 { padding: 56px 20px 48px; }
+:root body .p-96-48 { padding: 56px 20px; }
+:root body .p-96-48-64 { padding: 56px 20px 40px; }
+:root body .place-center { place-items: center; }
+:root body .absolute { position: absolute; }
+:root body .relative { position: relative; }
+:root body .sticky { position: sticky; }
+:root body .no-underline { text-decoration: none; }
+:root body .uppercase { text-transform: uppercase; }
+:root body .text-balance { text-wrap: balance; }
+:root body .top-n2 { top: -2px; }
+:root body .top-0 { top: 0; }
+:root body .w-0 { width: 0%; }
+:root body .w-5 { width: 5px; }
+:root body .w-30 { width: 44px; }
+:root body .w-40 { width: 40px; }
+:root body .w-90 { width: 90px; }
+:root body .w-full { width: 100%; }
+:root body .bdc-accent-300 { border-color: var(--color-accent-300); }
+:root body .bdc-section-ghost { border-color: var(--color-section-ghost); }
+:root body .overflow-y-auto { overflow-y: auto; }
+:root body .flex-col { flex-direction: column; }
+:root body .flex-wrap { flex-wrap: wrap; }
+:root body .mb-4 { margin-bottom: 4px; }
+:root body .mb-6 { margin-bottom: 6px; }
+:root body .mb-8 { margin-bottom: 8px; }
+:root body .mb-10 { margin-bottom: 10px; }
+:root body .mb-12 { margin-bottom: 12px; }
+:root body .mb-16 { margin-bottom: 16px; }
+:root body .mb-20 { margin-bottom: 20px; }
+:root body .mb-24 { margin-bottom: 24px; }
+:root body .mb-28 { margin-bottom: 28px; }
+:root body .mb-40 { margin-bottom: 40px; }
+:root body .mr-auto { margin-right: auto; }
+:root body .mt-10 { margin-top: 10px; }
+:root body .mt-12 { margin-top: 12px; }
+:root body .mt-16 { margin-top: 16px; }
+:root body .mt-20 { margin-top: 20px; }
+:root body .mt-28 { margin-top: 28px; }
+:root body .mt-32 { margin-top: 32px; }
+:root body .mt-auto { margin-top: auto; }
+:root body .pt-15vh { padding-top: 15vh; }
+:root body .pt-32 { padding-top: 32px; }
+
+/* ── Phone layout (WS-K K3) ──────────────────────────────────────────────────
+   Mobile-first: the rules above and below are the phone layout; the two min-width blocks at the
+   end put back the tablet (>=640px) and desktop (>=900px) values. Desktop is a frozen target:
+   every value restored at >=900px is the literal value the site used before WS-K. */
+
+/* header: brand · "Talk to us" · menu button; the links open as a sheet under the header */
+html:not(.js) .nav { flex-wrap: wrap; }
+.nav-links { display: contents; }
+html.js .nav-links { display: none; }
+html.js .nav.open .nav-links {
+  display: flex; flex-direction: column; position: absolute; z-index: 50; top: 100%; left: 0; right: 0;
+  padding: 4px 20px 20px; background: var(--color-bg); border-bottom: 1px solid var(--color-divider);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+}
+html.js .nav.open .nav-links a:not(.btn) {
+  display: flex; align-items: center; min-height: 48px; font-size: 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+html.js .nav.open .nav-links .btn { margin-top: 16px; min-height: 48px; font-size: 15px; }
+.menu-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--color-text);
+  background: transparent; border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+html:not(.js) .menu-toggle { display: none; }
+.menu-bars, .menu-bars::before, .menu-bars::after {
+  display: block; width: 18px; height: 2px; border-radius: 1px; background: currentColor; position: relative;
+}
+.menu-bars::before, .menu-bars::after { content: ''; position: absolute; left: 0; }
+.menu-bars::before { top: -6px; }
+.menu-bars::after { top: 6px; }
+.nav.open .menu-bars { background: transparent; }
+.nav.open .menu-bars::before { top: 0; transform: rotate(45deg); }
+.nav.open .menu-bars::after { top: 0; transform: rotate(-45deg); }
+
+/* footer: wraps instead of pushing the page wider than the phone */
+:root body .site-footer { flex-wrap: wrap; gap: 0 20px; }
+:root body .site-footer > .nav-brand { flex-basis: 100%; }
+:root body .site-footer > a { display: inline-flex; align-items: center; min-height: 44px; }
+:root body .site-footer > span:last-child { flex-basis: 100%; margin-top: 8px; }
+
+/* homepage product rows: number | name, then the description and the link under the name */
+:root body .cols-64-300-1fr-auto > :nth-child(n+3) { grid-column: 2; }
+:root body .cols-64-300-1fr-auto.gap-24 { gap: 6px 16px; }
+:root body .cols-64-300-1fr-auto > :nth-child(4) { justify-self: start; }
+
+/* homepage stat strip stays two-up on phones (other 4-column grids stack) */
+:root body .stat-strip { grid-template-columns: repeat(2, 1fr); }
+
+/* body copy is never below 14px on a phone */
+:root body p.fs-11, :root body p.fs-12, :root body p.fs-13 { font-size: 14px; }
+
+/* contact page: the inline form is mounted by contact-form.js after load; reserve its height so the
+   footer doesn't jump (R10). Values = the mounted form's measured border-box height. */
+#nexin-contact { min-height: 1117px; }
+
+/* wizard: the step list collapses into one "current step" button */
+#rail { z-index: 20; gap: 10px; }
+.rail-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px;
+  padding: 0 12px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; color: var(--color-text);
+  background: transparent; border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.rail-toggle-icon { flex: none; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+#rail.open .rail-toggle-icon { transform: rotate(-135deg) translateY(-2px); }
+html:not(.js) .rail-toggle { display: none; }
+html.js #rail:not(.open) > :not(#rail-toggle) { display: none; }
+#rail.open #rail-steps { max-height: 55vh; overflow-y: auto; }
+/* wizard table rows: name | key on one line, source | remove on the next */
+.rowgrid > :nth-child(3) { grid-column: 1 / 3; }
+.rowgrid > :nth-child(4) { grid-column: 3; }
+
+/* ── Tablet (>=640px) ── */
+@media (min-width: 640px) {
+  #nexin-contact { min-height: 866px; }
+  :root body .fs-44 { font-size: 40px; }
+  :root body .fs-48 { font-size: 40px; }
+  :root body .fs-54 { font-size: 40px; }
+  :root body .p-96-48 { padding: 56px 32px; }
+  :root body .p-96-48-64 { padding: 56px 32px 40px; }
+  :root body .p-88-48 { padding: 56px 32px; }
+  :root body .p-88-48-64 { padding: 56px 32px 40px; }
+  :root body .p-88-48-72 { padding: 56px 32px 48px; }
+  :root body .p-72-48 { padding: 48px 32px; }
+  :root body .p-64-48 { padding: 40px 32px; }
+  :root body .p-0-48-96 { padding: 0 32px 56px; }
+  :root body .p-0-48-88 { padding: 0 32px 56px; }
+  :root body .p-0-48-80 { padding: 0 32px 48px; }
+  :root body .p-0-48-72 { padding: 0 32px 48px; }
+  :root body .p-40-48 { padding: 32px 32px; }
+  :root body .p-20-48 { padding: 10px 32px; }
+  :root body .p-48 { padding: 32px 32px; }
+  :root body .p-48-56 { padding: 32px 32px; }
+  :root body .p-56 { padding: 32px 32px; }
+  :root body .cols-4 { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 40px; }
+}
+
+/* ── Desktop (>=900px): exactly the values the site used before WS-K ── */
+@media (min-width: 900px) {
+  :root body .fs-10 { font-size: 10px; }
+  :root body .fs-11 { font-size: 11px; }
+  :root body .fs-42 { font-size: 42px; }
+  :root body .fs-44 { font-size: 44px; }
+  :root body .fs-48 { font-size: 48px; }
+  :root body .fs-54 { font-size: 54px; }
+  :root body .gap-40 { gap: 40px; }
+  :root body .gap-48 { gap: 48px; }
+  :root body .gap-64 { gap: 64px; }
+  :root body .gap-80 { gap: 80px; }
+  :root body .p-96-48 { padding: 96px 48px; }
+  :root body .p-96-48-64 { padding: 96px 48px 64px; }
+  :root body .p-88-48 { padding: 88px 48px; }
+  :root body .p-88-48-64 { padding: 88px 48px 64px; }
+  :root body .p-88-48-72 { padding: 88px 48px 72px; }
+  :root body .p-72-48 { padding: 72px 48px; }
+  :root body .p-64-48 { padding: 64px 48px; }
+  :root body .p-0-48-96 { padding: 0 48px 96px; }
+  :root body .p-0-48-88 { padding: 0 48px 88px; }
+  :root body .p-0-48-80 { padding: 0 48px 80px; }
+  :root body .p-0-48-72 { padding: 0 48px 72px; }
+  :root body .p-40-48 { padding: 40px 48px; }
+  :root body .p-20-48 { padding: 20px 48px; }
+  :root body .p-48 { padding: 48px; }
+  :root body .p-48-56 { padding: 48px 56px; }
+  :root body .p-56 { padding: 56px; }
+  :root body .p-32-28 { padding: 32px 28px; }
+  :root body .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  :root body .cols-1fr-1fr { grid-template-columns: 1fr 1fr; }
+  :root body .cols-1fr-1fr-1fr { grid-template-columns: 1fr 1fr 1fr; }
+  :root body .cols-1fr-480 { grid-template-columns: 1fr 480px; }
+  :root body .cols-1fr-560 { grid-template-columns: 1fr 560px; }
+  :root body .cols-1fr-auto { grid-template-columns: 1fr auto; }
+  :root body .cols-120-1fr { grid-template-columns: 120px 1fr; }
+  :root body .cols-220-1fr-1fr { grid-template-columns: 220px 1fr 1fr; }
+  :root body .cols-320-1fr { grid-template-columns: 320px 1fr; }
+  :root body .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  :root body .cols-64-300-1fr-auto { grid-template-columns: 64px 300px 1fr auto; }
+  :root body .h-100vh { height: 100vh; }
+  :root body .w-30 { width: 30px; }
+  :root body .h-30 { height: 30px; }
+  h1 { font-size: 42px; }
+  h2 { font-size: 32px; }
+  h3 { font-size: 25px; }
+  figcaption { font-size: 11px; }
+  .card-kicker { font-size: 10px; }
+  .card-meta { font-size: 11px; }
+  .tag { font-size: 11px; }
+  .btn { min-height: auto; }
+  .btn-icon { width: 36px; height: 36px; }
+  .input { min-height: 36px; font-size: 14px; }
+  .seg-opt { min-height: auto; }
+  .nav { gap: var(--space-4); position: static; }
+  .nav-brand { display: inline; min-height: auto; }
+  .dialog { max-height: none; overflow-y: visible; }
+  .chip { min-height: auto; }
+  .rowgrid { grid-template-columns: 1fr 1fr 1fr 32px; }
+  .sumrow { grid-template-columns: 200px 1fr; gap: 16px; }
+  html:not(.js) .nav { flex-wrap: nowrap; }
+  html.js .nav-links { display: contents; }
+  .menu-toggle { display: none; }
+  :root body .site-footer { flex-wrap: nowrap; gap: 24px; }
+  :root body .site-footer > .nav-brand { flex-basis: auto; }
+  :root body .site-footer > a { display: inline; min-height: auto; }
+  :root body .site-footer > span:last-child { flex-basis: auto; margin-top: 0; }
+  :root body .cols-64-300-1fr-auto > :nth-child(n+3) { grid-column: auto; }
+  :root body .cols-64-300-1fr-auto.gap-24 { gap: 24px; }
+  :root body .cols-64-300-1fr-auto > :nth-child(4) { justify-self: auto; }
+  :root body p.fs-11 { font-size: 11px; }
+  :root body p.fs-12 { font-size: 12px; }
+  :root body p.fs-13 { font-size: 13px; }
+  #nexin-contact { min-height: auto; }
+  #rail { z-index: auto; gap: 24px; }
+  .rail-toggle { display: none; }
+  html.js #rail:not(.open) > :not(#rail-toggle) { display: block; }
+  html.js #rail:not(.open) > #rail-steps { display: flex; }
+  .rowgrid > :nth-child(3), .rowgrid > :nth-child(4) { grid-column: auto; }
+}

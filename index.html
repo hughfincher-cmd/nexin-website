@@ -46,479 +46,176 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Nocturne — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
-
-:root {
-  --color-bg: #161826;
-  --color-surface: #232532;
-  --color-text: #e9e9ed;
-  --color-accent: oklch(0.68 0.105 170); /* Nexin retune: approved teal (option 2a),
-     continuous with the live-site brand teal. Ramps below share the hue. */
-  --color-accent-2: oklch(0.734 0.07 170);
-  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
-
-  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
-     same step of any role matches the others in visual value. */
-  --color-neutral-100: #f3f5fe;
-  --color-neutral-200: #e4e7f5;
-  --color-neutral-300: #cfd3e5;
-  --color-neutral-400: #b2b6ca;
-  --color-neutral-500: #9397ab;
-  --color-neutral-600: #75798c;
-  --color-neutral-700: #595d6c;
-  --color-neutral-800: #3f424d;
-  --color-neutral-900: #292b31;
-
-  --color-accent-100: oklch(0.96 0.015 170);
-  --color-accent-200: oklch(0.92 0.035 170);
-  --color-accent-300: oklch(0.86 0.065 170);
-  --color-accent-400: oklch(0.77 0.1 170);
-  --color-accent-500: oklch(0.68 0.105 170);
-  --color-accent-600: oklch(0.56 0.09 170);
-  --color-accent-700: oklch(0.46 0.075 170);
-  --color-accent-800: oklch(0.36 0.055 170);
-  --color-accent-900: oklch(0.27 0.035 170);
-
-  --color-accent-2-100: oklch(0.96 0.012 170);
-  --color-accent-2-200: oklch(0.92 0.028 170);
-  --color-accent-2-300: oklch(0.86 0.052 170);
-  --color-accent-2-400: oklch(0.77 0.08 170);
-  --color-accent-2-500: oklch(0.68 0.084 170);
-  --color-accent-2-600: oklch(0.56 0.072 170);
-  --color-accent-2-700: oklch(0.46 0.06 170);
-  --color-accent-2-800: oklch(0.36 0.044 170);
-  --color-accent-2-900: oklch(0.27 0.028 170);
-
-  /* Deck section-divider ground — review round 3: saturation as presence.
-     Dividers take a saturated deep indigo (hue 277, the neutral ramp's own
-     family; C 0.094 — written when the accent held C 0.030, before the
-     round-7 blurple raised it past the ground's) with a lighter bloom and
-     a ghost tint of the same hue, while the slide grounds stay
-     desaturated. Deck-scale fills only — not interface colors. */
-  --color-section: oklch(0.32 0.08 185);
-  --color-section-glow: oklch(0.4 0.09 185);
-  --color-section-ghost: oklch(0.5 0.08 185);
-
-  --font-heading: "Inter", system-ui, sans-serif;
-  --font-heading-weight: 500;
-  --font-body: "Inter", system-ui, sans-serif;
-
-  --space-1: 2.8px;
-  --space-2: 5.6px;
-  --space-3: 8.4px;
-  --space-4: 11.2px;
-  --space-6: 16.8px;
-  --space-8: 22.4px;
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-
-  /* Elevation — derived from the ground: soft ink-tinted shadows on a
-     light theme, a hairline edge + ambient darkness on a dark one. */
-  --shadow-sm: 0 0 0 1px #3f424d;
-  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
-  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-}
-h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
-
-.lighten{mix-blend-mode:lighten;background-color:transparent}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   Components — built with the tokens above. Plain CSS
-   on plain HTML: no JavaScript, no build step. Each class is documented in
-   readme.md and demonstrated in foundations/ and components/.
-   ══════════════════════════════════════════════════════════════════════ */
-
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
-}
-h1 { font-size: 42px; }
-h2 { font-size: 32px; }
-h3 { font-size: 25px; }
-h4 { font-size: 20px; }
-h5 { font-size: 16px; }
-h6 { font-size: 13px; }
-h6 { letter-spacing: 0.08em; text-transform: uppercase; }
-p { margin: 0 0 var(--space-3); }
-a { color: var(--color-accent); text-underline-offset: 3px; }
-img { display: block; max-width: 100%; }
-figure { margin: 0; }
-figcaption {
-  font-size: 11px; margin-top: var(--space-1);
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
-}
-.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
-:focus { outline: none; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
-
-/* — rules — */
-/* Rules fade to transparent at both ends instead of stopping cleanly — a
-   Nocturne signature. The ramp is 48px an end (one deck baseline unit),
-   painted from the same divider token. Freestanding rules fade; box
-   outlines, in-control separators, and short accent marks stay solid. */
-.hr {
-  height: 1px; border: 0; margin: var(--space-4) 0;
-  background: linear-gradient(to right,
-    transparent, var(--color-divider) 48px,
-    var(--color-divider) calc(100% - 48px), transparent);
-}
-
-/* — buttons — */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  cursor: pointer; text-decoration: none;
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
-     the pair sits side by side in sign-up rows */
-  background: transparent; border: 1px solid transparent;
-  padding: var(--space-2) calc(var(--space-3) * 1.2);
-  border-radius: var(--radius-md);
-}
-.btn svg { display: block; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
-.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
-.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
-.btn-secondary { border-color: var(--color-divider); }
-.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
-.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
-.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
-.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
-.btn-icon { width: 36px; height: 36px; padding: 0; }
-.btn-block { width: 100%; margin-top: var(--space-2); }
-
-/* — forms — */
-.field > label {
-  display: block; font-size: 12px; margin-bottom: 5px;
-  color: color-mix(in srgb, var(--color-text) 70%, transparent);
-}
-.input {
-  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
-  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-}
-.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
-textarea.input { min-height: 90px; resize: vertical; }
-.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
-.radio input, .seg-opt input {
-  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
-}
-.radio .dot {
-  width: 16px; height: 16px; flex: none; border-radius: 50%;
-  border: 1.5px solid var(--color-divider);
-}
-.radio:hover .dot { border-color: var(--color-accent); }
-.radio input:checked + .dot {
-  border-color: var(--color-accent); background: var(--color-accent);
-  box-shadow: inset 0 0 0 4px var(--color-bg);
-}
-.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.seg {
-  display: inline-flex; overflow: hidden;
-  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-}
-.seg-opt {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; font-size: 13px; cursor: pointer;
-}
-.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
-.seg-opt:has(input:checked) { color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
-.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
-
-/* — cards — */
-.card {
-  display: flex; flex-direction: column; gap: var(--space-2);
-  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
-}
-.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
-.card-title {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 17px; line-height: 1.2;
-}
-.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
-.card-meta {
-  display: flex; align-items: center; gap: 6px; font-size: 11px;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
-}
-.elev-sm { box-shadow: var(--shadow-sm); }
-.elev-md { box-shadow: var(--shadow-md); }
-.elev-lg { box-shadow: var(--shadow-lg); }
-
-/* — tags — */
-.tag {
-  display: inline-flex; align-items: center; font-size: 11px;
-  letter-spacing: 0.02em; padding: 3px 10px;
-  border-radius: calc(var(--radius-md) * 0.75);
-}
-.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
-.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
-.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
-.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
-
-/* — navigation — */
-.nav {
-  display: flex; align-items: center; gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: none;
-}
-.nav-brand {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 18px; margin-right: auto;
-}
-.nav a { color: inherit; text-decoration: none; font-size: 14px; }
-.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
-
-/* — tables — */
-.table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th {
-  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
-  padding: var(--space-2); border-bottom: 1px solid transparent; /* keeps layout; the row paints the fading rule */
-}
-.table td {
-  padding: var(--space-2);
-  border-bottom: 1px solid transparent;
-}
-/* Row rules as row-level strips so the end-fade spans the row, not each cell. */
-.table thead tr {
-  background: linear-gradient(to right,
-    transparent, var(--color-divider) 48px,
-    var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr {
-  background: linear-gradient(to right,
-    transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-    color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr:hover {
-  /* the hover tint layers over the row rule, which keeps painting */
-  background:
-    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent),
-                    color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%,
-    linear-gradient(to right,
-      transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-      color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-
-/* — dialog — */
-.dialog-backdrop {
-  position: fixed; inset: 0; display: grid; place-items: center;
-  padding: var(--space-4);
-  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
-}
-.dialog {
-  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
-  padding: var(--space-4); border-radius: var(--radius-lg);
-  background: var(--color-surface); box-shadow: var(--shadow-lg);
-}
-.dialog-title {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 20px;
-}
-.dialog-body { font-size: 14px; opacity: 0.85; }
-.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
-
-
-
-body { background: var(--color-bg); }
-a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
-[hidden] { display: none !important; }
-@keyframes flowdot { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-.dialog-backdrop { z-index: 60; }
-@media (max-width: 900px) {
-  h1 { font-size: 36px !important; }
-  .nav { flex-wrap: wrap; gap: 12px; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
-  div[style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 64px 300px 1fr auto"] { grid-template-columns: 48px 1fr !important; }
-  div[style*="grid-template-columns: 1fr auto"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 1fr 560px"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 1fr 480px"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 120px 1fr"] { grid-template-columns: 1fr !important; }
-  div[style*="padding: 96px 48px"], div[style*="padding: 88px 48px"] { padding: 48px 24px !important; }
-}
-</style>
+<link rel="stylesheet" href="/site.css?v=3e77d384">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
-<div style="min-height: 100vh;">
-  <div class="nav" style="padding: 20px 48px; max-width: 1240px; margin: 0 auto;">
-    <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
+<div class="minh-100vh">
+  <div class="nav p-20-48 container">
+    <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+    <div class="nav-links" id="nav-links">
     <a href="platform.html">Platform</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
-    <a href="login.html" class="btn btn-secondary" style="font-size: 13px;">Client portal</a>
-    <button class="btn btn-primary" style="font-size: 13px;" onclick="openForm('demo','index-nav')">Talk to us →</button>
+    <a href="login.html" class="btn btn-secondary fs-13">Client portal</a>
+    </div>
+    <button class="btn btn-primary fs-13" onclick="openForm('demo','index-nav')">Talk to us →</button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 96px 48px 64px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 16px;">AI infrastructure · Made for mid-market</h6>
-    <h1 style="font-size: 54px; max-width: 15ch; text-wrap: balance; margin-bottom: 20px;">We connect the systems you already run — and put AI to work on them.</h1>
-    <p class="text-muted" style="font-size: 17px; max-width: 56ch; margin-bottom: 28px;">Nexin plugs into Salesforce, NetSuite, Shopify and 500+ other tools, cleans and organises your data, and runs AI on top. Delivered by our engineers — first results in under two weeks, no data team required.</p>
-    <div style="display: flex; gap: 14px; align-items: center;">
+  <div class="container p-96-48-64">
+    <h6 class="c-accent mb-16">AI infrastructure · Made for mid-market</h6>
+    <h1 class="fs-54 maxw-15ch text-balance mb-20">We connect the systems you already run — and put AI to work on them.</h1>
+    <p class="text-muted fs-17 maxw-56ch mb-28">Nexin plugs into Salesforce, NetSuite, Shopify and 500+ other tools, cleans and organises your data, and runs AI on top. Delivered by our engineers — first results in under two weeks, no data team required.</p>
+    <div class="flex gap-14 items-center">
       <a href="contact.html" class="btn btn-primary">Talk to us →</a>
       <a href="platform.html" class="btn btn-ghost">See the platform</a>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 80px;">
-    <div style="display: flex; align-items: center; gap: 16px;">
-      <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-500); flex: none;">Your systems</span>
-      <div style="flex: 1; height: 1px; position: relative; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent);">
-        <span style="position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); animation: flowdot 4s linear infinite;"></span>
+  <div class="container p-0-48-80">
+    <div class="flex items-center gap-16">
+      <span class="fs-10 ls-12 uppercase c-n500 flex-none">Your systems</span>
+      <div class="flex-1 h-1 relative bg-fade-divider">
+        <span class="absolute top-n2 w-5 h-5 radius-full bg-accent shadow-glow-accent anim-flowdot-4s"></span>
       </div>
-      <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); flex: none;">AI-ready</span>
+      <span class="fs-10 ls-12 uppercase c-accent flex-none">AI-ready</span>
     </div>
   </div>
 
-  <div style="background: var(--color-section);">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
-      <div><div style="font-size: 42px; font-family: var(--font-heading); font-weight: 500;">&lt;2w</div><div style="font-size: 12px; color: var(--color-neutral-300);">to first clean data</div></div>
-      <div><div style="font-size: 42px; font-family: var(--font-heading); font-weight: 500;">500+</div><div style="font-size: 12px; color: var(--color-neutral-300);">systems supported</div></div>
-      <div><div style="font-size: 42px; font-family: var(--font-heading); font-weight: 500;">0</div><div style="font-size: 12px; color: var(--color-neutral-300);">hires required</div></div>
-      <div><div style="font-size: 42px; font-family: var(--font-heading); font-weight: 500;">4w</div><div style="font-size: 12px; color: var(--color-neutral-300);">to proven value</div></div>
+  <div class="bg-section">
+    <div class="stat-strip container p-48 grid cols-4 gap-32">
+      <div><div class="fs-42 ff-heading fw-500">&lt;2w</div><div class="fs-12 c-n300">to first clean data</div></div>
+      <div><div class="fs-42 ff-heading fw-500">500+</div><div class="fs-12 c-n300">systems supported</div></div>
+      <div><div class="fs-42 ff-heading fw-500">0</div><div class="fs-12 c-n300">hires required</div></div>
+      <div><div class="fs-42 ff-heading fw-500">4w</div><div class="fs-12 c-n300">to proven value</div></div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 96px 48px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 12px;">The problem</h6>
-    <h2 style="max-width: 24ch; margin-bottom: 40px;">Most companies have the ambition. The infrastructure isn't ready.</h2>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
-      <div><span class="text-muted" style="font-size: 13px;">01</span><h4 style="margin: 8px 0;">Your data is scattered</h4><p class="text-muted" style="font-size: 14px;">CRM, finance, e-commerce, spreadsheets — every team has a different number for the same thing, and nobody fully trusts any of them.</p></div>
-      <div><span class="text-muted" style="font-size: 13px;">02</span><h4 style="margin: 8px 0;">Your tools don't talk to each other</h4><p class="text-muted" style="font-size: 14px;">Each tool is built around its own logic, not your business. The value in your data stays locked inside systems that don't connect.</p></div>
-      <div><span class="text-muted" style="font-size: 13px;">03</span><h4 style="margin: 8px 0;">So AI stalls before it starts</h4><p class="text-muted" style="font-size: 14px;">AI built on messy, scattered data gives wrong answers. Most enterprise AI projects fail here — not on ambition or budget.</p></div>
+  <div class="container p-96-48">
+    <h6 class="c-accent mb-12">The problem</h6>
+    <h2 class="maxw-24ch mb-40">Most companies have the ambition. The infrastructure isn't ready.</h2>
+    <div class="grid cols-3 gap-40">
+      <div><span class="text-muted fs-13">01</span><h4 class="m-8-0">Your data is scattered</h4><p class="text-muted fs-14">CRM, finance, e-commerce, spreadsheets — every team has a different number for the same thing, and nobody fully trusts any of them.</p></div>
+      <div><span class="text-muted fs-13">02</span><h4 class="m-8-0">Your tools don't talk to each other</h4><p class="text-muted fs-14">Each tool is built around its own logic, not your business. The value in your data stays locked inside systems that don't connect.</p></div>
+      <div><span class="text-muted fs-13">03</span><h4 class="m-8-0">So AI stalls before it starts</h4><p class="text-muted fs-14">AI built on messy, scattered data gives wrong answers. Most enterprise AI projects fail here — not on ambition or budget.</p></div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 96px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 12px;">The platform</h6>
-    <h2 style="max-width: 20ch; margin-bottom: 8px;">Four products. One system.</h2>
-    <p class="text-muted" style="max-width: 58ch; margin-bottom: 40px;">Each works on its own. Together they compound — your data feeds your processes, your processes drive your AI, and your AI improves with every run.</p>
-    <div style="display: grid; grid-template-columns: 64px 300px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 0;">
-      <span class="text-muted" style="font-size: 13px;">01</span>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 4px;">Data Bloodstream</div><strong style="font-size: 17px;">Clean, connected data</strong></div>
-      <p class="text-muted" style="margin: 0; font-size: 14px; max-width: 52ch;">Plugs into every source system and delivers one accurate, always-current view of your business.</p>
-      <a href="platform.html" class="btn btn-ghost" style="font-size: 13px;">Learn more →</a>
+  <div class="container p-0-48-96">
+    <h6 class="c-accent mb-12">The platform</h6>
+    <h2 class="maxw-20ch mb-8">Four products. One system.</h2>
+    <p class="text-muted maxw-58ch mb-40">Each works on its own. Together they compound — your data feeds your processes, your processes drive your AI, and your AI improves with every run.</p>
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
+      <span class="text-muted fs-13">01</span>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Data Bloodstream</div><strong class="fs-17">Clean, connected data</strong></div>
+      <p class="text-muted m-0 fs-14 maxw-52ch">Plugs into every source system and delivers one accurate, always-current view of your business.</p>
+      <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
-    <div class="hr" style="margin: 0;"></div>
-    <div style="display: grid; grid-template-columns: 64px 300px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 0;">
-      <span class="text-muted" style="font-size: 13px;">02</span>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 4px;">Process Skeleton</div><strong style="font-size: 17px;">Workflows, mapped and run</strong></div>
-      <p class="text-muted" style="margin: 0; font-size: 14px; max-width: 52ch;">Turns how work gets done into repeatable, auditable steps — automated where possible, human where it matters.</p>
-      <a href="platform.html" class="btn btn-ghost" style="font-size: 13px;">Learn more →</a>
+    <div class="hr m-0"></div>
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
+      <span class="text-muted fs-13">02</span>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Process Skeleton</div><strong class="fs-17">Workflows, mapped and run</strong></div>
+      <p class="text-muted m-0 fs-14 maxw-52ch">Turns how work gets done into repeatable, auditable steps — automated where possible, human where it matters.</p>
+      <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
-    <div class="hr" style="margin: 0;"></div>
-    <div style="display: grid; grid-template-columns: 64px 300px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 0;">
-      <span class="text-muted" style="font-size: 13px;">03</span>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 4px;">Agentic Muscles</div><strong style="font-size: 17px;">AI teams that do the work</strong></div>
-      <p class="text-muted" style="margin: 0; font-size: 14px; max-width: 52ch;">Deploys AI agents that execute tasks end-to-end — with a built-in reviewer checking every output.</p>
-      <a href="platform.html" class="btn btn-ghost" style="font-size: 13px;">Learn more →</a>
+    <div class="hr m-0"></div>
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
+      <span class="text-muted fs-13">03</span>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Agentic Muscles</div><strong class="fs-17">AI teams that do the work</strong></div>
+      <p class="text-muted m-0 fs-14 maxw-52ch">Deploys AI agents that execute tasks end-to-end — with a built-in reviewer checking every output.</p>
+      <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
-    <div class="hr" style="margin: 0;"></div>
-    <div style="display: grid; grid-template-columns: 64px 300px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 0;">
-      <span class="text-muted" style="font-size: 13px;">04</span>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 4px;">Immune System</div><strong style="font-size: 17px;">AI that keeps improving</strong></div>
-      <p class="text-muted" style="margin: 0; font-size: 14px; max-width: 52ch;">Tests, tunes and governs every model — nothing reaches production without human sign-off.</p>
-      <a href="platform.html" class="btn btn-ghost" style="font-size: 13px;">Learn more →</a>
+    <div class="hr m-0"></div>
+    <div class="grid cols-64-300-1fr-auto gap-24 items-baseline p-20-0">
+      <span class="text-muted fs-13">04</span>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-4">Immune System</div><strong class="fs-17">AI that keeps improving</strong></div>
+      <p class="text-muted m-0 fs-14 maxw-52ch">Tests, tunes and governs every model — nothing reaches production without human sign-off.</p>
+      <a href="platform.html" class="btn btn-ghost fs-13">Learn more →</a>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 96px;">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+  <div class="container p-0-48-96">
+    <div class="grid cols-1fr-1fr gap-64 items-start">
       <div>
-        <h6 style="color: var(--color-accent); margin-bottom: 12px;">How it works</h6>
-        <h2 style="max-width: 18ch; margin-bottom: 16px;">The layer above your stack. Not inside it.</h2>
-        <p class="text-muted" style="font-size: 15px; max-width: 52ch;">Your existing systems stay exactly as they are. Nexin sits above them and organises everything around how your business actually works — not around software logic.</p>
-        <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 20px;">
-          <div><strong style="font-size: 15px;">Nothing gets replaced.</strong><p class="text-muted" style="margin: 4px 0 0; font-size: 14px;">No migration project, no disruption. The value was always in your data — we make it usable.</p></div>
-          <div><strong style="font-size: 15px;">Live in weeks, not months.</strong><p class="text-muted" style="margin: 4px 0 0; font-size: 14px;">Our engineers configure and run the platform for you. First clean data in under two weeks.</p></div>
-          <div><strong style="font-size: 15px;">The more it runs, the better it gets.</strong><p class="text-muted" style="margin: 4px 0 0; font-size: 14px;">Every run feeds the next. Your advantage widens over time instead of depreciating.</p></div>
+        <h6 class="c-accent mb-12">How it works</h6>
+        <h2 class="maxw-18ch mb-16">The layer above your stack. Not inside it.</h2>
+        <p class="text-muted fs-15 maxw-52ch">Your existing systems stay exactly as they are. Nexin sits above them and organises everything around how your business actually works — not around software logic.</p>
+        <div class="mt-32 flex flex-col gap-20">
+          <div><strong class="fs-15">Nothing gets replaced.</strong><p class="text-muted m-4-0-0 fs-14">No migration project, no disruption. The value was always in your data — we make it usable.</p></div>
+          <div><strong class="fs-15">Live in weeks, not months.</strong><p class="text-muted m-4-0-0 fs-14">Our engineers configure and run the platform for you. First clean data in under two weeks.</p></div>
+          <div><strong class="fs-15">The more it runs, the better it gets.</strong><p class="text-muted m-4-0-0 fs-14">Every run feeds the next. Your advantage widens over time instead of depreciating.</p></div>
         </div>
       </div>
-      <div class="card elev-sm" style="padding: 32px; gap: 20px;">
-        <div style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-500);">Nexin — one connected layer</div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div class="card elev-sm p-32 gap-20">
+        <div class="fs-10 ls-12 uppercase c-n500">Nexin — one connected layer</div>
+        <div class="flex gap-10 flex-wrap">
           <span class="tag tag-accent">Data Bloodstream</span><span class="tag tag-accent">Process Skeleton</span><span class="tag tag-accent">Agentic Muscles</span><span class="tag tag-accent">Immune System</span>
         </div>
-        <div style="height: 1px; position: relative; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent);">
-          <span style="position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); animation: flowdot 5s linear infinite;"></span>
+        <div class="h-1 relative bg-fade-divider">
+          <span class="absolute top-n2 w-5 h-5 radius-full bg-accent shadow-glow-accent anim-flowdot-5s"></span>
         </div>
-        <div style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-500);">Your stack — unchanged</div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="fs-10 ls-12 uppercase c-n500">Your stack — unchanged</div>
+        <div class="flex gap-10 flex-wrap">
           <span class="tag tag-neutral">Salesforce</span><span class="tag tag-neutral">NetSuite</span><span class="tag tag-neutral">Shopify</span><span class="tag tag-neutral">HubSpot</span><span class="tag tag-neutral">Klaviyo</span><span class="tag tag-neutral">+ 500 more</span>
         </div>
       </div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 96px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 12px;">How we deliver</h6>
-    <h2 style="max-width: 20ch; margin-bottom: 8px;">We do the work. You get the outcome.</h2>
-    <p class="text-muted" style="max-width: 60ch; margin-bottom: 40px;">Every deployment is run by a Nexin Forward Deployed Engineer — part data architect, part solutions engineer, part AI specialist. They sit alongside your team and run the platform for you. You don't hire a data team; ours is included.</p>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-      <div class="card" style="padding: 24px;"><span class="card-kicker">Data architect</span><p class="card-body" style="font-size: 14px;">Connects your systems, builds the data pipeline, and owns data quality.</p></div>
-      <div class="card" style="padding: 24px;"><span class="card-kicker">Solutions engineer</span><p class="card-body" style="font-size: 14px;">Maps your workflows, configures your agent teams, owns the integration.</p></div>
-      <div class="card" style="padding: 24px;"><span class="card-kicker">AI specialist</span><p class="card-body" style="font-size: 14px;">Tests, tunes and governs every model running in your environment.</p></div>
+  <div class="container p-0-48-96">
+    <h6 class="c-accent mb-12">How we deliver</h6>
+    <h2 class="maxw-20ch mb-8">We do the work. You get the outcome.</h2>
+    <p class="text-muted maxw-60ch mb-40">Every deployment is run by a Nexin Forward Deployed Engineer — part data architect, part solutions engineer, part AI specialist. They sit alongside your team and run the platform for you. You don't hire a data team; ours is included.</p>
+    <div class="grid cols-3 gap-20">
+      <div class="card p-24"><span class="card-kicker">Data architect</span><p class="card-body fs-14">Connects your systems, builds the data pipeline, and owns data quality.</p></div>
+      <div class="card p-24"><span class="card-kicker">Solutions engineer</span><p class="card-body fs-14">Maps your workflows, configures your agent teams, owns the integration.</p></div>
+      <div class="card p-24"><span class="card-kicker">AI specialist</span><p class="card-body fs-14">Tests, tunes and governs every model running in your environment.</p></div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 96px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 12px;">In practice</h6>
-    <h2 style="max-width: 26ch; margin-bottom: 8px;">Same team. Same budget. 3 campaigns a month → 10.</h2>
-    <p class="text-muted" style="margin-bottom: 40px;">A scaling retailer — $80M revenue, marketing team of 12 — wants to run 10 campaigns a month. Today they run 3.</p>
-    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px;">Step 1 · Bloodstream</div><strong style="font-size: 15px;">One source of truth</strong><p class="text-muted" style="margin: 6px 0 0; font-size: 13px;">Pulls data from Shopify, Klaviyo and their ERP. One deduplicated customer view — for the first time.</p></div>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px;">Step 2 · Skeleton</div><strong style="font-size: 15px;">Brief to launch, governed</strong><p class="text-muted" style="margin: 6px 0 0; font-size: 13px;">The campaign workflow runs end-to-end, every decision logged. Humans only where judgment is needed.</p></div>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px;">Step 3 · Muscles</div><strong style="font-size: 15px;">24 copy variants in 6 minutes</strong><p class="text-muted" style="margin: 6px 0 0; font-size: 13px;">Agents write, review against brand guidelines, and surface the top two for human approval.</p></div>
-      <div><div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px;">Step 4 · Immune System</div><strong style="font-size: 15px;">Every run improves the next</strong><p class="text-muted" style="margin: 6px 0 0; font-size: 13px;">Campaign performance becomes training signal. The next campaign's agents are measurably better.</p></div>
+  <div class="container p-0-48-96">
+    <h6 class="c-accent mb-12">In practice</h6>
+    <h2 class="maxw-26ch mb-8">Same team. Same budget. 3 campaigns a month → 10.</h2>
+    <p class="text-muted mb-40">A scaling retailer — $80M revenue, marketing team of 12 — wants to run 10 campaigns a month. Today they run 3.</p>
+    <div class="grid cols-4 gap-24">
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 1 · Bloodstream</div><strong class="fs-15">One source of truth</strong><p class="text-muted m-6-0-0 fs-13">Pulls data from Shopify, Klaviyo and their ERP. One deduplicated customer view — for the first time.</p></div>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 2 · Skeleton</div><strong class="fs-15">Brief to launch, governed</strong><p class="text-muted m-6-0-0 fs-13">The campaign workflow runs end-to-end, every decision logged. Humans only where judgment is needed.</p></div>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 3 · Muscles</div><strong class="fs-15">24 copy variants in 6 minutes</strong><p class="text-muted m-6-0-0 fs-13">Agents write, review against brand guidelines, and surface the top two for human approval.</p></div>
+      <div><div class="fs-11 ls-10 uppercase c-accent mb-6">Step 4 · Immune System</div><strong class="fs-15">Every run improves the next</strong><p class="text-muted m-6-0-0 fs-13">Campaign performance becomes training signal. The next campaign's agents are measurably better.</p></div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px 96px;">
-    <h6 style="color: var(--color-accent); margin-bottom: 12px;">Who it's for</h6>
-    <h2 style="max-width: 24ch; margin-bottom: 40px;">Built for businesses outgrowing their infrastructure.</h2>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-      <div class="card elev-sm" style="padding: 26px; gap: 10px;"><span class="card-kicker">Growing retail &amp; e-commerce</span><span class="card-title">$50–200M revenue</span><p class="card-body" style="font-size: 13px;">Campaigns across 3+ channels; data split between Shopify, Klaviyo and spreadsheets. The team is there — the infrastructure isn't.</p><span class="card-meta">CDO · Head of Marketing · CTO</span></div>
-      <div class="card elev-sm" style="padding: 26px; gap: 10px;"><span class="card-kicker">Financial services</span><span class="card-title">$100–500M AUM or revenue</span><p class="card-body" style="font-size: 13px;">Client data across platforms, manual reporting, compliance-sensitive. Needs AI that's governed, auditable, and signed off by humans.</p><span class="card-meta">CTO · CISO · Head of AI</span></div>
-      <div class="card elev-sm" style="padding: 26px; gap: 10px;"><span class="card-kicker">Professional services</span><span class="card-title">50–500 person firms</span><p class="card-body" style="font-size: 13px;">Workflows live in people's heads; billing data is fragmented. Wants to scale without headcount — and without knowledge walking out the door.</p><span class="card-meta">CEO · COO · CDO</span></div>
+  <div class="container p-0-48-96">
+    <h6 class="c-accent mb-12">Who it's for</h6>
+    <h2 class="maxw-24ch mb-40">Built for businesses outgrowing their infrastructure.</h2>
+    <div class="grid cols-3 gap-20">
+      <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Growing retail &amp; e-commerce</span><span class="card-title">$50–200M revenue</span><p class="card-body fs-13">Campaigns across 3+ channels; data split between Shopify, Klaviyo and spreadsheets. The team is there — the infrastructure isn't.</p><span class="card-meta">CDO · Head of Marketing · CTO</span></div>
+      <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Financial services</span><span class="card-title">$100–500M AUM or revenue</span><p class="card-body fs-13">Client data across platforms, manual reporting, compliance-sensitive. Needs AI that's governed, auditable, and signed off by humans.</p><span class="card-meta">CTO · CISO · Head of AI</span></div>
+      <div class="card elev-sm p-26 gap-10"><span class="card-kicker">Professional services</span><span class="card-title">50–500 person firms</span><p class="card-body fs-13">Workflows live in people's heads; billing data is fragmented. Wants to scale without headcount — and without knowledge walking out the door.</p><span class="card-meta">CEO · COO · CDO</span></div>
     </div>
   </div>
 
-  <div style="background: var(--color-section);">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 72px 48px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;">
+  <div class="bg-section">
+    <div class="container p-72-48 grid cols-1fr-auto gap-48 items-center">
       <div>
-        <h2 style="max-width: 22ch; margin-bottom: 12px;">We're onboarding our first design partners.</h2>
-        <p style="color: var(--color-neutral-300); max-width: 56ch; margin: 0;">Preferential terms, direct access to the founding team, and a platform configured around your specific systems. First cohort closes soon.</p>
+        <h2 class="maxw-22ch mb-12">We're onboarding our first design partners.</h2>
+        <p class="c-n300 maxw-56ch m-0">Preferential terms, direct access to the founding team, and a platform configured around your specific systems. First cohort closes soon.</p>
       </div>
-      <div style="display: flex; gap: 14px;">
-        <button class="btn btn-primary" style="color: var(--color-accent-200); border-color: var(--color-accent-300);" onclick="openForm('demo','index-band')">Talk to us →</button>
-        <a href="login.html" class="btn btn-secondary" style="border-color: var(--color-section-ghost); color: var(--color-neutral-200);">Client portal</a>
+      <div class="flex gap-14">
+        <button class="btn btn-primary c-accent-200 bdc-accent-300" onclick="openForm('demo','index-band')">Talk to us →</button>
+        <a href="login.html" class="btn btn-secondary bdc-section-ghost c-n200">Client portal</a>
       </div>
     </div>
   </div>
 
-  <div style="max-width: 1240px; margin: 0 auto; padding: 40px 48px; display: flex; gap: 24px; align-items: center;">
-    <span class="nav-brand" style="font-size: 14px; letter-spacing: 0.04em; margin-right: auto;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></span>
-    <a href="platform.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Platform</a>
-    <a href="how-we-work.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">How we work</a>
-    <a href="pricing.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Pricing</a>
-    <a href="about.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">About</a>
-    <a href="contact.html" style="font-size: 13px; color: var(--color-neutral-400); text-decoration: none;">Contact</a>
-    <span class="text-muted" style="font-size: 12px;">© 2026 Nexin Systems</span>
+  <div class="site-footer container p-40-48 flex gap-24 items-center">
+    <span class="nav-brand fs-14 ls-04 mr-auto">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></span>
+    <a href="platform.html" class="fs-13 c-n400 no-underline">Platform</a>
+    <a href="how-we-work.html" class="fs-13 c-n400 no-underline">How we work</a>
+    <a href="pricing.html" class="fs-13 c-n400 no-underline">Pricing</a>
+    <a href="about.html" class="fs-13 c-n400 no-underline">About</a>
+    <a href="contact.html" class="fs-13 c-n400 no-underline">Contact</a>
+    <span class="text-muted fs-12">© 2026 Nexin Systems</span>
   </div>
 </div>
 

@@ -38,386 +38,78 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Nocturne — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
-
-:root {
-  --color-bg: #161826;
-  --color-surface: #232532;
-  --color-text: #e9e9ed;
-  --color-accent: oklch(0.68 0.105 170); /* Nexin retune: approved teal (option 2a),
-     continuous with the live-site brand teal. Ramps below share the hue. */
-  --color-accent-2: oklch(0.734 0.07 170);
-  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
-
-  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
-     same step of any role matches the others in visual value. */
-  --color-neutral-100: #f3f5fe;
-  --color-neutral-200: #e4e7f5;
-  --color-neutral-300: #cfd3e5;
-  --color-neutral-400: #b2b6ca;
-  --color-neutral-500: #9397ab;
-  --color-neutral-600: #75798c;
-  --color-neutral-700: #595d6c;
-  --color-neutral-800: #3f424d;
-  --color-neutral-900: #292b31;
-
-  --color-accent-100: oklch(0.96 0.015 170);
-  --color-accent-200: oklch(0.92 0.035 170);
-  --color-accent-300: oklch(0.86 0.065 170);
-  --color-accent-400: oklch(0.77 0.1 170);
-  --color-accent-500: oklch(0.68 0.105 170);
-  --color-accent-600: oklch(0.56 0.09 170);
-  --color-accent-700: oklch(0.46 0.075 170);
-  --color-accent-800: oklch(0.36 0.055 170);
-  --color-accent-900: oklch(0.27 0.035 170);
-
-  --color-accent-2-100: oklch(0.96 0.012 170);
-  --color-accent-2-200: oklch(0.92 0.028 170);
-  --color-accent-2-300: oklch(0.86 0.052 170);
-  --color-accent-2-400: oklch(0.77 0.08 170);
-  --color-accent-2-500: oklch(0.68 0.084 170);
-  --color-accent-2-600: oklch(0.56 0.072 170);
-  --color-accent-2-700: oklch(0.46 0.06 170);
-  --color-accent-2-800: oklch(0.36 0.044 170);
-  --color-accent-2-900: oklch(0.27 0.028 170);
-
-  /* Deck section-divider ground — review round 3: saturation as presence.
-     Dividers take a saturated deep indigo (hue 277, the neutral ramp's own
-     family; C 0.094 — written when the accent held C 0.030, before the
-     round-7 blurple raised it past the ground's) with a lighter bloom and
-     a ghost tint of the same hue, while the slide grounds stay
-     desaturated. Deck-scale fills only — not interface colors. */
-  --color-section: oklch(0.32 0.08 185);
-  --color-section-glow: oklch(0.4 0.09 185);
-  --color-section-ghost: oklch(0.5 0.08 185);
-
-  --font-heading: "Inter", system-ui, sans-serif;
-  --font-heading-weight: 500;
-  --font-body: "Inter", system-ui, sans-serif;
-
-  --space-1: 2.8px;
-  --space-2: 5.6px;
-  --space-3: 8.4px;
-  --space-4: 11.2px;
-  --space-6: 16.8px;
-  --space-8: 22.4px;
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-
-  /* Elevation — derived from the ground: soft ink-tinted shadows on a
-     light theme, a hairline edge + ambient darkness on a dark one. */
-  --shadow-sm: 0 0 0 1px #3f424d;
-  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
-  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-}
-h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
-
-.lighten{mix-blend-mode:lighten;background-color:transparent}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   Components — built with the tokens above. Plain CSS
-   on plain HTML: no JavaScript, no build step. Each class is documented in
-   readme.md and demonstrated in foundations/ and components/.
-   ══════════════════════════════════════════════════════════════════════ */
-
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
-}
-h1 { font-size: 42px; }
-h2 { font-size: 32px; }
-h3 { font-size: 25px; }
-h4 { font-size: 20px; }
-h5 { font-size: 16px; }
-h6 { font-size: 13px; }
-h6 { letter-spacing: 0.08em; text-transform: uppercase; }
-p { margin: 0 0 var(--space-3); }
-a { color: var(--color-accent); text-underline-offset: 3px; }
-img { display: block; max-width: 100%; }
-figure { margin: 0; }
-figcaption {
-  font-size: 11px; margin-top: var(--space-1);
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
-}
-.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
-:focus { outline: none; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
-
-/* — rules — */
-/* Rules fade to transparent at both ends instead of stopping cleanly — a
-   Nocturne signature. The ramp is 48px an end (one deck baseline unit),
-   painted from the same divider token. Freestanding rules fade; box
-   outlines, in-control separators, and short accent marks stay solid. */
-.hr {
-  height: 1px; border: 0; margin: var(--space-4) 0;
-  background: linear-gradient(to right,
-    transparent, var(--color-divider) 48px,
-    var(--color-divider) calc(100% - 48px), transparent);
-}
-
-/* — buttons — */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  cursor: pointer; text-decoration: none;
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
-     the pair sits side by side in sign-up rows */
-  background: transparent; border: 1px solid transparent;
-  padding: var(--space-2) calc(var(--space-3) * 1.2);
-  border-radius: var(--radius-md);
-}
-.btn svg { display: block; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
-.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
-.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
-.btn-secondary { border-color: var(--color-divider); }
-.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
-.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
-.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
-.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
-.btn-icon { width: 36px; height: 36px; padding: 0; }
-.btn-block { width: 100%; margin-top: var(--space-2); }
-
-/* — forms — */
-.field > label {
-  display: block; font-size: 12px; margin-bottom: 5px;
-  color: color-mix(in srgb, var(--color-text) 70%, transparent);
-}
-.input {
-  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
-  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-}
-.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
-textarea.input { min-height: 90px; resize: vertical; }
-.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
-.radio input, .seg-opt input {
-  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
-}
-.radio .dot {
-  width: 16px; height: 16px; flex: none; border-radius: 50%;
-  border: 1.5px solid var(--color-divider);
-}
-.radio:hover .dot { border-color: var(--color-accent); }
-.radio input:checked + .dot {
-  border-color: var(--color-accent); background: var(--color-accent);
-  box-shadow: inset 0 0 0 4px var(--color-bg);
-}
-.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.seg {
-  display: inline-flex; overflow: hidden;
-  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-}
-.seg-opt {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; font-size: 13px; cursor: pointer;
-}
-.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
-.seg-opt:has(input:checked) { color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
-.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
-
-/* — cards — */
-.card {
-  display: flex; flex-direction: column; gap: var(--space-2);
-  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
-}
-.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
-.card-title {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 17px; line-height: 1.2;
-}
-.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
-.card-meta {
-  display: flex; align-items: center; gap: 6px; font-size: 11px;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
-}
-.elev-sm { box-shadow: var(--shadow-sm); }
-.elev-md { box-shadow: var(--shadow-md); }
-.elev-lg { box-shadow: var(--shadow-lg); }
-
-/* — tags — */
-.tag {
-  display: inline-flex; align-items: center; font-size: 11px;
-  letter-spacing: 0.02em; padding: 3px 10px;
-  border-radius: calc(var(--radius-md) * 0.75);
-}
-.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
-.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
-.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
-.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
-
-/* — navigation — */
-.nav {
-  display: flex; align-items: center; gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: none;
-}
-.nav-brand {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 18px; margin-right: auto;
-}
-.nav a { color: inherit; text-decoration: none; font-size: 14px; }
-.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
-
-/* — tables — */
-.table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th {
-  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
-  padding: var(--space-2); border-bottom: 1px solid transparent; /* keeps layout; the row paints the fading rule */
-}
-.table td {
-  padding: var(--space-2);
-  border-bottom: 1px solid transparent;
-}
-/* Row rules as row-level strips so the end-fade spans the row, not each cell. */
-.table thead tr {
-  background: linear-gradient(to right,
-    transparent, var(--color-divider) 48px,
-    var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr {
-  background: linear-gradient(to right,
-    transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-    color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr:hover {
-  /* the hover tint layers over the row rule, which keeps painting */
-  background:
-    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent),
-                    color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%,
-    linear-gradient(to right,
-      transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-      color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-
-/* — dialog — */
-.dialog-backdrop {
-  position: fixed; inset: 0; display: grid; place-items: center;
-  padding: var(--space-4);
-  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
-}
-.dialog {
-  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
-  padding: var(--space-4); border-radius: var(--radius-lg);
-  background: var(--color-surface); box-shadow: var(--shadow-lg);
-}
-.dialog-title {
-  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  font-size: 20px;
-}
-.dialog-body { font-size: 14px; opacity: 0.85; }
-.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
-
-
-
-body { background: var(--color-bg); }
-a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
-[hidden] { display: none !important; }
-.chip { cursor: pointer; font: inherit; font-size: 13px; padding: 10px 16px; border-radius: var(--radius-md); background: transparent; border: 1px solid var(--color-divider); color: var(--color-text); }
-.chip.small { font-size: 12px; padding: 5px 12px; }
-.chip.sel { background: color-mix(in srgb, var(--color-accent) 14%, transparent); border-color: var(--color-accent); color: var(--color-accent-200); }
-.chip.block { text-align: left; padding: 14px 18px; }
-.rail-step { cursor: pointer; color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-.rail-step.done { color: var(--color-accent-400); }
-.rail-step.cur { color: var(--color-accent); font-weight: 500; }
-.step { display: none; }
-.step.active { display: block; }
-.wraprow { display: flex; flex-wrap: wrap; gap: 10px; }
-.rowgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 32px; gap: 12px; align-items: center; max-width: 680px; }
-.sumrow { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 10px 0; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px; }
-@media (max-width: 900px) {
-  #wizard { grid-template-columns: 1fr !important; }
-  #rail { position: static !important; height: auto !important; }
-  div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 220px 1fr 1fr"] { grid-template-columns: 1fr !important; }
-}
-</style>
+<link rel="stylesheet" href="/site.css?v=3e77d384">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="/site.js?v=4e2eb3f1"></script>
 </head>
 <body>
 
-<div id="wizard" style="min-height: 100vh; display: grid; grid-template-columns: 320px 1fr;">
-  <div id="rail" style="background: var(--color-surface); padding: 32px 28px; display: flex; flex-direction: column; gap: 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto;">
-    <a href="login.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 14px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
+<div id="wizard" class="minh-100vh grid cols-320-1fr">
+  <div id="rail" class="bg-surface p-32-28 flex flex-col gap-24 sticky top-0 h-100vh overflow-y-auto">
+    <button type="button" id="rail-toggle" class="rail-toggle" aria-expanded="false" aria-controls="rail-steps"><span id="rail-toggle-label">Steps</span><span class="rail-toggle-icon" aria-hidden="true"></span></button>
+    <a href="login.html" class="nav-brand ls-04 fs-14 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
     <div>
-      <h6 style="margin-bottom: 4px;">Deployment setup</h6>
-      <span class="text-muted" id="rail-company" style="font-size: 13px;">Your company</span>
-      <div style="margin-top: 12px; height: 3px; border-radius: 2px; background: var(--color-neutral-900); overflow: hidden;"><span id="rail-bar" style="display: block; height: 100%; background: var(--color-accent); width: 0%;"></span></div>
-      <span class="text-muted" id="rail-progress" style="font-size: 11px;">0 of 14 complete</span>
+      <h6 class="mb-4">Deployment setup</h6>
+      <span class="text-muted fs-13" id="rail-company">Your company</span>
+      <div class="mt-12 h-3 radius-2 bg-n900 overflow-hidden"><span id="rail-bar" class="block h-full bg-accent w-0"></span></div>
+      <span class="text-muted fs-11" id="rail-progress">0 of 14 complete</span>
     </div>
-    <div id="rail-steps" style="display: flex; flex-direction: column; gap: 18px; font-size: 13px;"></div>
-    <div style="margin-top: auto;"><a href="login.html" style="font-size: 12px; color: var(--color-neutral-400);">Save &amp; exit</a><p class="text-muted" style="font-size: 11px; margin: 6px 0 0;">Progress saves automatically on this device.</p>
-      <div id="startover" style="margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-        <button type="button" class="btn btn-ghost" id="btn-startover" style="font-size: 12px; padding: 4px 10px;">Start over</button>
-        <button type="button" class="btn btn-ghost" id="btn-startover-confirm" hidden style="font-size: 12px; padding: 4px 10px; color: var(--color-accent);">Clear everything?</button>
-        <button type="button" class="btn btn-ghost" id="btn-startover-cancel" hidden style="font-size: 12px; padding: 4px 10px;">Cancel</button>
+    <div id="rail-steps" class="flex flex-col gap-18 fs-13"></div>
+    <div class="mt-auto"><a href="login.html" class="fs-12 c-n400">Save &amp; exit</a><p class="text-muted fs-11 m-6-0-0">Progress saves automatically on this device.</p>
+      <div id="startover" class="mt-10 flex gap-8 items-center flex-wrap">
+        <button type="button" class="btn btn-ghost fs-12 p-4-10" id="btn-startover">Start over</button>
+        <button type="button" class="btn btn-ghost fs-12 p-4-10 c-accent" id="btn-startover-confirm" hidden>Clear everything?</button>
+        <button type="button" class="btn btn-ghost fs-12 p-4-10" id="btn-startover-cancel" hidden>Cancel</button>
       </div></div>
   </div>
 
-  <div style="padding: 48px 56px; display: flex; flex-direction: column; min-height: 100vh;">
-    <div id="steps-wrap" style="flex: 1; max-width: 780px; width: 100%;">
+  <div class="p-48-56 flex flex-col minh-100vh">
+    <div id="steps-wrap" class="flex-1 maxw-780 w-full">
 
-      <section class="step" data-step="1"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 1 of 14 · Before we start</h6>
-        <h3 style="margin-bottom: 8px;">Let's scope your deployment.</h3>
-        <p class="text-muted" style="max-width: 56ch;">This guided setup captures what our engineers need to deploy your Data Bloodstream — the work of two or three scoping meetings, in about 20 minutes. Nothing here is final: your Forward Deployed Engineer reviews every answer with you at kickoff.</p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px;">
-          <div class="card" style="padding: 20px;"><span class="card-kicker">Have handy</span><p class="card-body" style="font-size: 13px;">A list of the systems you use, who owns them internally, and — if easy — a recent CSV export from one of them. No passwords: we never ask for credentials in this form.</p></div>
-          <div class="card" style="padding: 20px;"><span class="card-kicker">What happens after</span><p class="card-body" style="font-size: 13px;">Your answers go to our team, an engineer is assigned, and you get a kickoff invite within one working day. First clean data typically lands inside two weeks.</p></div>
+      <section class="step" data-step="1"><h6 class="c-accent mb-8">Step 1 of 14 · Before we start</h6>
+        <h3 class="mb-8">Let's scope your deployment.</h3>
+        <p class="text-muted maxw-56ch">This guided setup captures what our engineers need to deploy your Data Bloodstream — the work of two or three scoping meetings, in about 20 minutes. Nothing here is final: your Forward Deployed Engineer reviews every answer with you at kickoff.</p>
+        <div class="grid cols-1fr-1fr gap-16 mt-28">
+          <div class="card p-20"><span class="card-kicker">Have handy</span><p class="card-body fs-13">A list of the systems you use, who owns them internally, and — if easy — a recent CSV export from one of them. No passwords: we never ask for credentials in this form.</p></div>
+          <div class="card p-20"><span class="card-kicker">What happens after</span><p class="card-body fs-13">Your answers go to our team, an engineer is assigned, and you get a kickoff invite within one working day. First clean data typically lands inside two weeks.</p></div>
         </div>
       </section>
 
-      <section class="step" data-step="2"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 2 of 14 · 1 · Your business</h6>
-        <h3 style="margin-bottom: 8px;">Your company</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">The basics — so your engineer arrives knowing your business.</p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <section class="step" data-step="2"><h6 class="c-accent mb-8">Step 2 of 14 · 1 · Your business</h6>
+        <h3 class="mb-8">Your company</h3>
+        <p class="text-muted mb-24">The basics — so your engineer arrives knowing your business.</p>
+        <div class="grid cols-1fr-1fr gap-16">
           <div class="field"><label>Company name</label><input class="input" type="text" name="company" placeholder="Acme Retail Ltd"></div>
           <div class="field"><label>Website</label><input class="input" type="text" name="website" placeholder="acmeretail.com"></div>
           <div class="field"><label>Industry</label><select class="input" name="industry"><option value="">Select…</option><option>Retail &amp; e-commerce</option><option>Financial services</option><option>Professional services</option><option>Manufacturing</option><option>Other</option></select></div>
           <div class="field"><label>Annual revenue</label><select class="input" name="revenue"><option value="">Select…</option><option>Under $50M</option><option>$50–200M</option><option>$200–500M</option><option>Over $500M</option></select></div>
         </div>
-        <div style="margin-top: 16px;"><div class="field"><label>In a sentence or two — what does your business do?</label><textarea class="input" name="desc" placeholder="e.g. Luxury homeware brand — showroom, online and marketplace sales, plus a trade business with interior designers."></textarea></div></div>
+        <div class="mt-16"><div class="field"><label>In a sentence or two — what does your business do?</label><textarea class="input" name="desc" placeholder="e.g. Luxury homeware brand — showroom, online and marketplace sales, plus a trade business with interior designers."></textarea></div></div>
       </section>
 
-      <section class="step" data-step="3"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 3 of 14 · 1 · Your business</h6>
-        <h3 style="margin-bottom: 8px;">People &amp; stakeholders</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">Who we'll work with. All three can be the same person in a smaller team.</p>
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: grid; grid-template-columns: 220px 1fr 1fr; gap: 16px; align-items: end;">
-            <div><strong style="font-size: 14px;">Executive sponsor</strong><p class="text-muted" style="font-size: 12px; margin: 2px 0 0;">Owns the outcome</p></div>
+      <section class="step" data-step="3"><h6 class="c-accent mb-8">Step 3 of 14 · 1 · Your business</h6>
+        <h3 class="mb-8">People &amp; stakeholders</h3>
+        <p class="text-muted mb-24">Who we'll work with. All three can be the same person in a smaller team.</p>
+        <div class="flex flex-col gap-16">
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
+            <div><strong class="fs-14">Executive sponsor</strong><p class="text-muted fs-12 m-2-0-0">Owns the outcome</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="sponsor.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="sponsor.email" placeholder=""></div>
           </div>
-          <div style="display: grid; grid-template-columns: 220px 1fr 1fr; gap: 16px; align-items: end;">
-            <div><strong style="font-size: 14px;">Day-to-day contact</strong><p class="text-muted" style="font-size: 12px; margin: 2px 0 0;">Answers our questions</p></div>
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
+            <div><strong class="fs-14">Day-to-day contact</strong><p class="text-muted fs-12 m-2-0-0">Answers our questions</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="daytoday.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="daytoday.email" placeholder=""></div>
           </div>
-          <div style="display: grid; grid-template-columns: 220px 1fr 1fr; gap: 16px; align-items: end;">
-            <div><strong style="font-size: 14px;">IT / systems owner</strong><p class="text-muted" style="font-size: 12px; margin: 2px 0 0;">Grants system access later</p></div>
+          <div class="grid cols-220-1fr-1fr gap-16 items-end">
+            <div><strong class="fs-14">IT / systems owner</strong><p class="text-muted fs-12 m-2-0-0">Grants system access later</p></div>
             <div class="field"><label>Name</label><input class="input" type="text" name="it.name" placeholder=""></div> <div class="field"><label>Email</label><input class="input" type="email" name="it.email" placeholder=""></div>
           </div>
         </div>
       </section>
 
-      <section class="step" data-step="4"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 4 of 14 · 1 · Your business</h6>
-        <h3 style="margin-bottom: 8px;">Your use case</h3>
-        <p class="text-muted" style="margin-bottom: 24px; max-width: 58ch;">The one thing you'd point to and say "this is why we're doing this." Plain words — your engineer builds the deployment around it, and it becomes the yardstick for week four.</p>
-        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px;">
+      <section class="step" data-step="4"><h6 class="c-accent mb-8">Step 4 of 14 · 1 · Your business</h6>
+        <h3 class="mb-8">Your use case</h3>
+        <p class="text-muted mb-24 maxw-58ch">The one thing you'd point to and say "this is why we're doing this." Plain words — your engineer builds the deployment around it, and it becomes the yardstick for week four.</p>
+        <div class="flex flex-col gap-16 maxw-700">
           <div class="field"><label>Describe the use case</label><textarea class="input" name="ucDesc" placeholder="e.g. We can't see revenue across showroom, online and marketplace in one place — month-end takes two weeks."></textarea></div>
           <div class="field"><label>What's the pain today?</label><textarea class="input" name="ucPain" placeholder="e.g. Finance reconciles by hand in spreadsheets; nobody fully trusts the number; we chase owed cash too late."></textarea></div>
           <div class="field"><label>Who feels it most?</label><input class="input" type="text" name="ucWho" placeholder="e.g. The CFO and finance team; marketing when campaigns need lists"></div>
@@ -425,158 +117,158 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
         </div>
       </section>
 
-      <section class="step" data-step="5"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 5 of 14 · 1 · Your business</h6>
-        <h3 style="margin-bottom: 8px;">Goals &amp; success measures</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">What should be true in six months? Pick everything that applies.</p>
-        <div class="wraprow" style="margin-bottom: 24px;"><button type="button" class="chip " data-list="goals" data-val="One trusted view of our customers">One trusted view of our customers</button>
+      <section class="step" data-step="5"><h6 class="c-accent mb-8">Step 5 of 14 · 1 · Your business</h6>
+        <h3 class="mb-8">Goals &amp; success measures</h3>
+        <p class="text-muted mb-24">What should be true in six months? Pick everything that applies.</p>
+        <div class="wraprow mb-24"><button type="button" class="chip " data-list="goals" data-val="One trusted view of our customers">One trusted view of our customers</button>
             <button type="button" class="chip " data-list="goals" data-val="One revenue number we can defend">One revenue number we can defend</button>
             <button type="button" class="chip " data-list="goals" data-val="Faster reporting & close">Faster reporting & close</button>
             <button type="button" class="chip " data-list="goals" data-val="Collect cash we’re owed">Collect cash we’re owed</button>
             <button type="button" class="chip " data-list="goals" data-val="Put AI to work on our data">Put AI to work on our data</button>
             <button type="button" class="chip " data-list="goals" data-val="Less manual data work">Less manual data work</button>
             <button type="button" class="chip " data-list="goals" data-val="Audit & compliance confidence">Audit & compliance confidence</button></div>
-        <div style="margin-bottom: 16px;"><div class="field"><label>In your own words — what does success look like?</label><textarea class="input" name="success" placeholder="e.g. One trusted revenue number across channels, and the cash we're owed collected faster."></textarea></div></div>
-        <div style="margin-bottom: 24px;"><div class="field"><label>Is there a number you already track that should move?</label><input class="input" type="text" name="kpi" placeholder="e.g. days to close the books, campaigns per month, aged receivables"></div></div>
-        <strong style="font-size: 14px;">Tangible ROI — for a value-based business case <span class="text-muted" style="font-weight: 400;">(optional, but it sharpens the deal)</span></strong>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 10px;">
+        <div class="mb-16"><div class="field"><label>In your own words — what does success look like?</label><textarea class="input" name="success" placeholder="e.g. One trusted revenue number across channels, and the cash we're owed collected faster."></textarea></div></div>
+        <div class="mb-24"><div class="field"><label>Is there a number you already track that should move?</label><input class="input" type="text" name="kpi" placeholder="e.g. days to close the books, campaigns per month, aged receivables"></div></div>
+        <strong class="fs-14">Tangible ROI — for a value-based business case <span class="text-muted fw-400">(optional, but it sharpens the deal)</span></strong>
+        <div class="grid cols-1fr-1fr-1fr gap-12 mt-10">
           <div class="field"><label>Today's baseline</label><input class="input" type="text" name="roiBaseline" placeholder="e.g. 14 days to close"></div>
           <div class="field"><label>Target</label><input class="input" type="text" name="roiTarget" placeholder="e.g. 5 days"></div>
           <div class="field"><label>What that's worth per year</label><input class="input" type="text" name="roiValue" placeholder="e.g. $250k recovered receivables"></div>
         </div>
       </section>
 
-      <section class="step" data-step="6"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 6 of 14 · 2 · Your systems & data</h6>
-        <h3 style="margin-bottom: 8px;">Where does your data live today?</h3>
-        <p class="text-muted" style="margin-bottom: 24px; max-width: 60ch;">Three kinds of places, in the order we usually connect them. Pick everything that applies — missing something is never a blocker.</p>
-        <strong style="font-size: 14px;">Databases &amp; warehouses</strong>
-        <div class="wraprow" style="margin: 10px 0 24px;"><button type="button" class="chip " data-list="sources" data-val="Databricks">Databricks</button>
+      <section class="step" data-step="6"><h6 class="c-accent mb-8">Step 6 of 14 · 2 · Your systems & data</h6>
+        <h3 class="mb-8">Where does your data live today?</h3>
+        <p class="text-muted mb-24 maxw-60ch">Three kinds of places, in the order we usually connect them. Pick everything that applies — missing something is never a blocker.</p>
+        <strong class="fs-14">Databases &amp; warehouses</strong>
+        <div class="wraprow m-10-0-24"><button type="button" class="chip " data-list="sources" data-val="Databricks">Databricks</button>
             <button type="button" class="chip " data-list="sources" data-val="Snowflake">Snowflake</button>
             <button type="button" class="chip " data-list="sources" data-val="Azure SQL / Synapse">Azure SQL / Synapse</button>
             <button type="button" class="chip " data-list="sources" data-val="BigQuery">BigQuery</button>
             <button type="button" class="chip " data-list="sources" data-val="Amazon Redshift">Amazon Redshift</button>
             <button type="button" class="chip " data-list="sources" data-val="Postgres / MySQL">Postgres / MySQL</button>
             <button type="button" class="chip " data-list="sources" data-val="SQL Server">SQL Server</button></div>
-        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px;">
-          <strong style="font-size: 14px;">Business systems</strong>
-          <span class="text-muted" style="font-size: 12px;">100+ connectors — this list isn't exhaustive</span>
+        <div class="flex items-baseline gap-14 mb-10">
+          <strong class="fs-14">Business systems</strong>
+          <span class="text-muted fs-12">100+ connectors — this list isn't exhaustive</span>
         </div>
-        <input class="input" id="src-search" placeholder="Search connectors — Shopify, NetSuite, Stripe…" style="max-width: 380px; margin-bottom: 12px;">
-        <div class="wraprow" id="sys-chips" style="margin-bottom: 24px;"></div>
-        <strong style="font-size: 14px;">Spreadsheets &amp; files</strong>
-        <div class="wraprow" style="margin: 10px 0 20px;"><button type="button" class="chip " data-list="sources" data-val="Google Sheets / Drive">Google Sheets / Drive</button>
+        <input class="input maxw-380 mb-12" id="src-search" placeholder="Search connectors — Shopify, NetSuite, Stripe…">
+        <div class="wraprow mb-24" id="sys-chips"></div>
+        <strong class="fs-14">Spreadsheets &amp; files</strong>
+        <div class="wraprow m-10-0-20"><button type="button" class="chip " data-list="sources" data-val="Google Sheets / Drive">Google Sheets / Drive</button>
             <button type="button" class="chip " data-list="sources" data-val="Microsoft 365 / OneDrive">Microsoft 365 / OneDrive</button>
             <button type="button" class="chip " data-list="sources" data-val="Dropbox">Dropbox</button>
             <button type="button" class="chip " data-list="sources" data-val="Direct CSV upload">Direct CSV upload</button></div>
-        <div style="max-width: 420px;"><div class="field"><label>Anything we didn't list?</label><input class="input" type="text" name="otherSource" placeholder="Name it — your engineer will confirm the connection route"></div></div>
+        <div class="maxw-420"><div class="field"><label>Anything we didn't list?</label><input class="input" type="text" name="otherSource" placeholder="Name it — your engineer will confirm the connection route"></div></div>
       </section>
 
-      <section class="step" data-step="7"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 7 of 14 · 2 · Your systems & data</h6>
-        <h3 style="margin-bottom: 8px;">A little more on each system</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">Rough answers are fine — this sets the order we connect things in.</p>
-        <div id="details" style="display: flex; flex-direction: column; gap: 16px;"></div>
-        <p class="text-muted" style="font-size: 12px; margin-top: 16px; max-width: 62ch;">Documents &amp; free text: ingesting unstructured data is on our roadmap — flagging it now helps your engineer plan the deployment around it.</p>
+      <section class="step" data-step="7"><h6 class="c-accent mb-8">Step 7 of 14 · 2 · Your systems & data</h6>
+        <h3 class="mb-8">A little more on each system</h3>
+        <p class="text-muted mb-24">Rough answers are fine — this sets the order we connect things in.</p>
+        <div id="details" class="flex flex-col gap-16"></div>
+        <p class="text-muted fs-12 mt-16 maxw-62ch">Documents &amp; free text: ingesting unstructured data is on our roadmap — flagging it now helps your engineer plan the deployment around it.</p>
       </section>
 
-      <section class="step" data-step="8"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 8 of 14 · 2 · Your systems & data</h6>
-        <h3 style="margin-bottom: 8px;">Sample data <span class="text-muted" style="font-size: 15px;">(optional, but it speeds things up)</span></h3>
-        <p class="text-muted" style="margin-bottom: 24px; max-width: 58ch;">A recent export — customers, orders or products, CSV or Excel — lets your engineer confirm the field mapping before kickoff instead of during it. Exports only: <strong style="color: var(--color-text);">never send passwords or API keys here.</strong></p>
-        <strong style="font-size: 14px;">Do you have a recent export you could share?</strong>
-        <div class="wraprow" style="margin: 10px 0 16px;"><button type="button" class="chip " data-list="hasExports" data-single="1" data-val="Yes">Yes</button>
+      <section class="step" data-step="8"><h6 class="c-accent mb-8">Step 8 of 14 · 2 · Your systems & data</h6>
+        <h3 class="mb-8">Sample data <span class="text-muted fs-15">(optional, but it speeds things up)</span></h3>
+        <p class="text-muted mb-24 maxw-58ch">A recent export — customers, orders or products, CSV or Excel — lets your engineer confirm the field mapping before kickoff instead of during it. Exports only: <strong class="c-text">never send passwords or API keys here.</strong></p>
+        <strong class="fs-14">Do you have a recent export you could share?</strong>
+        <div class="wraprow m-10-0-16"><button type="button" class="chip " data-list="hasExports" data-single="1" data-val="Yes">Yes</button>
             <button type="button" class="chip " data-list="hasExports" data-single="1" data-val="Not yet">Not yet</button></div>
-        <p class="text-muted" style="font-size: 12px; max-width: 58ch; margin: 0;">Nothing is uploaded here. Your engineer will share a secure folder for the files after the first call.</p>
+        <p class="text-muted fs-12 maxw-58ch m-0">Nothing is uploaded here. Your engineer will share a secure folder for the files after the first call.</p>
       </section>
 
-      <section class="step" data-step="9"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 9 of 14 · 3 · Your data, structured</h6>
-        <h3 style="margin-bottom: 8px;">What does "clean" mean for you?</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">Pick what matters most — these become the quality rules that run on every load, before anything reaches your master tables.</p>
-        <div class="wraprow" style="margin-bottom: 28px;"><button type="button" class="chip " data-list="dq" data-val="No duplicate records">No duplicate records</button>
+      <section class="step" data-step="9"><h6 class="c-accent mb-8">Step 9 of 14 · 3 · Your data, structured</h6>
+        <h3 class="mb-8">What does "clean" mean for you?</h3>
+        <p class="text-muted mb-24">Pick what matters most — these become the quality rules that run on every load, before anything reaches your master tables.</p>
+        <div class="wraprow mb-28"><button type="button" class="chip " data-list="dq" data-val="No duplicate records">No duplicate records</button>
             <button type="button" class="chip " data-list="dq" data-val="Complete contact details">Complete contact details</button>
             <button type="button" class="chip " data-list="dq" data-val="Valid email addresses">Valid email addresses</button>
             <button type="button" class="chip " data-list="dq" data-val="Consistent product codes">Consistent product codes</button>
             <button type="button" class="chip " data-list="dq" data-val="Accurate revenue figures">Accurate revenue figures</button>
             <button type="button" class="chip " data-list="dq" data-val="Payments match orders">Payments match orders</button>
             <button type="button" class="chip " data-list="dq" data-val="Up-to-date stock levels">Up-to-date stock levels</button></div>
-        <strong style="font-size: 14px;">When a record fails a check, we should…</strong>
-        <div class="wraprow" style="margin-top: 10px;"><button type="button" class="chip " data-list="dqPolicy" data-single="1" data-val="Flag it and continue">Flag it and continue</button>
+        <strong class="fs-14">When a record fails a check, we should…</strong>
+        <div class="wraprow mt-10"><button type="button" class="chip " data-list="dqPolicy" data-single="1" data-val="Flag it and continue">Flag it and continue</button>
             <button type="button" class="chip " data-list="dqPolicy" data-single="1" data-val="Hold bad rows back">Hold bad rows back</button>
             <button type="button" class="chip " data-list="dqPolicy" data-single="1" data-val="Recommend for me">Recommend for me</button></div>
       </section>
 
-      <section class="step" data-step="10"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 10 of 14 · 3 · Your data, structured</h6>
-        <h3 style="margin-bottom: 8px;">Your master data tables</h3>
-        <p class="text-muted" style="margin-bottom: 16px; max-width: 60ch;">These are the clean, deduplicated tables we build and keep current — the single version of the truth your reports and AI run on. Every business's set is different: define yours, and the key each table is structured around.</p>
-        <div class="card" style="padding: 14px 18px; margin-bottom: 20px; max-width: 680px; box-shadow: 0 0 0 1px var(--color-accent-800);">
-          <p style="font-size: 13px; margin: 0;" class="text-muted"><span style="color: var(--color-accent);">Example only:</span> the rows below are from our jewellery reference build. A homeware trade business might instead master Contacts, Products, Orders and Designer relationships. Rename, remove or add until it's yours.</p>
+      <section class="step" data-step="10"><h6 class="c-accent mb-8">Step 10 of 14 · 3 · Your data, structured</h6>
+        <h3 class="mb-8">Your master data tables</h3>
+        <p class="text-muted mb-16 maxw-60ch">These are the clean, deduplicated tables we build and keep current — the single version of the truth your reports and AI run on. Every business's set is different: define yours, and the key each table is structured around.</p>
+        <div class="card p-14-18 mb-20 maxw-680 shadow-ring-accent">
+          <p class="text-muted fs-13 m-0"><span class="c-accent">Example only:</span> the rows below are from our jewellery reference build. A homeware trade business might instead master Contacts, Products, Orders and Designer relationships. Rename, remove or add until it's yours.</p>
         </div>
-        <div class="rowgrid" style="margin-bottom: 6px;">
-          <span class="text-muted" style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Table</span>
-          <span class="text-muted" style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Structured around</span>
-          <span class="text-muted" style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Most trusted source</span>
+        <div class="rowgrid mb-6">
+          <span class="text-muted fs-11 ls-06 uppercase">Table</span>
+          <span class="text-muted fs-11 ls-06 uppercase">Structured around</span>
+          <span class="text-muted fs-11 ls-06 uppercase">Most trusted source</span>
           <span></span>
         </div>
-        <div id="table-rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
-        <button type="button" class="btn btn-ghost" id="add-table" style="margin-top: 12px; font-size: 13px;">＋ Add a table</button>
-        <div class="card" style="padding: 14px 18px; margin-top: 20px; max-width: 680px;">
-          <p style="font-size: 13px; margin: 0;" class="text-muted"><span style="color: var(--color-accent);">A rule we often propose:</span> marketing tools can update a record — but never create a new one. Your engineer will suggest rules like this per table, for your sign-off.</p>
+        <div id="table-rows" class="flex flex-col gap-10"></div>
+        <button type="button" class="btn btn-ghost mt-12 fs-13" id="add-table">＋ Add a table</button>
+        <div class="card p-14-18 mt-20 maxw-680">
+          <p class="text-muted fs-13 m-0"><span class="c-accent">A rule we often propose:</span> marketing tools can update a record — but never create a new one. Your engineer will suggest rules like this per table, for your sign-off.</p>
         </div>
       </section>
 
-      <section class="step" data-step="11"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 11 of 14 · 3 · Your data, structured</h6>
-        <h3 style="margin-bottom: 8px;">How your tables connect</h3>
-        <p class="text-muted" style="margin-bottom: 16px; max-width: 60ch;">In plain words: which tables relate, and how. This becomes the map of your business that lets AI answer questions accurately.</p>
-        <div class="card" style="padding: 14px 18px; margin-bottom: 20px; max-width: 680px; box-shadow: 0 0 0 1px var(--color-accent-800);">
-          <p style="font-size: 13px; margin: 0;" class="text-muted"><span style="color: var(--color-accent);">Example only</span> — a trade business might add: Designers <em>place orders for</em> Clients, or Firms <em>employ</em> Designers.</p>
+      <section class="step" data-step="11"><h6 class="c-accent mb-8">Step 11 of 14 · 3 · Your data, structured</h6>
+        <h3 class="mb-8">How your tables connect</h3>
+        <p class="text-muted mb-16 maxw-60ch">In plain words: which tables relate, and how. This becomes the map of your business that lets AI answer questions accurately.</p>
+        <div class="card p-14-18 mb-20 maxw-680 shadow-ring-accent">
+          <p class="text-muted fs-13 m-0"><span class="c-accent">Example only</span> — a trade business might add: Designers <em>place orders for</em> Clients, or Firms <em>employ</em> Designers.</p>
         </div>
-        <div id="rel-rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
-        <button type="button" class="btn btn-ghost" id="add-rel" style="margin-top: 12px; font-size: 13px;">＋ Add a connection</button>
+        <div id="rel-rows" class="flex flex-col gap-10"></div>
+        <button type="button" class="btn btn-ghost mt-12 fs-13" id="add-rel">＋ Add a connection</button>
       </section>
 
-      <section class="step" data-step="12"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 12 of 14 · 4 · Use the data</h6>
-        <h3 style="margin-bottom: 8px;">How will you use the data?</h3>
-        <p class="text-muted" style="margin-bottom: 24px; max-width: 60ch;">The outputs we build first. Pick everything that applies — the first one you'd want in week four matters most.</p>
-        <div class="wraprow" style="margin-bottom: 24px;"><button type="button" class="chip " data-list="outputs" data-val="Lists & segments (e.g. campaign lists)">Lists & segments (e.g. campaign lists)</button>
+      <section class="step" data-step="12"><h6 class="c-accent mb-8">Step 12 of 14 · 4 · Use the data</h6>
+        <h3 class="mb-8">How will you use the data?</h3>
+        <p class="text-muted mb-24 maxw-60ch">The outputs we build first. Pick everything that applies — the first one you'd want in week four matters most.</p>
+        <div class="wraprow mb-24"><button type="button" class="chip " data-list="outputs" data-val="Lists & segments (e.g. campaign lists)">Lists & segments (e.g. campaign lists)</button>
             <button type="button" class="chip " data-list="outputs" data-val="Finance packs (reconciliation, collections, aged balances)">Finance packs (reconciliation, collections, aged balances)</button>
             <button type="button" class="chip " data-list="outputs" data-val="Dashboards & reports">Dashboards & reports</button>
             <button type="button" class="chip " data-list="outputs" data-val="Feeds back into your tools (CRM, finance system)">Feeds back into your tools (CRM, finance system)</button>
             <button type="button" class="chip " data-list="outputs" data-val="Scheduled exports (CSV / Excel)">Scheduled exports (CSV / Excel)</button>
             <button type="button" class="chip " data-list="outputs" data-val="Ask-the-data AI & agents">Ask-the-data AI & agents</button></div>
-        <div style="max-width: 680px;"><div class="field"><label>Describe the first output you'd want in week four</label><textarea class="input" name="outputWish" placeholder="e.g. A collections worklist — everyone who owes us money, resolved to the right client, aged and prioritised. Or: one campaign-ready customer list."></textarea></div></div>
+        <div class="maxw-680"><div class="field"><label>Describe the first output you'd want in week four</label><textarea class="input" name="outputWish" placeholder="e.g. A collections worklist — everyone who owes us money, resolved to the right client, aged and prioritised. Or: one campaign-ready customer list."></textarea></div></div>
       </section>
 
-      <section class="step" data-step="13"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 13 of 14 · 5 · Access & kickoff</h6>
-        <h3 style="margin-bottom: 8px;">Access &amp; credentials — how we'll connect</h3>
-        <div class="card" style="padding: 16px 20px; margin-bottom: 24px; max-width: 620px; box-shadow: 0 0 0 1px var(--color-accent-800);">
-          <p style="font-size: 13px; margin: 0;" class="text-muted"><span style="color: var(--color-accent);">We never collect passwords in this form.</span> Access is handed over in a scheduled security session after kickoff — usually read-only API keys, created by your IT owner with your engineer on the call.</p>
+      <section class="step" data-step="13"><h6 class="c-accent mb-8">Step 13 of 14 · 5 · Access & kickoff</h6>
+        <h3 class="mb-8">Access &amp; credentials — how we'll connect</h3>
+        <div class="card p-16-20 mb-24 maxw-620 shadow-ring-accent">
+          <p class="text-muted fs-13 m-0"><span class="c-accent">We never collect passwords in this form.</span> Access is handed over in a scheduled security session after kickoff — usually read-only API keys, created by your IT owner with your engineer on the call.</p>
         </div>
-        <strong style="font-size: 14px;">How would you prefer to hand over access?</strong>
-        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px; max-width: 620px;">
+        <strong class="fs-14">How would you prefer to hand over access?</strong>
+        <div class="flex flex-col gap-10 mt-12 maxw-620">
           <button type="button" class="chip block" data-list="creds" data-single="1" data-val="Secure vault invite"><strong>Secure vault invite</strong> — <span class="text-muted">we exchange keys via 1Password / Bitwarden</span></button>
           <button type="button" class="chip block" data-list="creds" data-single="1" data-val="Live session with your engineer"><strong>Live session with your engineer</strong> — <span class="text-muted">your IT owner creates read-only keys on a call</span></button>
           <button type="button" class="chip block" data-list="creds" data-single="1" data-val="IT-managed service accounts"><strong>IT-managed service accounts</strong> — <span class="text-muted">your team provisions access to our spec</span></button>
         </div>
       </section>
 
-      <section class="step" data-step="14"><h6 style="color: var(--color-accent); margin-bottom: 8px;">Step 14 of 14 · 5 · Access & kickoff</h6>
-        <h3 style="margin-bottom: 8px;">Review &amp; send</h3>
-        <p class="text-muted" style="margin-bottom: 24px;">A quick look before it goes to your engineer. Click any step in the sidebar to edit.</p>
-        <div id="summary" style="display: flex; flex-direction: column; margin-bottom: 28px; max-width: 700px;"></div>
-        <strong style="font-size: 14px;">When would you like to kick off?</strong>
-        <div class="wraprow" style="margin: 10px 0 24px;"><button type="button" class="chip " data-list="timeline" data-single="1" data-val="As soon as possible">As soon as possible</button>
+      <section class="step" data-step="14"><h6 class="c-accent mb-8">Step 14 of 14 · 5 · Access & kickoff</h6>
+        <h3 class="mb-8">Review &amp; send</h3>
+        <p class="text-muted mb-24">A quick look before it goes to your engineer. Click any step in the sidebar to edit.</p>
+        <div id="summary" class="flex flex-col mb-28 maxw-700"></div>
+        <strong class="fs-14">When would you like to kick off?</strong>
+        <div class="wraprow m-10-0-24"><button type="button" class="chip " data-list="timeline" data-single="1" data-val="As soon as possible">As soon as possible</button>
             <button type="button" class="chip " data-list="timeline" data-single="1" data-val="In 2–4 weeks">In 2–4 weeks</button>
             <button type="button" class="chip " data-list="timeline" data-single="1" data-val="This quarter">This quarter</button></div>
-        <div style="max-width: 700px; margin-bottom: 24px;"><div class="field"><label>Anything else your engineer should know?</label><textarea class="input" name="notes" placeholder="Constraints, deadlines, systems being replaced soon…"></textarea></div></div>
-        <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="maxw-700 mb-24"><div class="field"><label>Anything else your engineer should know?</label><textarea class="input" name="notes" placeholder="Constraints, deadlines, systems being replaced soon…"></textarea></div></div>
+        <div class="flex items-center gap-16">
           <button type="button" class="btn btn-primary" id="btn-submit">Send to our team →</button>
-          <span class="text-muted" id="submit-status" style="font-size: 12px;">Delivered to contact-us@nexinsystems.ai via /api/contact · your engineer replies within one working day</span>
+          <span class="text-muted fs-12" id="submit-status">Delivered to contact-us@nexinsystems.ai via /api/contact · your engineer replies within one working day</span>
         </div>
       </section>
 
       <section class="step" data-step="15">
-        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 520px; padding-top: 15vh;">
-          <span style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-accent); color: var(--color-accent); display: grid; place-items: center; font-size: 18px;">✓</span>
+        <div class="flex flex-col gap-16 maxw-520 pt-15vh">
+          <span class="w-40 h-40 radius-full bd-accent c-accent grid place-center fs-18">✓</span>
           <h2>Scoping complete.</h2>
-          <p class="text-muted" style="font-size: 15px;">Your answers are with our team. An engineer will be assigned today, and you'll get a kickoff invite within one working day. The security session for system access gets scheduled at kickoff — nothing else is needed from you right now.</p>
-          <div style="display: flex; gap: 14px;">
+          <p class="text-muted fs-15">Your answers are with our team. An engineer will be assigned today, and you'll get a kickoff invite within one working day. The security session for system access gets scheduled at kickoff — nothing else is needed from you right now.</p>
+          <div class="flex gap-14">
             <a href="index.html" class="btn btn-secondary">Back to site</a>
             <button type="button" class="btn btn-ghost" id="btn-reopen">Review my answers</button>
             <button type="button" class="btn btn-ghost" id="btn-another">Scope another deployment</button>
@@ -585,10 +277,10 @@ a { color: var(--color-accent); } a:hover { color: var(--color-accent-300); }
       </section>
     </div>
 
-    <div id="footer-nav" style="display: flex; justify-content: space-between; align-items: center; padding-top: 32px; max-width: 780px;">
-      <button type="button" class="btn btn-ghost" id="btn-back" style="color: var(--color-neutral-400);">← Back</button>
-      <div style="display: flex; gap: 16px; align-items: center;">
-        <span class="text-muted" style="font-size: 12px;">Saved automatically</span>
+    <div id="footer-nav" class="flex justify-between items-center pt-32 maxw-780">
+      <button type="button" class="btn btn-ghost c-n400" id="btn-back">← Back</button>
+      <div class="flex gap-16 items-center">
+        <span class="text-muted fs-12">Saved automatically</span>
         <button type="button" class="btn btn-primary" id="btn-next">Continue →</button>
       </div>
     </div>
@@ -652,7 +344,7 @@ function chipHtml(list, val, extra, cls) {
 function renderRail() {
   var el = document.getElementById('rail-steps'), html = '';
   PHASES.forEach(function (p) {
-    html += '<div><div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-neutral-500);margin-bottom:8px;">' + p[0] + '</div><div style="display:flex;flex-direction:column;gap:6px;">';
+    html += '<div><div class="fs-10 ls-10 uppercase c-n500 mb-8">' + p[0] + '</div><div class="flex flex-col gap-6">';
     p[1].forEach(function (s) {
       var n = s[0], done = (n < S.maxStep && n !== S.step) || S.submitted, cur = n === S.step && !S.submitted;
       html += '<span class="rail-step' + (cur ? ' cur' : done ? ' done' : '') + '" data-step="' + n + '">' + (S.submitted ? '✓' : cur ? '●' : done ? '✓' : '○') + ' ' + s[1] + '</span>';
@@ -676,12 +368,12 @@ function renderDetails() {
   el.innerHTML = S.a.sources.map(function (src) {
     var d = detail(src);
     function row(label, opts, field, multi) {
-      return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="text-muted" style="font-size:12px;width:90px;">' + label + '</span>' +
+      return '<div class="flex items-center gap-10 flex-wrap"><span class="text-muted fs-12 w-90">' + label + '</span>' +
         opts.map(function (o) { return '<button type="button" class="chip small" data-det="' + esc(src) + '" data-field="' + field + '" data-multi="' + (multi ? 1 : 0) + '" data-val="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
     }
-    return '<div class="card" style="padding:20px;gap:12px;"><strong style="font-size:15px;">' + esc(src) + '</strong>' +
+    return '<div class="card p-20 gap-12"><strong class="fs-15">' + esc(src) + '</strong>' +
       row('Holds', HOLD, 'holds', true) + row('Records', SIZES, 'size', false) + row('Shape', SHAPES, 'shape', true) +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+      '<div class="grid cols-1fr-1fr gap-12">' +
       '<div class="field"><label>Which parts of the system?</label><input class="input" data-dettext="' + esc(src) + '" data-field="parts" value="' + esc(d.parts) + '" placeholder="e.g. Sales + Service modules, two brands\' stores"></div>' +
       '<div class="field"><label>Fields you know you need</label><input class="input" data-dettext="' + esc(src) + '" data-field="fields" value="' + esc(d.fields) + '" placeholder="e.g. contact details, order totals, SKU, terms"></div></div></div>';
   }).join('');
@@ -693,14 +385,14 @@ function renderRows() {
       '<input class="input" data-kind="tables" data-idx="' + i + '" data-field="key" value="' + esc(t.key) + '" placeholder="e.g. Customer ID, SKU, Order ID">' +
       '<select class="input" data-kind="tables" data-idx="' + i + '" data-field="trust"><option value="">Recommend for me</option>' +
       S.a.sources.map(function (s) { return '<option' + (t.trust === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-      '<button type="button" class="btn btn-icon btn-secondary" data-remove="tables" data-idx="' + i + '" style="width:30px;height:30px;font-size:14px;">×</button></div>';
+      '<button type="button" class="btn btn-icon btn-secondary w-30 h-30 fs-14" data-remove="tables" data-idx="' + i + '">×</button></div>';
   }).join('');
   document.getElementById('rel-rows').innerHTML = S.a.rels.map(function (r, i) {
     return '<div class="rowgrid">' +
       '<input class="input" data-kind="rels" data-idx="' + i + '" data-field="from" value="' + esc(r.from) + '" placeholder="Customers">' +
       '<input class="input" data-kind="rels" data-idx="' + i + '" data-field="label" value="' + esc(r.label) + '" placeholder="place">' +
       '<input class="input" data-kind="rels" data-idx="' + i + '" data-field="to" value="' + esc(r.to) + '" placeholder="Orders">' +
-      '<button type="button" class="btn btn-icon btn-secondary" data-remove="rels" data-idx="' + i + '" style="width:30px;height:30px;font-size:14px;">×</button></div>';
+      '<button type="button" class="btn btn-icon btn-secondary w-30 h-30 fs-14" data-remove="rels" data-idx="' + i + '">×</button></div>';
   }).join('');
 }
 function summaryLines() {
@@ -724,7 +416,7 @@ function summaryLines() {
 }
 function renderSummary() {
   document.getElementById('summary').innerHTML = summaryLines().map(function (r) {
-    return '<div class="sumrow"><span class="text-muted" style="font-size:13px;">' + esc(r[0]) + '</span><span style="font-size:13px;">' + esc(r[1]) + '</span></div>';
+    return '<div class="sumrow"><span class="text-muted fs-13">' + esc(r[0]) + '</span><span class="fs-13">' + esc(r[1]) + '</span></div>';
   }).join('');
 }
 function render() {
