@@ -567,6 +567,10 @@ html:not(.js) .menu-toggle { display: none; }
 /* body copy is never below 14px on a phone */
 :root body p.fs-11, :root body p.fs-12, :root body p.fs-13 { font-size: 14px; }
 
+/* contact page: the inline form is mounted by contact-form.js after load; reserve its height so the
+   footer doesn't jump (R10). Values = the mounted form's measured border-box height. */
+#nexin-contact { min-height: 1117px; }
+
 /* wizard: the step list collapses into one "current step" button */
 #rail { z-index: 20; gap: 10px; }
 .rail-toggle {
@@ -585,6 +589,7 @@ html.js #rail:not(.open) > :not(#rail-toggle) { display: none; }
 
 /* ── Tablet (>=640px) ── */
 @media (min-width: 640px) {
+  #nexin-contact { min-height: 866px; }
   :root body .fs-44 { font-size: 40px; }
   :root body .fs-48 { font-size: 40px; }
   :root body .fs-54 { font-size: 40px; }
@@ -681,6 +686,7 @@ html.js #rail:not(.open) > :not(#rail-toggle) { display: none; }
   :root body p.fs-11 { font-size: 11px; }
   :root body p.fs-12 { font-size: 12px; }
   :root body p.fs-13 { font-size: 13px; }
+  #nexin-contact { min-height: auto; }
   #rail { z-index: auto; gap: 24px; }
   .rail-toggle { display: none; }
   html.js #rail:not(.open) > :not(#rail-toggle) { display: block; }
