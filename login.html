@@ -41,50 +41,50 @@
 <link rel="stylesheet" href="/site.css?v=d5a1c59e">
 </head>
 <body>
-<div style="min-height: 100vh; display: flex; flex-direction: column;">
-  <div id="scr-door" class="screen" style="flex: 1; display: grid; grid-template-columns: 1fr 480px;">
-    <div style="background: var(--color-surface); padding: 48px 56px; display: flex; flex-direction: column;">
-      <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
-      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 480px;">
-        <h6 style="color: var(--color-accent);">Client portal</h6>
-        <h2 style="max-width: 14ch;">One door — for clients and new deployments.</h2>
-        <p class="text-muted" style="font-size: 14px; max-width: 44ch;">Existing clients sign in to their portal. New to Nexin? Request access or begin the guided deployment setup.</p>
-        <div style="height: 1px; position: relative; max-width: 380px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent);">
-          <span style="position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); animation: flowdot 5s linear infinite;"></span>
+<div class="minh-100vh flex flex-col">
+  <div id="scr-door" class="screen flex-1 grid cols-1fr-480 m-stack">
+    <div class="bg-surface p-48-56 flex flex-col">
+      <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+      <div class="flex-1 flex flex-col justify-center gap-24 maxw-480">
+        <h6 class="c-accent">Client portal</h6>
+        <h2 class="maxw-14ch">One door — for clients and new deployments.</h2>
+        <p class="text-muted fs-14 maxw-44ch">Existing clients sign in to their portal. New to Nexin? Request access or begin the guided deployment setup.</p>
+        <div class="h-1 relative maxw-380 bg-fade-divider">
+          <span class="absolute top-n2 w-5 h-5 radius-full bg-accent shadow-glow-accent anim-flowdot-5s"></span>
         </div>
       </div>
-      <span class="text-muted" style="font-size: 12px;">Access is provisioned by your Nexin team · <a href="index.html">Back to site</a></span>
+      <span class="text-muted fs-12">Access is provisioned by your Nexin team · <a href="index.html">Back to site</a></span>
     </div>
-    <div style="padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
-      <h3 style="margin-bottom: 4px;">Existing clients</h3>
-      <p class="text-muted" style="font-size: 14px; margin: 0;">Your portal runs on its own secure sign-in — you'll log in there.</p>
+    <div class="p-56 flex flex-col justify-center gap-20">
+      <h3 class="mb-4">Existing clients</h3>
+      <p class="text-muted fs-14 m-0">Your portal runs on its own secure sign-in — you'll log in there.</p>
       <a href="https://app.nexinsystems.ai" class="btn btn-primary btn-block">Sign in to your portal →</a>
-      <div style="height: 1px; background: var(--color-divider); margin: 8px 0;"></div>
-      <h3 style="margin-bottom: 4px;">New to Nexin?</h3>
-      <p class="text-muted" style="font-size: 14px; margin: 0;">Request access — a short form to our team, reply within one working day.</p>
+      <div class="h-1 bg-divider m-8-0"></div>
+      <h3 class="mb-4">New to Nexin?</h3>
+      <p class="text-muted fs-14 m-0">Request access — a short form to our team, reply within one working day.</p>
       <button type="button" class="btn btn-secondary btn-block" onclick="show('signup')">Request access →</button>
-      <p class="text-muted" style="font-size: 14px; margin: 0;">Configuring a new deployment? The guided setup is open to anyone — about 20 minutes, no sign-in.</p>
+      <p class="text-muted fs-14 m-0">Configuring a new deployment? The guided setup is open to anyone — about 20 minutes, no sign-in.</p>
       <a href="onboarding.html" class="btn btn-secondary btn-block">Begin the guided setup →</a>
     </div>
   </div>
 
-  <div id="scr-signup" class="screen" hidden style="flex: 1; display: flex; flex-direction: column;">
-    <div class="nav" style="padding: 20px 48px;">
-      <a href="index.html" class="nav-brand" style="letter-spacing: 0.04em; font-size: 16px; color: var(--color-text); text-decoration: none;">NEXIN<span style="color: var(--color-accent);">&nbsp;SYSTEMS</span></a>
-      <a href="#" onclick="show('door'); return false;" style="font-size: 13px;">← Back</a>
+  <div id="scr-signup" class="screen flex-1 flex flex-col" hidden>
+    <div class="nav p-20-48">
+      <a href="index.html" class="nav-brand ls-04 fs-16 c-text no-underline">NEXIN<span class="c-accent">&nbsp;SYSTEMS</span></a>
+      <a href="#" onclick="show('door'); return false;" class="fs-13">← Back</a>
     </div>
-    <div style="flex: 1; max-width: 640px; margin: 0 auto; width: 100%; padding: 48px; display: flex; flex-direction: column; gap: 18px;">
-      <div><h6 style="color: var(--color-accent); margin-bottom: 8px;">Sign up</h6><h2 style="margin-bottom: 4px;">Tell us about your business</h2><p class="text-muted" style="font-size: 14px;">Goes straight to our team — reply within one working day.</p></div>
+    <div class="flex-1 maxw-640 m-0-auto w-full p-48 flex flex-col gap-18">
+      <div><h6 class="c-accent mb-8">Sign up</h6><h2 class="mb-4">Tell us about your business</h2><p class="text-muted fs-14">Goes straight to our team — reply within one working day.</p></div>
       <div id="nexin-signup"></div>
     </div>
   </div>
 
-  <div id="scr-done" class="screen" hidden style="flex: 1; display: grid; place-items: center;">
-    <div style="max-width: 480px; display: flex; flex-direction: column; gap: 16px; padding: 48px;">
-      <span style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-accent); color: var(--color-accent); display: grid; place-items: center; font-size: 18px;">✓</span>
+  <div id="scr-done" class="screen flex-1 grid place-center" hidden>
+    <div class="maxw-480 flex flex-col gap-16 p-48">
+      <span class="w-40 h-40 radius-full bd-accent c-accent grid place-center fs-18">✓</span>
       <h2>Sent.</h2>
-      <p class="text-muted" style="font-size: 15px;">Your details are with our team. Expect a reply within one working day — usually a short call to confirm fit, then we set up your portal access.</p>
-      <div style="display: flex; gap: 14px;">
+      <p class="text-muted fs-15">Your details are with our team. Expect a reply within one working day — usually a short call to confirm fit, then we set up your portal access.</p>
+      <div class="flex gap-14">
         <a href="index.html" class="btn btn-secondary">Back to site</a>
         <a href="#" onclick="show('door'); return false;" class="btn btn-ghost">Portal home</a>
       </div>
