@@ -11,7 +11,7 @@ Vercel from this repository's `main` branch to **https://nexinsystems.ai**.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 
-`api/contact.js` reads four names (`api/contact.js:34-41` documents them):
+`api/contact.js` reads four names (`api/contact.js:34-39` documents them):
 
 | Name | Read at | What it is for | Intended Vercel type | Current type in Vercel |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ notification email is sent after it; an email failure still returns 200 and
 is logged. If the sheet fails, the visitor gets a clear "Not sent — please
 try again" with a retry, and the team still gets the email with the subject
 prefixed `[NOT IN CRM]` so the lead can be keyed in by hand
-(`api/contact.js:1-41`, `deliver()`). The sheet sink refuses to run if
+(`api/contact.js:1-39`, `deliver()`). The sheet sink refuses to run if
 `NEXIN_SHEETS_URL` or `NEXIN_SHEETS_SECRET` is unset (`api/contact.js:192`),
 so in a Preview deployment without those variables every submit fails by
 design.
