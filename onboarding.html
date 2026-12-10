@@ -316,15 +316,29 @@ var DEF = {
   }
 };
 var S;
+// D-1471: answers stay on this device for at most 7 days from the last edit,
+// and are removed once a submission is confirmed. A state saved before D-1471
+// carries no savedAt: it is kept and its 7 days start at the next save.
+var KEEP_MS = 7 * 24 * 3600 * 1000;
+var sentThisPage = false;   // after a confirmed send, nothing is written back to the device
 try { S = JSON.parse(localStorage.getItem('nexin-onboarding-v1')) || null; } catch (e) { S = null; }
+if (S && (S.submitted || (S.savedAt > 0 && Date.now() - S.savedAt > KEEP_MS))) {
+  S = null;
+  try { localStorage.removeItem('nexin-onboarding-v1'); } catch (e) {}
+}
 if (!S) S = JSON.parse(JSON.stringify(DEF));
 S.a = Object.assign({}, DEF.a, S.a || {});
-function saveS() { try { localStorage.setItem('nexin-onboarding-v1', JSON.stringify(S)); } catch (e) {} }
+function saveS() {
+  if (sentThisPage) return;
+  S.savedAt = Date.now();
+  try { localStorage.setItem('nexin-onboarding-v1', JSON.stringify(S)); } catch (e) {}
+}
 // H4c.1: start over — drop the persisted key, reset to DEF, render step 1.
 // Shared by the rail's two-click "Start over" (destructive, confirmed inline)
 // and the post-submission "Scope another deployment" (nothing to lose).
 function resetWizard() {
   S = JSON.parse(JSON.stringify(DEF));
+  sentThisPage = false;
   setStartoverArmed(false);
   renderSys(); renderDetails(); renderRows(); initFields(); render(); window.scrollTo(0, 0);
   // render() re-saves; drop the key AFTER it so nothing is left on this
@@ -481,28 +495,52 @@ document.addEventListener('click', function (e) {
   if (e.target.id === 'add-rel') { S.a.rels.push({ from: '', label: '', to: '' }); renderRows(); saveS(); }
   if (e.target.id === 'btn-back') { S.step = Math.max(1, S.step - 1); renderDetails(); renderRows(); render(); window.scrollTo(0, 0); }
   if (e.target.id === 'btn-next') { S.maxStep = Math.max(S.maxStep, S.step + 1); S.step = Math.min(14, S.step + 1); renderDetails(); renderRows(); render(); window.scrollTo(0, 0); }
-  if (e.target.id === 'btn-reopen') { S.submitted = false; S.step = 14; render(); }
+  if (e.target.id === 'btn-reopen') { S.submitted = false; S.step = 14; render(); }   // review in memory only; a resend is a new submission (new id)
   if (e.target.id === 'btn-startover') { setStartoverArmed(true); return; }          // click 1: arm
   if (e.target.id === 'btn-startover-cancel') { setStartoverArmed(false); return; }  // back out, state intact
   if (e.target.id === 'btn-startover-confirm') { resetWizard(); return; }            // click 2: reset
   if (e.target.id === 'btn-another') { resetWizard(); return; }                     // post-submit: single click
   if (e.target.id === 'btn-submit') submitWizard();
 });
+var wizSending = false, statusDefault = null;
 async function submitWizard() {
-  var a = S.a, status = document.getElementById('submit-status');
+  if (wizSending) return;                       // D-1471: one request in flight
+  var a = S.a, status = document.getElementById('submit-status'), btn = document.getElementById('btn-submit');
   var email = a['daytoday.email'] || a['sponsor.email'] || a['it.email'];
   if (!email) { status.textContent = 'Add at least one contact email in step 3 before sending.'; return; }
+  // One id per fill, saved with the answers so a retry (even after a reload)
+  // reuses it; the server and the CRM guard write at most one record per id.
+  if (statusDefault === null) statusDefault = status.textContent;
+  if (!S.sid) { S.sid = newSid(); saveS(); }
+  wizSending = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   status.textContent = 'Sending…';
   var message = '[Deployment scoping — full submission]\n' + summaryLines().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
     '\nSuccess: ' + (a.success || '—') + '\nKPI: ' + (a.kpi || '—') + '\nPain: ' + (a.ucPain || '—') + '\nWho feels it: ' + (a.ucWho || '—') + '\nImagined solution: ' + (a.ucSolve || '—') + '\nNotes: ' + (a.notes || '—');
   try {
-    var res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'demo', name: a['daytoday.name'] || a['sponsor.name'] || '', email: email, company: a.company, role: 'Onboarding wizard submission', message: message,
+    var res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submission_id: S.sid, type: 'demo', name: a['daytoday.name'] || a['sponsor.name'] || '', email: email, company: a.company, role: 'Onboarding wizard submission', message: message,
       // H0.3: full wizard state, structured — preserved verbatim for later _config
       // scaffolding; the prose summary above stays the human-readable copy.
       wizardState: a }) });
+    // Success only when the server confirms the CRM record (D-1471).
     if (!res.ok) throw new Error('send failed');
+    sentThisPage = true; delete S.sid;
+    try { localStorage.removeItem('nexin-onboarding-v1'); } catch (e) {}
     S.submitted = true; S.maxStep = 15; render(); window.scrollTo(0, 0);
-  } catch (err) { status.textContent = 'Something went wrong — email contact-us@nexinsystems.ai'; }
+    status.textContent = statusDefault;
+    btn.textContent = 'Send to our team →';
+  } catch (err) {
+    status.textContent = 'Not sent — please try again. If it keeps failing, email contact-us@nexinsystems.ai';
+    btn.textContent = 'Try again →';
+  } finally {
+    wizSending = false; btn.disabled = false; btn.removeAttribute('aria-busy');
+  }
+}
+function newSid() {
+  var c = window.crypto;
+  if (c && c.randomUUID) return c.randomUUID().replace(/-/g, '');
+  var b = new Uint8Array(16);
+  if (c && c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
 }
 renderSys(); renderDetails(); renderRows(); initFields(); render();
 </script>
