@@ -29,17 +29,15 @@
   var HP_STYLE = "position:absolute;left:-9999px;height:0;width:0;opacity:0;";
 
   var seq = 0;
-  // D-1471: one submission id per form fill, reused on every retry and across
-  // modal re-opens, cleared only after a confirmed send. The server and the
-  // CRM guard write at most one row per id.
-  var pendingSid = null;
 
+  // D-1471/D-1487: a submission id is "nx1_" + 32 lowercase hex — the only
+  // format the server accepts. One id per form instance (see wire()).
   function newSid() {
     var c = window.crypto;
-    if (c && c.randomUUID) return c.randomUUID().replace(/-/g, "");
+    if (c && c.randomUUID) return "nx1_" + c.randomUUID().replace(/-/g, "");
     var b = new Uint8Array(16);
     if (c && c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
-    return Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return "nx1_" + Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
   }
 
   function esc(s) {
@@ -111,6 +109,10 @@
 
     var submit = form.querySelector('button[type="submit"]');
     var sending = false;
+    // D-1487: the id belongs to THIS form instance only. Retries in this form
+    // reuse it; every freshly rendered form (each modal open, each inline
+    // mount) gets its own, so an id never travels into a blank form.
+    var sid = newSid();
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -122,9 +124,8 @@
         return;
       }
       var data = Object.fromEntries(new FormData(form).entries());
-      if (!pendingSid) pendingSid = newSid();
       var payload = {
-        submission_id: pendingSid,
+        submission_id: sid,
         intent: data.intent || "", source: data.source || "",
         first_name: data.first_name || "", last_name: data.last_name || "",
         work_email: data.work_email || "", company: data.company || "",
@@ -143,7 +144,6 @@
         });
         // Success only when the server confirms the CRM row (D-1471).
         if (!res.ok) throw new Error("send failed");
-        pendingSid = null;
         form.hidden = true;
         done.hidden = false;
       } catch (err) {

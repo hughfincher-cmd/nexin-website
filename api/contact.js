@@ -8,14 +8,19 @@
 //   * If the sheet write fails the client gets 502 { retry: true } and shows a
 //     retry. The notification email is still attempted, subject prefixed
 //     "[NOT IN CRM]", so the lead is never only in a log.
-//   * IDEMPOTENCY: the browser sends `submission_id`, generated once per form
-//     fill and reused on every retry. It is passed to the Apps Script, whose
-//     guard (WS-K/intake_D-1471/apps_script_guard.gs) records it in the
+//   * IDEMPOTENCY (best-effort): the browser sends `submission_id`
+//     ("nx1_" + 32 hex), generated once per form instance and reused on that
+//     form's retries. Any other value is treated as no id: it is not passed
+//     on and nothing is de-duplicated. A valid id goes to the Apps Script,
+//     whose guard (WS-K/intake_D-1471/apps_script_guard.gs) records it in the
 //     `_submissions` tab under a script lock and answers { ok:true,
-//     duplicate:true } for an id it has already written — no second row, and
-//     no second notification email.
-//   * LOGS carry only the submission id, sink statuses and an error category
-//     — never a field value, the lead object or a sink's response text.
+//     duplicate:true } for an id it has already written — no second row, no
+//     second email. If recording the id fails AFTER the row is saved, the
+//     save still counts (a later retry could then add a second row: a
+//     duplicate is acceptable, a lost lead is not).
+//   * LOGS carry only a fingerprint of the id (first 8 hex of its SHA-256),
+//     sink statuses and an error category — never the raw id, a field value,
+//     the lead object or a sink's response text.
 //
 // Two payload shapes are accepted:
 //   NEW (contact-form.js): { submission_id, intent, source, first_name,
@@ -33,8 +38,10 @@
 //   NEXIN_SHEETS_SECRET   shared secret — sent in the BODY (doPost cannot
 //                         read custom headers)
 
+import { createHash } from 'node:crypto';
+
 const NOTIFY_FALLBACK = 'contact-us@nexinsystems.ai';
-const SID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+const SID_RE = /^nx1_[0-9a-f]{32}$/;   // the exact format contact-form.js / onboarding.html generate
 
 const INTENT_LABEL = {
   'demo': 'Demo request',
@@ -57,12 +64,11 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true });
   }
 
-  // A client that predates D-1471 (cached script) sends no id: give the
-  // request a server id so the log line still identifies it. Such a request
-  // cannot be de-duplicated across retries; the log says so (sid_src).
-  const clientSid = SID_RE.test(String(body.submission_id || '')) ? String(body.submission_id) : '';
-  const sid = clientSid || ('srv-' + randomId());
-  const sidSrc = clientSid ? 'client' : 'server';
+  // Only the generated format is accepted. Anything else (an old cached
+  // client, or arbitrary caller text) is "no id": not forwarded, not stored,
+  // not de-duplicated, and never logged.
+  const sid = typeof body.submission_id === 'string' && SID_RE.test(body.submission_id) ? body.submission_id : '';
+  const fp = sid ? createHash('sha256').update(sid).digest('hex').slice(0, 8) : 'none';
 
   // ── LEGACY shape (onboarding wizard) — Tab 2 (H4c) ───────────────────────
   if (body.wizardState !== undefined) {
@@ -74,8 +80,8 @@ export default async function handler(req, res) {
       : `New Contact — ${fields.company || fields.email}`;
     const html = isDemo ? buildDemoEmail(fields) : buildLegacyContactEmail(fields);
     return deliver(res, {
-      kind: 'wizard', sid, sidSrc,
-      sheetPayload: { submission_id: sid, wizardState: fields.wizardState },
+      kind: 'wizard', fp,
+      sheetPayload: sid ? { submission_id: sid, wizardState: fields.wizardState } : { wizardState: fields.wizardState },
       email: { subject, html, replyTo: fields.email },
     });
   }
@@ -95,15 +101,15 @@ export default async function handler(req, res) {
   const label = INTENT_LABEL[lead.intent] || 'Website enquiry';
   const who = lead.company || lead.work_email;
   return deliver(res, {
-    kind: 'lead', sid, sidSrc,
-    sheetPayload: { submission_id: sid, ...lead },
+    kind: 'lead', fp,
+    sheetPayload: sid ? { submission_id: sid, ...lead } : { ...lead },
     email: { subject: `${label} — ${who}`, html: buildLeadEmail(lead, label), replyTo: lead.work_email },
   });
 }
 
 // Sheet first (the record of truth), then the notification email.
-async function deliver(res, { kind, sid, sidSrc, sheetPayload, email }) {
-  const log = { evt: 'contact', kind, sid, sid_src: sidSrc, sheet: '', email: '' };
+async function deliver(res, { kind, fp, sheetPayload, email }) {
+  const log = { evt: 'contact', kind, fp, sheet: '', email: '' };
 
   let sheet;
   try {
@@ -118,12 +124,13 @@ async function deliver(res, { kind, sid, sidSrc, sheetPayload, email }) {
     log.sheet = 'duplicate';
     log.email = 'skipped';
     logLine(log);
-    return res.status(200).json({ success: true, submission_id: sid, duplicate: true });
+    return res.status(200).json({ success: true, duplicate: true });
   }
 
   if (sheet.ok) {
     log.sheet = 'ok';
-    if (!sheet.guarded) log.guard = 'absent';   // Apps Script guard not deployed: no server-side de-dup
+    if (fp !== 'none' && !sheet.guarded) log.guard = 'absent';   // Apps Script guard not deployed: no server-side de-dup
+    if (sheet.marker === 'fail') log.guard = 'marker_fail';      // row saved, id not recorded: a retry may duplicate
     try {
       await sendEmail(email);
       log.email = 'ok';
@@ -132,7 +139,7 @@ async function deliver(res, { kind, sid, sidSrc, sheetPayload, email }) {
       log.err = errCat(err);
     }
     logLine(log);
-    return res.status(200).json({ success: true, submission_id: sid });
+    return res.status(200).json({ success: true });
   }
 
   // Sheet failed: not a success. Still notify the team so the lead is never
@@ -147,7 +154,7 @@ async function deliver(res, { kind, sid, sidSrc, sheetPayload, email }) {
     log.email_err = errCat(err);
   }
   logLine(log);
-  return res.status(502).json({ error: 'Not saved', retry: true, submission_id: sid });
+  return res.status(502).json({ error: 'Not saved', retry: true });
 }
 
 // ── sinks ───────────────────────────────────────────────────────────────────
@@ -178,7 +185,7 @@ async function sendEmail({ subject, html, replyTo }) {
 
 // POST any payload to the Apps Script endpoint with the shared secret in the
 // body. Prospects send the lead fields; the wizard sends { wizardState } and
-// the script branches on that key (Tab 2). Returns { ok, duplicate, guarded }.
+// the script branches on that key (Tab 2). Returns { ok, duplicate, guarded, marker }.
 async function writeSheetRaw(payload) {
   const url = process.env.NEXIN_SHEETS_URL;
   const secret = process.env.NEXIN_SHEETS_SECRET;
@@ -198,7 +205,7 @@ async function writeSheetRaw(payload) {
   let parsed;
   try { parsed = JSON.parse(text); } catch { throw new SinkError('sheet_non_json'); }
   if (!parsed || parsed.ok !== true) throw new SinkError('sheet_not_ok');
-  return { ok: true, duplicate: parsed.duplicate === true, guarded: parsed.guard === 'd1471' };
+  return { ok: true, duplicate: parsed.duplicate === true, guarded: parsed.guard === 'd1471', marker: parsed.marker === 'fail' ? 'fail' : 'ok' };
 }
 
 // Only a category ever reaches the log — never a message that could carry data.
@@ -213,12 +220,6 @@ function logLine(o) {
   const line = JSON.stringify(o);
   if (o.sheet === 'fail' || o.email === 'fail' || o.guard) console.error(line);
   else console.log(line);
-}
-
-function randomId() {
-  const c = globalThis.crypto;
-  if (c && c.randomUUID) return c.randomUUID().replace(/-/g, '');
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────

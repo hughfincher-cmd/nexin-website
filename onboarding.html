@@ -511,7 +511,7 @@ async function submitWizard() {
   // One id per fill, saved with the answers so a retry (even after a reload)
   // reuses it; the server and the CRM guard write at most one record per id.
   if (statusDefault === null) statusDefault = status.textContent;
-  if (!S.sid) { S.sid = newSid(); saveS(); }
+  if (!/^nx1_[0-9a-f]{32}$/.test(S.sid || '')) { S.sid = newSid(); saveS(); }
   wizSending = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   status.textContent = 'Sending…';
   var message = '[Deployment scoping — full submission]\n' + summaryLines().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
@@ -537,10 +537,10 @@ async function submitWizard() {
 }
 function newSid() {
   var c = window.crypto;
-  if (c && c.randomUUID) return c.randomUUID().replace(/-/g, '');
+  if (c && c.randomUUID) return 'nx1_' + c.randomUUID().replace(/-/g, '');
   var b = new Uint8Array(16);
   if (c && c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
-  return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  return 'nx1_' + Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
 }
 renderSys(); renderDetails(); renderRows(); initFields(); render();
 </script>
