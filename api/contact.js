@@ -45,8 +45,9 @@ const SID_RE = /^nx1_[0-9a-f]{32}$/;   // the exact format contact-form.js / onb
 
 // D-1510 L5: vercel.json gives this function maxDuration 90 s (Hobby, Fluid
 // compute: plan limit 300 s). The Apps Script guard's longest path is a
-// same-id 'busy' answer after ~20 s of waiting, or a write of up to ~45 s
-// (claim + the writer's own 20 s lock + mark). Sheet 75 s + email 10 s = 85 s,
+// same-id 'busy' answer after ~20 s of waiting, or a write of up to ~60 s
+// (a ~20 s same-id wait, then claim + the writer's own 20 s lock + mark,
+// plus the write itself). Sheet 75 s + email 10 s = 85 s,
 // inside the 90 s budget, so the visitor always gets an answer from us.
 const SHEET_TIMEOUT_MS = 75000;
 const EMAIL_TIMEOUT_MS = 10000;
