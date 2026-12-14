@@ -11,19 +11,47 @@ Vercel from this repository's `main` branch to **https://nexinsystems.ai**.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 
-`api/contact.js` reads four names (`api/contact.js:16-21` documents them):
+`api/contact.js` reads four names (`api/contact.js:34-39` documents them):
 
 | Name | Read at | What it is for | Intended Vercel type | Current type in Vercel |
 |---|---|---|---|---|
-| `RESEND_API_KEY` | `api/contact.js:115` | Resend API key for the notification email (sending domain `nexinsystems.ai` verified in Resend) | **Secret** (write-only): a credential | Stored as **Config**; due to be recreated as Secret (CEO console item, H6.5) |
-| `NOTIFY_EMAIL` | `api/contact.js:120` | Inbox the notification goes to; optional, defaults to `contact-us@nexinsystems.ai` (`api/contact.js:23`, D-80 single inbox) | **Config**: not a credential | CEO to confirm in Vercel |
-| `NEXIN_SHEETS_URL` | `api/contact.js:140` | The Google Apps Script web-app URL (`doPost`) that writes the leads sheet | **Config**: not a credential; the secret travels in the POST body, not the URL | Stored as **Secret**; due to be recreated as Config (CEO console item, H6.5) |
-| `NEXIN_SHEETS_SECRET` | `api/contact.js:141` | Shared secret the Apps Script checks; sent in the request BODY because `doPost` cannot read custom headers (`api/contact.js:146-147`) | **Secret** (write-only): a credential | CEO to confirm in Vercel |
+| `RESEND_API_KEY` | `api/contact.js:171` | Resend API key for the notification email (sending domain `nexinsystems.ai` verified in Resend) | **Secret** (write-only): a credential | Stored as **Config**; due to be recreated as Secret (CEO console item, H6.5) |
+| `NOTIFY_EMAIL` | `api/contact.js:176` | Inbox the notification goes to; optional, defaults to `contact-us@nexinsystems.ai` (`api/contact.js:43`, D-80 single inbox) | **Config**: not a credential | CEO to confirm in Vercel |
+| `NEXIN_SHEETS_URL` | `api/contact.js:190` | The Google Apps Script web-app URL (`doPost`) that writes the leads sheet | **Config**: not a credential; the secret travels in the POST body, not the URL | Stored as **Secret**; due to be recreated as Config (CEO console item, H6.5) |
+| `NEXIN_SHEETS_SECRET` | `api/contact.js:191` | Shared secret the Apps Script checks; sent in the request BODY because `doPost` cannot read custom headers (`api/contact.js:196-197`) | **Secret** (write-only): a credential | CEO to confirm in Vercel |
 
-Both sinks run in parallel for every submission. Either succeeding returns
-200; both failing returns 502 and logs the full payload so the lead is
-recoverable (`api/contact.js:1-7`, `:98-106`). The sheet sink refuses to run
-if `NEXIN_SHEETS_URL` or `NEXIN_SHEETS_SECRET` is unset (`api/contact.js:142`).
+**The sheet row is the record of truth (D-1471).** The sheet is written
+first; the form shows success only when that write is confirmed. The
+notification email is sent after it; an email failure still returns 200 and
+is logged. If the sheet fails, the visitor gets a clear "Not sent — please
+try again" with a retry, and the team still gets the email with the subject
+prefixed `[NOT IN CRM]` so the lead can be keyed in by hand
+(`api/contact.js:1-39`, `deliver()`). The sheet sink refuses to run if
+`NEXIN_SHEETS_URL` or `NEXIN_SHEETS_SECRET` is unset (`api/contact.js:192`),
+so in a Preview deployment without those variables every submit fails by
+design.
+
+**Duplicates: best-effort protection (D-1471, D-1487).** Each rendered form
+(each modal open, each inline mount, each wizard fill) gets one
+`submission_id` of the form `nx1_` + 32 hex, reused only for that form's
+retries. The server accepts nothing else: any other value is treated as no
+id (not forwarded, not stored, not de-duplicated). The Apps Script guard
+(`apps_script_guard.gs`, kept with the WS-K records, wraps `doPost`) records
+a valid id in the hidden `_submissions` tab (id column, below the header)
+and answers `duplicate:true` for an id it has already written: no second row
+and no second email. This is **best-effort, not a guarantee**: the CRM row
+and the id marker are two writes. If the marker write fails after the row is
+saved, the submission still succeeds (logged `"guard":"marker_fail"`), and a
+later retry of that id could add a second row. A duplicate is acceptable; a
+lost lead is not. Until the guard is deployed, the function logs
+`"guard":"absent"` on every saved submission that carries an id.
+
+**Logs carry no prospect data (D-1471, D-1487).** One JSON line per
+submission: `fp` (the first 8 hex of the SHA-256 of the id, or `none`; never
+the raw id), `kind`, `sheet` (`ok` / `duplicate` / `fail`), `email` (`ok` /
+`fail` / `skipped`), `guard` when relevant, and an error category such as
+`sheet_config`, `sheet_not_ok`, `email_http_500`, `network`. Never a field
+value or a sink's response text.
 After changing a variable, redeploy (Vercel → Deployments → … → Redeploy).
 
 ## Operational rules

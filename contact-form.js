@@ -25,10 +25,20 @@
   var REVENUE  = ["Under $50M", "$50–200M", "$200–500M", "Over $500M"];              // contact.html bands
   var INDUSTRY = ["Retail & e-commerce", "Financial services", "Professional services",
                   "Manufacturing", "Other"];                                            // onboarding step-2 bands
-  var FAIL_MSG = "Something went wrong - email contact-us@nexinsystems.ai";
+  var FAIL_MSG = "Not sent — please try again. If it keeps failing, email contact-us@nexinsystems.ai";
   var HP_STYLE = "position:absolute;left:-9999px;height:0;width:0;opacity:0;";
 
   var seq = 0;
+
+  // D-1471/D-1487: a submission id is "nx1_" + 32 lowercase hex — the only
+  // format the server accepts. One id per form instance (see wire()).
+  function newSid() {
+    var c = window.crypto;
+    if (c && c.randomUUID) return "nx1_" + c.randomUUID().replace(/-/g, "");
+    var b = new Uint8Array(16);
+    if (c && c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    return "nx1_" + Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -97,8 +107,16 @@
     });
     syncHint();
 
+    var submit = form.querySelector('button[type="submit"]');
+    var sending = false;
+    // D-1487: the id belongs to THIS form instance only. Retries in this form
+    // reuse it; every freshly rendered form (each modal open, each inline
+    // mount) gets its own, so an id never travels into a blank form.
+    var sid = newSid();
+
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (sending) return;                       // D-1471: one request in flight
       var email = form.querySelector('input[name="work_email"]');
       if (!email.value || !email.checkValidity()) {
         status.textContent = "Please enter a valid work email.";
@@ -107,6 +125,7 @@
       }
       var data = Object.fromEntries(new FormData(form).entries());
       var payload = {
+        submission_id: sid,
         intent: data.intent || "", source: data.source || "",
         first_name: data.first_name || "", last_name: data.last_name || "",
         work_email: data.work_email || "", company: data.company || "",
@@ -114,17 +133,26 @@
         industry: data.industry || "", message: data.message || "",
         _hp: data._hp || "",
       };
+      sending = true;
+      submit.disabled = true;
+      submit.setAttribute("aria-busy", "true");
       status.textContent = "Sending…";
       try {
         var res = await fetch("/api/contact", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
+        // Success only when the server confirms the CRM row (D-1471).
         if (!res.ok) throw new Error("send failed");
         form.hidden = true;
         done.hidden = false;
       } catch (err) {
         status.textContent = FAIL_MSG;
+        submit.textContent = "Try again →";
+      } finally {
+        sending = false;
+        submit.disabled = false;
+        submit.removeAttribute("aria-busy");
       }
     });
   }
