@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/contact.js": { "maxDuration": 90 }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

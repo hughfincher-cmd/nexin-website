@@ -43,6 +43,14 @@ import { createHash } from 'node:crypto';
 const NOTIFY_FALLBACK = 'contact-us@nexinsystems.ai';
 const SID_RE = /^nx1_[0-9a-f]{32}$/;   // the exact format contact-form.js / onboarding.html generate
 
+// D-1510 L5: vercel.json gives this function maxDuration 90 s (Hobby, Fluid
+// compute: plan limit 300 s). The Apps Script guard's longest path is a
+// same-id 'busy' answer after ~20 s of waiting, or a write of up to ~45 s
+// (claim + the writer's own 20 s lock + mark). Sheet 75 s + email 10 s = 85 s,
+// inside the 90 s budget, so the visitor always gets an answer from us.
+const SHEET_TIMEOUT_MS = 75000;
+const EMAIL_TIMEOUT_MS = 10000;
+
 const INTENT_LABEL = {
   'demo': 'Demo request',
   'design-partner': 'Design partner application',
@@ -178,6 +186,7 @@ async function sendEmail({ subject, html, replyTo }) {
       subject,
       html,
     }),
+    signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
   });
   if (!response.ok) throw new SinkError(`email_http_${response.status}`);
   return true;
@@ -196,6 +205,7 @@ async function writeSheetRaw(payload) {
     // secret in the BODY — Apps Script doPost() cannot read custom headers
     body: JSON.stringify({ secret, ...payload }),
     redirect: 'follow',   // Apps Script answers via a 302 to the script.googleusercontent host
+    signal: AbortSignal.timeout(SHEET_TIMEOUT_MS),   // D-1510 L5
   });
   if (!response.ok) throw new SinkError(`sheet_http_${response.status}`);
   // CRITICAL: Apps Script always returns HTTP 200. Success is the `ok` field
@@ -204,7 +214,11 @@ async function writeSheetRaw(payload) {
   const text = await response.text();
   let parsed;
   try { parsed = JSON.parse(text); } catch { throw new SinkError('sheet_non_json'); }
-  if (!parsed || parsed.ok !== true) throw new SinkError('sheet_not_ok');
+  if (!parsed || parsed.ok !== true) {
+    // D-1510 L4: the guard's "same id still in flight" answer gets its own
+    // category; the visitor's answer is unchanged (502, retry:true).
+    throw new SinkError(parsed && parsed.error === 'busy' ? 'sheet_busy' : 'sheet_not_ok');
+  }
   return { ok: true, duplicate: parsed.duplicate === true, guarded: parsed.guard === 'd1471', marker: parsed.marker === 'fail' ? 'fail' : 'ok' };
 }
 
